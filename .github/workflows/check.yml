@@ -44,3 +44,9 @@ jobs:
 
       - name: Tongxin co-op space check
         run: python3 scripts/check-tongxin.py
+
+      - name: Growth economy check
+        run: python3 scripts/check-growth-economy.py
+
+      - name: Growth economy integration simulation
+        run: node scripts/simulate-growth-economy.js

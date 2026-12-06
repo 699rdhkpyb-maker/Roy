@@ -3547,3 +3547,69 @@ body.lantern-feast #screen-scene::after {
   .tx-boat-code b { font-size: 17px; }
   .tx-arrays { grid-template-columns: 1fr; }
 }
+
+/* ============ 修行日常：入定 / 七日 / 集市 / 灵契 ============ */
+.growth-realm .realm-bg { background-image: url('assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261206e'); }
+.growth-realm .realm-shade { background: linear-gradient(180deg, rgba(8,16,26,.82), rgba(10,20,30,.42) 32%, rgba(8,14,24,.7) 72%, rgba(6,10,18,.9)); }
+.growth-stage { position: absolute; inset: 0; z-index: 4; overflow-y: auto; padding: 108px 24px 60px; display: flex; flex-direction: column; align-items: center; }
+.growth-wrap { width: min(900px, 100%); }
+.growth-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+.growth-tabs button { padding: 9px 22px; border-radius: 999px; border: 1px solid rgba(232,205,148,.32); background: rgba(8,16,26,.55); color: rgba(246,235,212,.78); cursor: pointer; font-family: var(--kai); font-size: 14px; letter-spacing: .08em; }
+.growth-tabs button.active { background: rgba(232,205,148,.2); border-color: #e8c982; color: #f6e5c4; }
+.growth-panel { width: min(900px, 100%); color: #f4e7c9; font-family: var(--kai); }
+.growth-panel[hidden] { display: none; }
+.gr-stone-row { text-align: center; font-size: 14px; color: rgba(246,235,212,.78); margin-bottom: 18px; }
+.gr-stone-row b, #growthStonesTop { color: #f0d79c; font-size: 19px; margin: 0 4px; }
+.gr-line { font-size: 14px; line-height: 1.8; color: rgba(246,235,212,.82); margin: 0 0 18px; text-align: center; }
+.gr-line b { color: #f0d79c; font-size: 18px; }
+.gr-hint { font-size: 12px; line-height: 1.8; color: rgba(246,235,212,.52); text-align: center; margin: 20px 0 0; }
+.gr-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 6px; }
+.gr-actions button { padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(232,205,148,.42); background: rgba(232,205,148,.12); color: #f4e7c9; cursor: pointer; font-family: var(--kai); font-size: 13px; }
+.gr-actions button:hover { background: rgba(232,205,148,.24); }
+.gr-actions button.primary { border-color: #e8c982; background: rgba(232,205,148,.26); color: #fff3d6; }
+.gr-actions button:disabled { opacity: .38; cursor: default; }
+.gr-idle-orb { position: relative; width: min(440px, 100%); height: 148px; margin: 0 auto 20px; border-radius: 50%; border: 1px solid rgba(232,205,148,.28); background: rgba(8,16,26,.5); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.gr-idle-fill { position: absolute; inset: 0 auto 0 0; background: rgba(232,205,148,.16); }
+.gr-idle-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gr-idle-text strong { font-size: 21px; font-weight: 500; letter-spacing: .1em; color: #f6e5c4; }
+.gr-idle-text span { font-size: 12px; color: rgba(246,235,212,.7); }
+.gr-pet-pick { margin-top: 16px; }
+.gr-pick-title { text-align: center; font-size: 13px; color: rgba(246,235,212,.68); margin: 0 0 10px; }
+.gr-pick-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.gr-pick-grid button { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(232,205,148,.3); background: rgba(8,16,26,.5); color: rgba(246,235,212,.82); cursor: pointer; font-family: var(--kai); font-size: 12px; }
+.gr-pick-grid button.on { border-color: #e8c982; background: rgba(232,205,148,.2); color: #f6e5c4; }
+.gr-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 0 auto; max-width: 760px; }
+.gr-day { border-radius: 12px; border: 1px solid rgba(232,205,148,.22); background: rgba(8,16,26,.55); padding: 14px 4px; text-align: center; }
+.gr-day span { display: block; font-size: 11px; color: rgba(246,235,212,.5); margin-bottom: 6px; }
+.gr-day b { font-size: 17px; font-weight: 500; color: rgba(246,235,212,.6); }
+.gr-day.done { border-color: rgba(232,205,148,.6); background: rgba(232,205,148,.14); }
+.gr-day.done b { color: #f0d79c; }
+.gr-day.next { border-color: #e8c982; }
+.gr-day.jackpot { border-color: rgba(232,205,148,.7); }
+.gr-day.jackpot b { color: #ffdf9a; }
+.gr-shop-grid, .gr-bond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.gr-item, .gr-bond { border-radius: 12px; border: 1px solid rgba(232,205,148,.24); background: rgba(8,16,26,.6); padding: 16px; text-align: center; }
+.gr-item.sold { opacity: .55; }
+.gr-item-name, .gr-bond-name { font-size: 16px; font-weight: 500; color: #f0d79c; letter-spacing: .06em; }
+.gr-item p, .gr-bond-meta { font-size: 12px; line-height: 1.7; color: rgba(246,235,212,.7); margin: 8px 0 14px; min-height: 38px; }
+.gr-bond.bonded { border-color: rgba(168,216,192,.55); background: rgba(16,40,34,.55); }
+.gr-bond.destiny { border-color: #e8c982; background: rgba(90,64,20,.34); }
+.gr-bond .gr-actions { margin: 0; }
+.gr-bond .gr-actions button { padding: 6px 12px; font-size: 12px; }
+@media (max-width: 720px) {
+  .growth-stage { padding: 96px 14px 48px; }
+  .gr-days { grid-template-columns: repeat(4, 1fr); }
+  .gr-shop-grid, .gr-bond-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ 灵宠四相变身视觉层 ============ */
+.dragon-world.evolved-2::after,
+.dragon-world.evolved-3::after,
+.dragon-world.evolved-4::after {
+  content: ''; position: absolute; inset: 8%; z-index: 2; pointer-events: none; border-radius: 50%;
+}
+.dragon-world.evolved-2::after { border: 1px solid rgba(232,205,148,.36); animation: grHalo 5s ease-in-out infinite; }
+.dragon-world.evolved-3::after { border: 1px dashed rgba(180,230,255,.5); box-shadow: 0 0 44px rgba(160,210,255,.18) inset; animation: grHalo 4.2s ease-in-out infinite; }
+.dragon-world.evolved-4::after { border: 2px solid rgba(255,220,150,.7); box-shadow: 0 0 60px rgba(255,210,130,.3) inset, 0 0 40px rgba(255,210,130,.18); animation: grHalo 3.4s ease-in-out infinite; }
+@keyframes grHalo { 0%, 100% { transform: scale(1); opacity: .62; } 50% { transform: scale(1.05); opacity: 1; } }
+.dragon-world.evolved-4 .dragon-stage { color: #ffeab8; text-shadow: 0 0 18px rgba(255,210,130,.6); }

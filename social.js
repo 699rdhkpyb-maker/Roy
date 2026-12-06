@@ -104,6 +104,9 @@
     }
     if (result.new && api().addCultivation) api().addCultivation(result.reward || 2, '每日入山');
     if (result.new) markTask('fortune');
+    if (result.new && window.DouGrowth && typeof window.DouGrowth.onLogin === 'function') {
+      try { window.DouGrowth.onLogin(); } catch (e) {}
+    }
     return result;
   }
 
