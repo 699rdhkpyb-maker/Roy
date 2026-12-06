@@ -1,4 +1,4 @@
-/* 灵宠空间：山海十六灵的全屏影像与灵石蜕变
+/* 灵宠空间：山海十七灵的全屏影像与灵石蜕变
  * 对外暴露 window.DouXiuPet.open(key) / close()，
  * 并保留 window.DouXiuDragon 作为兼容别名。
  */
@@ -471,6 +471,7 @@
     box.hidden = false;
     document.body.classList.add('dragon-open');
     applyPet(key);
+    try { if (window.DouGrowth && window.DouGrowth.onPetOpen) window.DouGrowth.onPetOpen(currentKey); } catch (e) {}
     setVoice(voiceOn());
     if (video) {
       try { video.currentTime = 0; } catch (e) {}
@@ -487,6 +488,7 @@
     if (!opened) return;
     opened = false;
     document.body.classList.remove('dragon-open');
+    try { if (window.DouGrowth && window.DouGrowth.onPetClose) window.DouGrowth.onPetClose(); } catch (e) {}
     if (video) { try { video.pause(); } catch (e) {} }
     // 停止正在播放的叫声与魔法音
     stopClips();
@@ -503,6 +505,7 @@
     if (alreadyBlessed(currentKey)) return;
     const cfg = PETS[currentKey];
     markBlessed(currentKey);
+    try { if (window.DouGrowth && window.DouGrowth.onBless) window.DouGrowth.onBless(currentKey); } catch (e) {}
     try { api().addCultivation(cfg.points, '为' + cfg.name + '点睛'); } catch (e) {}
     try { api().showToast && api().showToast(cfg.toast); } catch (e) {}
     try { api().playKey && api().playKey(cfg.sound); } catch (e) {}
@@ -522,6 +525,7 @@
       return;
     }
     setStones(stones - 1);
+    try { if (window.DouGrowth && window.DouGrowth.onFeed) window.DouGrowth.onFeed(currentKey); } catch (e) {}
     const need = stonesToNext(lv);
     // 用当日累计喂养数判断是否蜕变
     const feedKey = 'douxiu_pet_feed_progress';
@@ -611,7 +615,7 @@
   window.DouXiuPet = {
     open: open, close: close, isOpen: () => opened,
     has: (key) => !!PETS[key], keys: () => PET_KEYS.slice(),
-    addStones: addStones, getStones: getStones,
+    addStones: addStones, getStones: getStones, renderStones: renderStones,
     renderCards: renderCards, dailyGrant: dailyGrant
   };
   window.DouXiuDragon = window.DouXiuPet; // 兼容旧调用

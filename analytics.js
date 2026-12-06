@@ -19,7 +19,11 @@
     'pet_interacted', 'wish_sent', 'lantern_lit', 'memory_opened', 'share_clicked',
     'tongxin_entered', 'tongxin_boat_created', 'tongxin_boat_joined', 'tongxin_role_chosen',
     'tongxin_realm_selected', 'tongxin_array_started', 'tongxin_array_resonated',
-    'tongxin_realm_completed', 'tongxin_bond_complete', 'tongxin_sync', 'tongxin_boat_left'
+    'tongxin_realm_completed', 'tongxin_bond_complete', 'tongxin_sync', 'tongxin_boat_left',
+    'idle_started', 'idle_claimed', 'idle_capped', 'idle_companion_changed',
+    'login_day_claimed', 'login_streak_broken', 'login_makeup_used', 'login_cycle_completed',
+    'shop_opened', 'shop_item_bought', 'shop_item_blocked', 'stones_balance_changed',
+    'pet_phase_up', 'pet_phase_viewed', 'pet_transform_shown', 'pet_bonded', 'pet_destiny_set'
   ];
 
   var cloud = null;

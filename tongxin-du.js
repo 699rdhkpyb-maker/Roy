@@ -579,8 +579,17 @@
     else init();
   }
 
+  // 来自「灵石集市 · 同心渡心灯」：为当前队伍添一盏共享心灯
+  async function addLamp(n) {
+    if (!state.code || !state.boat) return false;
+    state.lamps = Math.max(0, (state.lamps == null ? LAMPS_INIT : state.lamps) + (n || 1));
+    await dbUpdate(BOATS, { lamps: state.lamps, updated_at: new Date().toISOString() }, [['code', state.code]]);
+    render();
+    return true;
+  }
+
   return {
-    enter: enter, back: back, sync: sync,
+    enter: enter, back: back, sync: sync, addLamp: addLamp,
     createBoat: createBoat, joinBoat: joinBoat, leaveBoat: leaveBoat,
     chooseRole: chooseRole, switchRealm: switchRealm,
     startArray: startArray, resonate: resonate, completeRealm: completeRealm,

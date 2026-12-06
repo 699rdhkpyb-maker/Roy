@@ -6,7 +6,7 @@
   <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <title>兜兜仙山 · 一处安放心绪的地方</title>
-  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261206A" />
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207A" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -283,7 +283,7 @@
             <div class="dest-img"><img src="assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的灵宠" /></div>
             <div class="dest-body">
               <h3>灵宠空间</h3>
-              <p>十六位山海之灵，各守一方。</p>
+              <p>十七位山海之灵，各守一方。</p>
             </div>
           </button>
           <button class="dest-card dest-card-herbs" data-scene="herbs">
@@ -307,8 +307,40 @@
               <p>约上道友，五界共舟；一人起阵，一人共鸣。</p>
             </div>
           </button>
+          <button class="dest-card dest-card-growth" data-scene="growth">
+            <div class="dest-img"><img src="assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261206e" alt="山中修行日常" /></div>
+            <div class="dest-body">
+              <h3>修行日常</h3>
+              <p>入定收修为，七日领灵石，与灵宠缔结灵契。</p>
+            </div>
+          </button>
         </div>
         <p class="hub-footnote">不设门槛，不问来处。<button class="memory-entry" id="memoryEntry" type="button">✦ 翻阅山志</button><span class="credit-line">音乐素材：道教之音 · Freesound (CC0) · SoundDino（免版税）</span></p>
+      </div>
+    </section>
+
+    <!--  修行日常：入定 / 七日登临 / 灵石集市 / 灵契认主  -->
+    <section class="screen realm-screen growth-realm" id="screen-growth">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="growthBackBtn" type="button">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">山中修行 · 细水长流</div>
+          <h2 class="realm-title">修行日常</h2>
+        </div>
+      </div>
+      <div class="growth-stage">
+        <div class="growth-tabs">
+          <button type="button" data-tab="idle" class="active">入定</button>
+          <button type="button" data-tab="login">七日登临</button>
+          <button type="button" data-tab="shop">灵石集市</button>
+          <button type="button" data-tab="bond">灵契</button>
+        </div>
+        <div class="growth-panel" id="gp-idle"><div id="gpIdleBody"></div></div>
+        <div class="growth-panel" id="gp-login" hidden><div id="gpLoginBody"></div></div>
+        <div class="growth-panel" id="gp-shop" hidden><div id="gpShopBody"></div></div>
+        <div class="growth-panel" id="gp-bond" hidden><div id="gpBondBody"></div></div>
       </div>
     </section>
 
@@ -1999,14 +2031,14 @@
   <!-- 云服务 SDK（纯静态站，CDN 全局形式）与公开配置 -->
   <script src="assets/js/workbuddy-cloud-sdk.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="assets/js/qrcode.min.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
-  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
+  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
-  <script src="app.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
+  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="lantern.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="memory-book.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="dashboard.js?sharecode=JLKOKBH6WO&v=20261206y"></script>
@@ -2018,13 +2050,13 @@
   <script src="arcade.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="stack.js?sharecode=JLKOKBH6WO&v=20261206"></script>
   <script src="jump.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
-  <script src="social.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="social.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="polish.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="progress.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="prologue.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="cave.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
-  <script src="dragon.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="dragon.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="presence.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="manor.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="mortal-town.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
@@ -2032,7 +2064,8 @@
   <script src="herbs.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="realms.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="realms-extra.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
-  <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
+  <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
+  <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */
