@@ -17,7 +17,6 @@
     }
   } catch (e) { cloud = null; }
 
-  const CLIENT_KEY = 'douxiu_client_id';
   const MATE_KEY = 'douxiu_mate_code';
   const HORIZON = 34, NEAR_FOOT = 94;
 
@@ -27,11 +26,15 @@
     for (let i = 0; i < 16; i += 1) out += s.charAt(Math.floor(Math.random() * s.length));
     return out;
   }
+  // 统一身份：优先取身份模块分配的稳定 id（兼容旧 localStorage 值），保证洞府/心愿/灵宠归属一致。
   let clientId = '';
-  try {
-    clientId = (localStorage.getItem(CLIENT_KEY) || '').trim();
-    if (!clientId) { clientId = makeId(); localStorage.setItem(CLIENT_KEY, clientId); }
-  } catch (e) { clientId = makeId(); }
+  try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.id === 'function') clientId = window.DouXiuIdentity.id(); } catch (e) {}
+  if (!clientId) {
+    try {
+      clientId = (localStorage.getItem('douxiu_client_id') || '').trim();
+      if (!clientId) { clientId = makeId(); localStorage.setItem('douxiu_client_id', clientId); }
+    } catch (e) { clientId = makeId(); }
+  }
 
   let roomCode = '';
   try {
@@ -241,6 +244,8 @@
   }
 
   function join(key) {
+    // 换设备微信登录找回身份后刷新 id，保证同场可见也归属同一身份
+    try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.id === 'function') clientId = window.DouXiuIdentity.id(); } catch (e) {}
     sceneKey = key;
     ensureUi();
     renderRoom();

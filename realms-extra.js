@@ -13,6 +13,7 @@
   const DEMON_VIDEO = 'assets/images/realm/demon-grand-tour.mp4' + QC;
 
   function clientId() {
+    try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.id === 'function') return window.DouXiuIdentity.id(); } catch (e) {}
     try {
       let id = (localStorage.getItem('douxiu_client_id') || '').trim();
       if (!id) { id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('douxiu_client_id', id); }

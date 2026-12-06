@@ -30,8 +30,9 @@
   function api() { return window.DouXiuGameApi || {}; }
   function cloud() { return typeof api().getCloud === 'function' ? api().getCloud() : null; }
 
-  // 与 presence.js 共用同一个稳定身份，换页刷新仍是同一人
+  // 统一身份：与 presence / realms 共用同一稳定 id；换设备微信登录后身份可被找回。
   function clientId() {
+    try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.id === 'function') return window.DouXiuIdentity.id(); } catch (e) {}
     try {
       let id = (localStorage.getItem('douxiu_client_id') || '').trim();
       if (!id) { id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('douxiu_client_id', id); }

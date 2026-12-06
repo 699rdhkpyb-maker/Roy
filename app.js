@@ -1677,6 +1677,15 @@
     currentUser = session.user || null;
     const uid = currentUser && currentUser.id;
     if (!uid) { showGate('signin', '未能取得用户身份，请重新登录'); return; }
+    // 统一身份：换设备微信登录时，按 uid 找回原 client_id（洞府/灵宠/心愿归属随之恢复）；
+    // 再把 uid 绑定到当前身份档案，下次即可跨设备认出。失败不影响原有登录流程。
+    try {
+      if (window.DouXiuIdentity && typeof window.DouXiuIdentity.restoreByWechat === 'function') {
+        await window.DouXiuIdentity.restoreByWechat(uid);
+        window.DouXiuIdentity.bindWechat(uid, currentUser.name || '');
+        restoreSelectedChar();
+      }
+    } catch (e) {}
     // 微信登录拿到的昵称直接作为山中称呼，朋友同场可见时显示的就是微信名
     if (currentUser.name) {
       savePlayerName(currentUser.name);
@@ -1921,9 +1930,12 @@
     const input = $('#passInput');
     const err = $('#passError');
     if (err) err.hidden = true;
-    // 老朋友（已有角色）换一套文案；心咒输入框始终保留
+    // 老朋友（统一身份判定为回访 / 已有角色）换一套文案；心咒输入框始终保留
     let returning = false;
-    try { returning = !!localStorage.getItem('douxiu_char_key'); } catch (e) {}
+    try {
+      returning = (window.DouXiuIdentity && typeof window.DouXiuIdentity.isReturning === 'function'
+        && window.DouXiuIdentity.isReturning()) || !!localStorage.getItem('douxiu_char_key');
+    } catch (e) {}
     const kicker = gate.querySelector('.ward-kicker');
     const title = gate.querySelector('.ward-title');
     const desc = gate.querySelector('.ward-desc');
@@ -1933,7 +1945,9 @@
     const webBtn = $('#webAuthBtn');
     if (kicker) kicker.textContent = returning ? '兜兜仙山 · 故人归来' : '兜兜仙山 · 山门结界';
     if (title) title.textContent = returning ? '山路记得你，结界仍在' : '心静者，结界自开';
-    if (desc) desc.innerHTML = returning ? '一草一木都在原处等你。<br>再念一遍心咒，界门便开。' : '山门有一重结界，非有缘人不得入。<br>念出心咒，界门自为你开。';
+    if (desc) desc.innerHTML = returning
+      ? '山门记得你已来过 ' + (function () { try { return window.DouXiuIdentity.visitCount() || 2; } catch (e) { return 2; } })() + ' 回。<br>一草一木都在原处等你，再念一遍心咒。'
+      : '山门有一重结界，非有缘人不得入。<br>念出心咒，界门自为你开。';
     if (hint) hint.textContent = returning ? 'Hint：四个字，与心境有关 · 一念管一日' : 'Hint：四个字，与心境有关。';
     if (seal) seal.textContent = returning ? '归' : '封';
     if (form) form.hidden = false;
@@ -1982,6 +1996,10 @@
     try { saved = localStorage.getItem('douxiu_char_key') || ''; } catch (e) {}
     // 老朋友直接回主界面（先恢复角色，否则进道场会抛错）；新朋友先选角
     if (saved) restoreSelectedChar();
+    // 身份档案补全：把已选角色、称呼写回云端档案，供换设备/回访识别使用
+    try {
+      if (window.DouXiuIdentity && typeof window.DouXiuIdentity.sync === 'function') window.DouXiuIdentity.sync();
+    } catch (e) {}
     showScreen(saved && selectedChar ? 'screen-hub' : 'screen-character');
   }
   function fallbackCopyText(text) {
