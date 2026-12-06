@@ -6,7 +6,7 @@ set -e
 
 cd "$(dirname "$0")/.."
 OWNER="699rdhkpyb-maker"
-REPO="douxiu-mountain"
+REPO="Roy"
 
 echo "==> [1/4] 检查 SSH 认证"
 AUTH=$(ssh -T -o BatchMode=yes -o ConnectTimeout=12 git@github.com 2>&1 || true)
