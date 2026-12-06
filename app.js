@@ -515,6 +515,7 @@
     const target = document.getElementById(id);
     if (target) { target.classList.add('active'); target.scrollTop = 0; }
     document.body.dataset.screen = id;
+    if (id === 'screen-hub') tk('hub_entered');
   }
   function showToast(message) {
     const toast = $('#toast');
@@ -524,6 +525,10 @@
   }
   function reportActivity(kind, body) {
     if (window.DouXiuSocial && typeof window.DouXiuSocial.log === 'function') window.DouXiuSocial.log(kind, body);
+  }
+  // 数据驱动：统一埋点入口，埋点失败绝不影响体验
+  function tk(name, payload) {
+    try { if (window.DouAnalytics) window.DouAnalytics.track(name, payload); } catch (e) {}
   }
   function createPetals() {
     const container = $('#petals');
@@ -563,6 +568,7 @@
     $$('.char-card').forEach((c) => c.classList.remove('selected'));
     card.classList.add('selected');
     selectedChar = { key: card.dataset.char, name: card.dataset.name };
+    tk('character_selected', { key: selectedChar.key });
     try { localStorage.setItem('douxiu_char_key', selectedChar.key); } catch (e) {}
     $('#charHint').textContent = '已选：' + selectedChar.name;
     $('#toMountainBtn').disabled = false;
@@ -1581,8 +1587,11 @@
     restoreSelectedChar();
     if (!selectedChar) { showScreen('screen-character'); showToast('请先选择一位同行道童'); return; }
     currentScene = key;
+    tk('scene_entered', { scene: key });
     pendingGateProp = null;
     stopAllAudio(); resetTimer(); closeFortune(); closeWishWall();
+    // 交互一致性：场景切换时关闭临时弹层并清理场景级定时器
+    try { if (window.DouInteraction) { window.DouInteraction.closeTransient(); window.DouInteraction.clearGroup('scene'); } } catch (e) {}
     $('#screen-scene').dataset.scene = key;
     $('#worldBg').style.backgroundImage = "url('" + scene.bg + "')";
     $('#scenePlace').textContent = scene.place;
@@ -1618,6 +1627,8 @@
     pendingGateProp = null;
     try { if (window.DouXiuPresence) window.DouXiuPresence.leave(); } catch (e) {}
     stopAllAudio(); stopPhrases(); resetTimer(); closeFortune(); closeWishWall(); closeChat();
+    // 交互一致性：离开场景时清理所有临时弹层与场景级定时器
+    try { if (window.DouInteraction) { window.DouInteraction.closeTransient(); window.DouInteraction.clearGroup('scene'); } } catch (e) {}
     $('#welcomeToast').hidden = true;
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     showScreen('screen-hub');
@@ -1931,6 +1942,7 @@
     if (progEl) { progEl.hidden = true; progEl.style.display = 'none'; }
     document.body.classList.remove('prologue-open');
     document.body.dataset.guideStage = 'pass-gate';
+    tk('ward_shown');
     gate.hidden = false;
     gate.dataset.awaiting = '1';
     gate.classList.remove('breaking', 'shake');
@@ -1970,7 +1982,9 @@
     const input = $('#passInput');
     const err = $('#passError');
     const val = (input && input.value ? input.value : '').trim();
+    tk('ward_input', { length: val.length });
     if (val === PASS_WORD) {
+      tk('ward_success');
       markPassed();
       if (gate) gate.classList.add('breaking');
       showToast('心咒相合，结界散去 · 一日之内不再相问');
@@ -1988,6 +2002,7 @@
     }
   }
   function enterMountainScene() {
+    tk('mountain_entered');
     // 心咒已相合、结界已破：直接进山，不再停在 landing 等用户点「入山」。
     // （用户反馈该按钮时灵时不灵，根源是异步 restoreAuth 会把屏幕切回 landing 造成竞态）
     admitted = true;
@@ -2392,6 +2407,15 @@
   };
 
   /* ---------- 启动 ---------- */
+  // 交互一致性：把临时弹层交给统一栈管理（心咒门保持持久，不注册关闭）
+  if (window.DouInteraction) {
+    var regClose = window.DouInteraction.registerClose;
+    regClose('wishOverlay', closeWishWall);
+    regClose('fortuneOverlay', closeFortune);
+    regClose('chatOverlay', closeChat);
+    regClose('artifactOverlay', closeArtifact);
+    regClose('wxQrOverlay', closeWxQr);
+  }
   // 单一真相源：云端档案合并回本地后刷新修行值与灵宠卡片，让换设备恢复立即生效
   window.addEventListener('douxiu:profile-synced', () => {
     try { renderCultivation(); } catch (e) {}

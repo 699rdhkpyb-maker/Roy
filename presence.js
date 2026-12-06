@@ -243,6 +243,22 @@
     } catch (e) {}
   }
 
+  // 自适应节奏：可见时 3 秒（同场身影跟手），切后台 30 秒（省电省流）
+  function restartTimers() {
+    clearInterval(beatTimer); clearInterval(pollTimer);
+    beatTimer = null; pollTimer = null;
+    if (!sceneKey) return;
+    var ms = document.hidden ? 30000 : 3000;
+    var mk = function (fn) {
+      var id = setInterval(fn, ms);
+      try { if (window.DouInteraction) return window.DouInteraction.trackInterval(id, 'scene'); } catch (e) {}
+      return id;
+    };
+    beatTimer = mk(upsert);
+    pollTimer = mk(poll);
+  }
+  document.addEventListener('visibilitychange', restartTimers);
+
   function join(key) {
     // 换设备微信登录找回身份后刷新 id，保证同场可见也归属同一身份
     try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.id === 'function') clientId = window.DouXiuIdentity.id(); } catch (e) {}
@@ -251,9 +267,7 @@
     renderRoom();
     upsert();
     poll();
-    clearInterval(beatTimer); clearInterval(pollTimer);
-    beatTimer = setInterval(upsert, 5000);
-    pollTimer = setInterval(poll, 5000);
+    restartTimers();
   }
 
   function leave() {

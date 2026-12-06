@@ -35,3 +35,6 @@ jobs:
           set -e
           node --version
           for f in *.js; do node --check "$f"; done
+
+      - name: Interaction smoke check
+        run: python3 scripts/check-interactions.py

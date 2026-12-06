@@ -301,7 +301,7 @@
             </div>
           </button>
         </div>
-        <p class="hub-footnote">不设门槛，不问来处。<span class="credit-line">音乐素材：道教之音 · Freesound (CC0) · SoundDino（免版税）</span></p>
+        <p class="hub-footnote">不设门槛，不问来处。<button class="memory-entry" id="memoryEntry" type="button">✦ 翻阅山志</button><span class="credit-line">音乐素材：道教之音 · Freesound (CC0) · SoundDino（免版税）</span></p>
       </div>
     </section>
 
@@ -1932,13 +1932,36 @@
     </div>
   </div>
 
+  <!-- 山志回忆册：把散落云端的共同痕迹汇成一卷 -->
+  <div class="memory-overlay" id="memoryOverlay" hidden>
+    <div class="memory-backdrop" id="memoryBackdrop"></div>
+    <div class="memory-card">
+      <button class="artifact-close" id="memoryClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 兜兜仙山 · 共同记忆</p>
+      <h2>山 志</h2>
+      <p class="memory-sub" id="memoryCount">正在翻阅…</p>
+      <div class="memory-timeline" id="memoryTimeline"></div>
+      <div class="memory-actions">
+        <button id="memoryReload" type="button">重新翻阅</button>
+        <button id="memoryExport" type="button">生成山志图</button>
+      </div>
+      <img id="memoryExportImg" class="memory-export-img" alt="山志图片，长按保存" hidden />
+      <p class="memory-tip">图成之后，长按图片即可保存分享。</p>
+    </div>
+  </div>
+
   <!-- 云服务 SDK（纯静态站，CDN 全局形式）与公开配置 -->
   <script src="assets/js/workbuddy-cloud-sdk.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="assets/js/qrcode.min.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
+  <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="app.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
+  <script src="lantern.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
+  <script src="memory-book.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="access.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="quiz.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="guandan.js?sharecode=JLKOKBH6WO&v=20261205p"></script>

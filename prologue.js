@@ -267,6 +267,7 @@
   function finish() {
     if (ended) return;
     ended = true;
+    try { if (window.DouAnalytics) window.DouAnalytics.track('prologue_complete'); } catch (e) {}
     clearTimeout(timer);
     clearTimeout(fallbackTimer);
     clearTimeout(hardTimer);
@@ -301,6 +302,7 @@
   window.DouXiuPrologueApi = { finish: finish, afterPrologue: afterPrologue };
 
   function start() {
+    try { if (window.DouAnalytics) window.DouAnalytics.track('prologue_start'); } catch (e) {}
     // 每次进山都播放序章（手机、微信都一样）；只有显式 ?fast=1 才跳过（供排障用）。
     // 视频卡死由下方智能兜底处理，不再按是否看过 / 微信 UA 一刀切跳过。
     let fast = false;

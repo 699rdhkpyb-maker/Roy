@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>兜兜仙山 · 山中数据看板</title>
+  <style>
+    :root { --gold:#e8c982; --ink:#f6ecd8; --muted:rgba(246,236,216,.58); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% -10%,#1b3428,#050d0b 70%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+    main { max-width:980px; margin:0 auto; padding:48px 20px 80px; }
+    h1 { font-family:KaiTi,STKaiti,serif; font-weight:400; letter-spacing:.22em; font-size:30px; margin:0 0 6px; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:32px; }
+    .panel { background:rgba(255,255,255,.04); border:1px solid rgba(232,205,148,.16); border-radius:16px; padding:22px 24px; margin-bottom:18px; }
+    h2 { font-family:KaiTi,STKaiti,serif; font-weight:400; letter-spacing:.14em; font-size:19px; margin:0 0 18px; color:var(--gold); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; }
+    .stat { padding:16px; border-radius:12px; background:rgba(232,205,148,.06); text-align:center; }
+    .stat b { display:block; font-size:26px; color:var(--gold); font-weight:500; }
+    .stat span { font-size:12px; color:var(--muted); }
+    .funnel-row { display:grid; grid-template-columns:150px 1fr 62px; gap:12px; align-items:center; margin-bottom:12px; font-size:13px; }
+    .bar-bg { height:12px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .bar { height:100%; border-radius:99px; background:linear-gradient(90deg,#a9823c,#f0d79a); transition:width .5s ease; }
+    .rate { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .rank { display:grid; grid-template-columns:1fr auto; gap:8px; font-size:13px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+    .rank span:last-child { color:var(--gold); font-variant-numeric:tabular-nums; }
+    .day { display:flex; align-items:end; gap:8px; height:110px; }
+    .day-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:end; gap:6px; }
+    .day-col i { display:block; width:100%; max-width:44px; background:linear-gradient(180deg,#f0d79a,#8a6a30); border-radius:6px 6px 2px 2px; min-height:2px; }
+    .day-col small { font-size:10px; color:var(--muted); }
+    .empty { color:var(--muted); font-size:13px; line-height:1.8; }
+    button { padding:9px 18px; border-radius:99px; border:1px solid rgba(232,205,148,.4); background:rgba(232,205,148,.1); color:var(--gold); cursor:pointer; font-family:inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>山 中 数 据</h1>
+  <p class="sub">仅展示聚合结果，不展示任何访客身份。数据来自山中事件，刷新即得最新。</p>
+  <div class="panel">
+    <h2>概览</h2>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel">
+    <h2>入山漏斗 · 按会话</h2>
+    <div id="funnel"><p class="empty">正在读取山中数据…</p></div>
+  </div>
+  <div class="panel">
+    <h2>事件排行</h2>
+    <div id="rank"><p class="empty">—</p></div>
+  </div>
+  <div class="panel">
+    <h2>近 7 日</h2>
+    <div class="day" id="days"></div>
+  </div>
+  <p><button id="refresh" type="button">重新翻阅</button></p>
+</main>
+
+<script src="assets/js/workbuddy-cloud-sdk.js"></script>
+<script src="cloud-config.js"></script>
+<script>
+const STEPS = [
+  ['prologue_start', '序章开场'],
+  ['prologue_complete', '序章结束'],
+  ['ward_shown', '结界显现'],
+  ['ward_success', '心咒相合'],
+  ['character_selected', '选角'],
+  ['hub_entered', '抵达主界面'],
+  ['scene_entered', '进入道场']
+];
+
+function cloud() {
+  if (!window.WorkBuddyCloud || !window.CLOUD_PUBLIC_CONFIG) return null;
+  const c = window.CLOUD_PUBLIC_CONFIG;
+  return window.WorkBuddyCloud.createWorkBuddyCloud({
+    endpoint: c.endpoint, oauthRelayBaseUrl: c.oauthRelayBaseUrl, publishableKey: c.publishableKey
+  });
+}
+
+async function load() {
+  const c = cloud();
+  if (!c) { document.getElementById('funnel').textContent = '云服务不可用'; return; }
+  let rows = [];
+  try {
+    const r = await c.database.from('yunxiu_events')
+      .select('client_id,session_id,event_name,created_at').limit(3000);
+    rows = (r && r.data) || [];
+  } catch (e) {}
+  const total = rows.length;
+  const visitors = new Set(rows.map(r => r.client_id).filter(Boolean)).size;
+  const sessions = new Set(rows.map(r => r.session_id).filter(Boolean)).size;
+  document.getElementById('stats').innerHTML = [
+    ['事件总数', total], ['访客数', visitors], ['会话数', sessions]
+  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+
+  // 每个会话只要发生过该事件即计入，避免重复点击虚增转化
+  const bySession = new Map();
+  rows.forEach(r => {
+    const sid = r.session_id || r.client_id || ('anon-' + r.id);
+    if (!bySession.has(sid)) bySession.set(sid, new Set());
+    bySession.get(sid).add(r.event_name);
+  });
+  const base = Math.max(1, bySession.size);
+  document.getElementById('funnel').innerHTML = STEPS.map(([name, label]) => {
+    const n = Array.from(bySession.values()).filter(s => s.has(name)).length;
+    const pct = Math.round(n / base * 100);
+    return `<div class="funnel-row"><span>${label}</span><div class="bar-bg"><div class="bar" style="width:${pct}%"></div></div><span class="rate">${n} · ${pct}%</span></div>`;
+  }).join('');
+
+  const counts = {};
+  rows.forEach(r => { counts[r.event_name] = (counts[r.event_name] || 0) + 1; });
+  document.getElementById('rank').innerHTML = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]).slice(0, 12)
+    .map(([k, v]) => `<div class="rank"><span>${k}</span><span>${v}</span></div>`).join('') || '<p class="empty">暂无数据</p>';
+
+  const dayMap = {};
+  rows.forEach(r => { if (r.created_at) dayMap[r.created_at.slice(0, 10)] = (dayMap[r.created_at.slice(0, 10)] || 0) + 1; });
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    days.push([key.slice(5), dayMap[key] || 0]);
+  }
+  const max = Math.max(1, ...days.map(d => d[1]));
+  document.getElementById('days').innerHTML = days.map(([k, v]) =>
+    `<div class="day-col"><i style="height:${Math.max(2, Math.round(v / max * 86))}px"></i><small>${k}</small></div>`).join('');
+}
+
+document.getElementById('refresh').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>

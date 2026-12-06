@@ -115,5 +115,6 @@
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) closeChangan(); });
 
+  if (window.DouInteraction) window.DouInteraction.registerClose('changanOverlay', closeChangan);
   window.DouXiuMortalTown = { enter: enterTown, load: loadChat, closeChangan: closeChangan };
 })();

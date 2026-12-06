@@ -332,8 +332,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
+  if (window.DouInteraction) window.DouInteraction.registerClose('gazeOverlay', closeGaze);
   window.DouXiuRealms2 = {
     enter: enter, back: back,
+    closeGaze: closeGaze,
     refresh: () => { loadWild(); loadDemon(); }
   };
 })();
