@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+
+# AI 生成中间产物（成品已复制到 assets/）
+generated-images/
+generated-videos/
+
+# 系统临时文件
+*.tmp
+*.log

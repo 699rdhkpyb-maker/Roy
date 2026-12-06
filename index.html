@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <title>兜兜仙山 · 一处安放心绪的地方</title>
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261206v" />
+</head>
+<body>
+  <!-- 星球序章：太虚星域 · 青岚星 -->
+  <div class="prologue" id="prologue">
+    <video class="prologue-video" id="prologueVideo" autoplay muted playsinline preload="metadata" poster="assets/images/prologue-universe.jpg?sharecode=JLKOKBH6WO&v=20261205p">
+      <source src="assets/images/prologue.mp4?sharecode=JLKOKBH6WO&v=20261205p" type="video/mp4" />
+    </video>
+    <div class="prologue-shade"></div>
+    <div class="prologue-brand">兜兜仙山 <span>· DOUDOU MOUNTAIN</span></div>
+    <div class="prologue-captions" id="prologueCaptions">
+      <p class="prologue-cn" id="prologueCn">在遥远的太虚星域……</p>
+      <p class="prologue-en" id="prologueEn">Far away, in the Tai Xu Sector...</p>
+    </div>
+    <button class="prologue-voice" id="prologueVoice" type="button">🔇 开启仙乐</button>
+    <button class="prologue-skip" id="prologueSkip" type="button">跳过序章 →</button>
+  </div>
+
+  <!-- 洞天秘境：三座道场石门后的别样世界 -->
+  <div class="cave-world theme-taoist" id="caveWorld" hidden>
+    <div class="cave-flash" id="caveFlash" aria-hidden="true"></div>
+    <div class="cave-stage" id="caveStage">
+      <div class="cave-scene3d" id="caveScene3d">
+        <div class="cave-far"></div>
+        <div class="cave-mid"></div>
+        <div class="cave-near"></div>
+      </div>
+      <div class="cave-orbs" id="caveOrbs"></div>
+    </div>
+    <div class="cave-topbar">
+      <button class="cave-back" id="caveBack" type="button">← 回到清虚观</button>
+      <div class="cave-title" id="caveTitle">洞天 · 云海仙阙</div>
+      <div class="cave-progress" id="caveProgress">已拾灵光 <b id="caveCount">0 / 3</b></div>
+    </div>
+    <div class="cave-hint" id="caveHint">拖动环视 · 点亮灵光 · 按 Esc 返回清虚观</div>
+  </div>
+
+  <!-- 灵宠储藏间：一条真龙在云海中盘旋（全屏影像） -->
+  <div class="dragon-world" id="dragonWorld" hidden>
+    <video class="dragon-video" id="dragonVideo" muted playsinline loop preload="none" poster="assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261205p">
+      <source src="assets/images/dragon-flight.mp4?sharecode=JLKOKBH6WO&v=20261205p" type="video/mp4" />
+    </video>
+    <div class="dragon-shade"></div>
+    <div class="dragon-burst" id="dragonBurst" aria-hidden="true"></div>
+    <div class="dragon-topbar">
+      <button class="dragon-back" id="dragonBack" type="button">← 回到灵宠空间</button>
+      <div class="dragon-title" id="dragonTitle">应龙 · 龙行云海 · 初见</div>
+      <button class="dragon-voice" id="dragonVoice" type="button">🔇 开启灵音</button>
+    </div>
+    <div class="dragon-stage-tag" id="dragonStage">第 1 相</div>
+    <div class="dragon-caption">
+      <p class="dragon-cn" id="dragonCn">初见应龙，潜鳞在渊</p>
+      <p class="dragon-en" id="dragonEn">A dragon circles the sea of clouds</p>
+    </div>
+    <div class="dragon-bottom">
+      <div class="dragon-stone-line"><span class="stone-icon">◈</span> 灵石 <b id="dragonStoneCount">0</b> <span class="stone-level" id="dragonLevel">初见</span></div>
+      <button class="dragon-feed" id="dragonFeed" type="button">◈ 喂一颗灵石 · 蜕变</button>
+      <button class="dragon-bless" id="dragonBless" type="button">✦ 为灵宠点睛 · 领修行值</button>
+      <span class="dragon-hint" id="dragonHint">静静看它一会儿 · 按 Esc 返回</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="companion" id="companionAvatar" aria-hidden="true"></div>
+
+  <button class="global-sound" id="globalSound" aria-label="开启或关闭声音" title="开启或关闭声音">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      <path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path class="sound-wave" d="M18.5 5.5a9 9 0 0 1 0 13" />
+      <path class="sound-slash" d="m4 4 16 16" />
+    </svg>
+  </button>
+
+  <main id="app">
+    <!--  Landing  -->
+    <section class="screen landing active" id="screen-landing">
+      <div class="landing-bg"></div>
+      <div class="mist mist-a"></div>
+      <div class="mist mist-b"></div>
+      <div class="sun-halo"></div>
+      <div class="landing-shade"></div>
+      <div class="landing-content">
+        <h1 class="reveal delay-1">兜兜仙山</h1>
+        <div class="title-rule reveal delay-2"><span></span><i>✦</i><span></span></div>
+        <p class="landing-sub reveal delay-3">云起时，心自静。</p>
+        <button class="primary-btn reveal delay-4" id="enterBtn">
+          <span>入山</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!--  Character selection  -->
+    <section class="screen character" id="screen-character">
+      <div class="character-bg"></div>
+      <div class="section-head">
+        <p class="eyebrow">第一步 · 选择山中身份</p>
+        <h2>你以何种模样入山？</h2>
+        <p class="section-sub">山门从不问来处。选一位喜欢的同行者，陪你走过这片云海。</p>
+      </div>
+      <div class="char-grid" id="charGrid">
+        <button class="char-card" data-char="cultivator-m" data-name="修仙者 · 男">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-cultivator-m.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系男修仙者" />
+          <span class="char-name">修仙者 · 男</span>
+          <span class="char-desc">一剑一云，心在山海</span>
+        </button>
+        <button class="char-card" data-char="cultivator-f" data-name="修仙者 · 女">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-cultivator-f.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系女修仙者" />
+          <span class="char-name">修仙者 · 女</span>
+          <span class="char-desc">提灯采莲，步履生风</span>
+        </button>
+        <button class="char-card" data-char="mortal-m" data-name="凡人 · 男">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-mortal-m.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系凡人男子" />
+          <span class="char-name">凡人 · 男</span>
+          <span class="char-desc">携一篮山茶，慢慢走</span>
+        </button>
+        <button class="char-card" data-char="mortal-f" data-name="凡人 · 女">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-mortal-f.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系凡人女子" />
+          <span class="char-name">凡人 · 女</span>
+          <span class="char-desc">野花在怀，岁月温柔</span>
+        </button>
+        <button class="char-card" data-char="monkey" data-name="灵猴">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-monkey.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系小灵猴" />
+          <span class="char-name">灵猴</span>
+          <span class="char-desc">林间小友，最会寻欢</span>
+        </button>
+        <button class="char-card" data-char="panda" data-name="熊猫">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-panda.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系小熊猫" />
+          <span class="char-name">熊猫</span>
+          <span class="char-desc">抱竹而坐，憨态可掬</span>
+        </button>
+      </div>
+      <div class="name-row">
+        <label for="playerNameInput">先在山中留下你的名字</label>
+        <input type="text" id="playerNameInput" maxlength="10" placeholder="例如：小满、青禾、阿远（可留空）" autocomplete="off" />
+        <span>入山后，名字会跟在你的角色身边</span>
+      </div>
+      <div class="char-footer">
+        <p id="charHint">请挑选一位同行者</p>
+        <button class="primary-btn small" id="toMountainBtn" disabled>
+          <span>随缘入山</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!--  入山跳跃：选人后用所选人物跃上五重云台  -->
+    <section class="screen mini-game" id="screen-jump">
+      <div class="mg-bg mg-bg-match"></div>
+      <div class="mg-top">
+        <div class="brand"><span class="brand-mark">✦</span> 跃上云台 · 入山</div>
+        <button class="text-btn light" id="jumpSkip" type="button">直接进入 →</button>
+      </div>
+      <div class="mg-wrap jump-wrap">
+        <div class="mg-panel">
+          <div><span>已跃</span><strong id="jumpCount">0 / 5</strong></div>
+          <div><span>入山</span><strong>五跃登云</strong></div>
+        </div>
+        <div class="mg-progress"><i id="jumpProgress"></i></div>
+        <div class="jump-stage" id="jumpStage"><canvas id="jumpCanvas" width="480" height="300" aria-label="入山跳跃游戏画面"></canvas></div>
+        <p class="mg-tip" id="jumpTip">点击画面或按空格，跃上云台（共五跃）</p>
+      </div>
+    </section>
+
+    <!--  Mountain hub  -->
+    <section class="screen hub" id="screen-hub">
+      <div class="hub-bg"></div>
+      <div class="hub-mist"></div>
+      <div class="hub-shade"></div>
+      <div class="hub-top">
+        <div class="brand"><span class="brand-mark">✦</span> 兜兜仙山</div>
+        <div class="hub-top-right">
+          <div class="hub-menu" id="hubMenu">
+            <button class="hub-menu-trigger" id="hubMenuTrigger" type="button" aria-label="山事">山事 <span>⌄</span></button>
+            <div class="hub-menu-list" id="hubMenuList">
+              <button class="text-btn" id="socialHubBtn">山友驿站</button>
+              <button class="text-btn" id="cardHubBtn">我的山中名片</button>
+              <button class="text-btn" id="giftCabinetBtn">我的礼物柜</button>
+              <button class="text-btn" id="messageWallBtn">修行留言</button>
+              <button class="text-btn" id="hubGuideBtn2" type="button">怎么玩</button>
+              <button class="text-btn" id="rewardShopBtn2" type="button">修行值兑换</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hub-content">
+        <!-- 极简状态栏：只留名字、修行值、签到 -->
+        <div class="hub-status" id="identityCard">
+          <div class="identity-avatar" id="identityAvatar"></div>
+          <span class="status-name" id="identityName">道友</span>
+          <span class="status-rank" id="identityRank">初入山门</span>
+          <span class="status-score">✦ <strong id="identityScore">0</strong></span>
+          <button class="hub-quick-btn" id="hubCheckinBtn" type="button">签到<i class="red-dot" id="checkinDot" hidden></i></button>
+          <!-- 以下保留但默认收起，供功能与 JS 使用 -->
+          <div class="hub-hidden" id="hubPick">
+            <span id="hubPickTag">今日推荐</span>
+            <h3 id="hubPickTitle">先去清虚观走走</h3>
+            <p id="hubPickDesc">上一炷香、点一盏烛，让山风带你慢下来。</p>
+            <button id="hubPickGo" type="button">去这里 →</button>
+          </div>
+          <div class="hub-hidden" id="hubQuick">
+            <button id="hubRecentBtn" type="button" hidden><span id="hubRecentLabel">接着玩</span></button>
+            <button id="hubGuideBtn" type="button">怎么玩</button>
+            <button id="rewardShopBtn" type="button">修行值兑换</button>
+          </div>
+          <div class="hub-hidden" id="seasonBanner"></div>
+        </div>
+        <div class="dest-grid">
+          <button class="dest-card" data-scene="taoist">
+            <div class="dest-img"><img src="assets/images/exp-taoist.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的道观" /></div>
+            <div class="dest-body">
+              <h3>清虚观</h3>
+              <p>上香、点烛、打坐，听松风。</p>
+            </div>
+          </button>
+          <button class="dest-card" data-scene="buddhist">
+            <div class="dest-img"><img src="assets/images/exp-buddhist.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的佛寺" /></div>
+            <div class="dest-body">
+              <h3>莲音寺</h3>
+              <p>一盏烛，一炷香，安放心绪。</p>
+            </div>
+          </button>
+          <button class="dest-card" data-scene="bamboo">
+            <div class="dest-img"><img src="assets/images/exp-bamboo.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="竹林中的看山大平台" /></div>
+            <div class="dest-body">
+              <h3>听山大平台</h3>
+              <p>听风观云，把心愿说给山林。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-mortal" data-scene="mortal">
+            <div class="dest-img"><img src="assets/images/mortal-town.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="清明上河图风格的凡人城镇" /></div>
+            <div class="dest-body">
+              <h3>凡人界</h3>
+              <p>走进青岚城，虹桥流水，山下人间。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-immortal" data-scene="immortal">
+            <div class="dest-img"><img src="assets/images/realm/immortal-heaven.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="云海之上的凌霄天宫" /></div>
+            <div class="dest-body">
+              <h3>仙界</h3>
+              <p>飞升天阶，凌霄宝殿，与众仙共聚。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-spirit" data-scene="spirit">
+            <div class="dest-img"><img src="assets/images/realm/spirit-realm.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="青碧幽邃的灵界秘境" /></div>
+            <div class="dest-body">
+              <h3>灵界</h3>
+              <p>灵契同心，万灵相伴，听林间风语。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-wild" data-scene="wild">
+            <div class="dest-img"><img src="assets/images/realm/wilderness-realm.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="太古蛮荒与洪荒巨兽" /></div>
+            <div class="dest-body">
+              <h3>荒界</h3>
+              <p>太古巨兽，原生天地，未被文明浸染。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-demon" data-scene="demon">
+            <div class="dest-img"><img src="assets/images/realm/demon-realm.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="幽都魔域与魔尊魔妃" /></div>
+            <div class="dest-body">
+              <h3>魔界</h3>
+              <p>幽都夜宴，与魔尊魔妃把酒言欢。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-pets" data-scene="pets">
+            <div class="dest-img"><img src="assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的灵宠" /></div>
+            <div class="dest-body">
+              <h3>灵宠空间</h3>
+              <p>十六位山海之灵，各守一方。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-herbs" data-scene="herbs">
+            <div class="dest-img"><img src="assets/images/herb-garden.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="灵气氤氲的仙草天地" /></div>
+            <div class="dest-body">
+              <h3>远古仙草</h3>
+              <p>十二株上古灵草，各有出处与寓意。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-redust" data-scene="redust">
+            <div class="dest-img"><img src="assets/images/game-lobby.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的灵童牌桌" /></div>
+            <div class="dest-body">
+              <h3>红尘往事</h3>
+              <p>掼蛋、消消乐，笑作一团。</p>
+            </div>
+          </button>
+        </div>
+        <p class="hub-footnote">不设门槛，不问来处。<span class="credit-line">音乐素材：道教之音 · Freesound (CC0) · SoundDino（免版税）</span></p>
+      </div>
+    </section>
+
+    <!--  仙界：凌霄天庭，飞升·名册·蟠桃会·封神台  -->
+    <section class="screen realm-screen immortal-realm" id="screen-immortal">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="immortalBackBtn">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">九天之上的共聚之地</div>
+          <h2 class="realm-title">仙界 · 凌霄天庭</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="realm-tabs" id="immortalTabs">
+        <button class="realm-tab active" data-tab="ascend">飞升天阶</button>
+        <button class="realm-tab" data-tab="tour">天庭巡游</button>
+        <button class="realm-tab" data-tab="roster">万友名册</button>
+        <button class="realm-tab" data-tab="feast">蟠桃会</button>
+        <button class="realm-tab" data-tab="deify">封神台</button>
+      </div>
+      <div class="realm-stage">
+        <!-- 飞升天阶 -->
+        <div class="realm-panel active" data-panel="ascend">
+          <div class="ascend-card">
+            <div class="ascend-sigil">✦</div>
+            <p class="ascend-lead">拾级而上，一步一重天</p>
+            <p class="ascend-sub">每一跃，都在名册上点亮你的名字</p>
+            <button class="realm-primary-btn" id="immortalAscendBtn" type="button">踏上升仙阶</button>
+            <p class="ascend-count" id="ascendCount"></p>
+          </div>
+        </div>
+        <!-- 天庭巡游 -->
+        <div class="realm-panel" data-panel="tour">
+          <div class="tour-card">
+            <div class="tour-preview"><video id="tourPreviewVideo" playsinline muted loop preload="metadata" poster="assets/images/realm/immortal-heaven.jpg?sharecode=JLKOKBH6WO&v=20261206v"></video></div>
+            <div class="tour-ornament">✦</div>
+            <h3>凌霄天庭 · 巡游</h3>
+            <p class="tour-sub">云海万顷，琼楼千座。随镜头穿云而上，一览九天之阔。</p>
+            <button class="realm-primary-btn" id="tourEnterBtn" type="button">步入天庭</button>
+            <div class="tour-gate" id="tourGate">
+              <div class="tour-gate-badge">第五重天 · 龙门</div>
+              <div class="tour-gate-name">天庭龙门 · 万宫朝元</div>
+              <div class="tour-gate-hint" id="tourGateHint">飞升至第五重天可启</div>
+              <button class="realm-primary-btn teal" id="tourGateBtn" type="button" style="display:none">穿越龙门</button>
+            </div>
+          </div>
+        </div>
+        <!-- 万友名册 -->
+        <div class="realm-panel" data-panel="roster">
+          <div class="roster-head">
+            <h3>凌霄宝殿 · 万友名册</h3>
+            <p>凡至此者，皆留其名</p>
+          </div>
+          <div class="roster-grid" id="immortalRoster"></div>
+        </div>
+        <!-- 蟠桃会 -->
+        <div class="realm-panel" data-panel="feast">
+          <div class="feast-card">
+            <div class="feast-ornament">✿</div>
+            <h3>瑶池蟠桃会</h3>
+            <p class="feast-sub">逢生辰与佳节，众仙共赴一席</p>
+            <div class="feast-status" id="feastStatus"></div>
+            <button class="realm-primary-btn" id="feastJoinBtn" type="button">赴会留名</button>
+            <div class="feast-guests" id="feastGuests"></div>
+          </div>
+        </div>
+        <!-- 封神台 -->
+        <div class="realm-panel" data-panel="deify">
+          <div class="deify-card">
+            <div class="deify-ornament">封</div>
+            <h3>封神台 · 赐号</h3>
+            <p class="deify-sub">山中有职，各有其名</p>
+            <div class="deify-current" id="deifyCurrent"></div>
+            <div class="deify-picker" id="deifyPicker"></div>
+            <button class="realm-primary-btn" id="deifySaveBtn" type="button">受封</button>
+          </div>
+        </div>
+      </div>
+      <div class="realm-foot">仙界同游者 <strong id="immortalOnline">0</strong> 位 · 名册长存，来去有痕</div>
+    </section>
+
+    <!--  灵界：万灵幽境，灵契·万灵园·灵语林·守夜灵  -->
+    <section class="screen realm-screen spirit-realm" id="screen-spirit">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="spiritBackBtn">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">青碧深处的相处之地</div>
+          <h2 class="realm-title">灵界 · 万灵幽境</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="realm-tabs" id="spiritTabs">
+        <button class="realm-tab active" data-tab="covenant">灵契台</button>
+        <button class="realm-tab" data-tab="garden">万灵园</button>
+        <button class="realm-tab" data-tab="whispers">灵语林</button>
+        <button class="realm-tab" data-tab="watch">守夜灵</button>
+        <button class="realm-tab" data-tab="spiritTour">万灵朝宗</button>
+      </div>
+      <div class="realm-stage">
+        <!-- 万灵朝宗 -->
+        <div class="realm-panel" data-panel="spiritTour">
+          <div class="tour-card spirit-tour-card">
+            <div class="tour-preview"><video id="spiritPreviewVideo" playsinline muted loop preload="metadata" poster="assets/images/realm/spirit-grand.jpg?sharecode=JLKOKBH6WO&v=20261206v"></video></div>
+            <div class="tour-ornament">❋</div>
+            <h3>万灵朝宗 · 灵界全景</h3>
+            <p class="tour-sub">万丈灵木，双瀑流光。白鹿青鸟悠然其间，灵气如流水荡漾天地。</p>
+            <button class="realm-primary-btn teal" id="spiritTourBtn" type="button">步入灵界深处</button>
+          </div>
+        </div>
+        <!-- 灵契台 -->
+        <div class="realm-panel active" data-panel="covenant">
+          <div class="covenant-card">
+            <div class="covenant-sigil">❋</div>
+            <h3>灵契台</h3>
+            <p class="covenant-sub">与同行之人结一纸灵契，从此山中有伴</p>
+            <div class="covenant-mine" id="covenantMine"></div>
+            <div class="covenant-form">
+              <input id="covenantPartner" type="text" maxlength="16" placeholder="同伴的名字" />
+              <input id="covenantVow" type="text" maxlength="40" placeholder="写一句契约（可选）" />
+              <button class="realm-primary-btn teal" id="covenantCreateBtn" type="button">缔结灵契</button>
+            </div>
+            <div class="covenant-list" id="covenantList"></div>
+          </div>
+        </div>
+        <!-- 万灵园 -->
+        <div class="realm-panel" data-panel="garden">
+          <div class="garden-card">
+            <h3>万灵园</h3>
+            <p class="garden-sub">灵宠与仙草在此相聚，可去朋友处走访</p>
+            <div class="garden-links">
+              <button class="garden-link" id="gardenPetsBtn" type="button"><span class="garden-link-mark">灵</span><strong>去灵宠空间</strong><small>十七位山海之灵</small></button>
+              <button class="garden-link" id="gardenHerbsBtn" type="button"><span class="garden-link-mark">草</span><strong>去远古仙草</strong><small>十二株上古灵草</small></button>
+            </div>
+            <div class="garden-note">看见朋友的灵宠仙草，不妨留一句话在灵语林。</div>
+          </div>
+        </div>
+        <!-- 灵语林 -->
+        <div class="realm-panel" data-panel="whispers">
+          <div class="whispers-card">
+            <h3>灵语林</h3>
+            <p class="whispers-sub">把想说的话系在枝头，随风留给后来人</p>
+            <div class="whisper-form">
+              <input id="whisperName" type="text" maxlength="16" placeholder="你的名字" />
+              <input id="whisperContent" type="text" maxlength="80" placeholder="写一句话…" />
+              <button class="realm-primary-btn teal" id="whisperSendBtn" type="button">系上枝头</button>
+            </div>
+            <div class="whisper-list" id="whisperList"></div>
+          </div>
+        </div>
+        <!-- 守夜灵 -->
+        <div class="realm-panel" data-panel="watch">
+          <div class="watch-card">
+            <div class="watch-sigil">☾</div>
+            <h3>守夜灵</h3>
+            <p class="watch-sub">此刻正在林间的道友</p>
+            <div class="watch-list" id="watchList"></div>
+            <div class="watch-foot">来过的人，都会在这里留下一盏微光。</div>
+          </div>
+        </div>
+      </div>
+      <div class="realm-foot">灵界同游者 <strong id="spiritOnline">0</strong> 位 · 细水长流，常有相伴</div>
+    </section>
+
+    <!--  红尘往事：六款小游戏，与凡人界并列  -->
+    <!--  荒界 · 太古荒原：未被仙魔文明浸染的原生天地  -->
+    <section class="screen realm-screen wild-realm" id="screen-wild">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="wildBackBtn">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">文明未至 · 万灵初生</div>
+          <h2 class="realm-title">荒界 · 太古荒原</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="realm-tabs" id="wildTabs">
+        <button class="realm-tab active" data-tab="beasts">巨兽契</button>
+        <button class="realm-tab" data-tab="trial">荒野试炼</button>
+        <button class="realm-tab" data-tab="breath">原初之息</button>
+        <button class="realm-tab" data-tab="wildTour">洪荒凝望</button>
+      </div>
+      <div class="realm-stage">
+        <!-- 巨兽契 -->
+        <div class="realm-panel active" data-panel="beasts">
+          <div class="wild-card">
+            <div class="wild-sigil">✧</div>
+            <h3>太古六兽 · 择一而契</h3>
+            <p class="wild-sub">洪荒之初，万灵无形。择一太古巨兽立契，荒界便有了你的影子。</p>
+            <div class="beast-grid" id="beastGrid"></div>
+            <p class="wild-mine" id="beastMine"></p>
+          </div>
+        </div>
+        <!-- 荒野试炼 -->
+        <div class="realm-panel" data-panel="trial">
+          <div class="wild-card">
+            <div class="wild-sigil">✦</div>
+            <h3>荒野试炼</h3>
+            <p class="wild-sub">踏入原生天地，每日三次，随缘所得皆是造化。</p>
+            <button class="realm-primary-btn amber" id="wildTrialBtn" type="button">踏入荒野</button>
+            <p class="wild-mine" id="trialCount"></p>
+            <div class="trial-result" id="trialResult"></div>
+          </div>
+        </div>
+        <!-- 原初之息 -->
+        <div class="realm-panel" data-panel="breath">
+          <div class="wild-card">
+            <div class="wild-sigil">❋</div>
+            <h3>原初之息</h3>
+            <p class="wild-sub">在没有文字的地方，留下一句给天地的低语。</p>
+            <div class="whisper-form">
+              <input id="breathInput" type="text" maxlength="60" placeholder="对这片蛮荒说一句话…" />
+              <button class="realm-primary-btn amber" id="breathSendBtn" type="button">留下此息</button>
+            </div>
+            <div class="whisper-list" id="breathList"></div>
+          </div>
+        </div>
+        <!-- 洪荒凝望 -->
+        <div class="realm-panel" data-panel="wildTour">
+          <div class="tour-card wild-tour-card">
+            <div class="gaze-preview wild-gaze-preview"></div>
+            <div class="tour-ornament">✧</div>
+            <h3>洪荒凝望 · 太古荒原</h3>
+            <p class="tour-sub">玄龟驮山，鲲鹏垂天，江河未名，草木无字。凝望这片未被文明惊扰的天地。</p>
+            <button class="realm-primary-btn amber" id="wildGazeBtn" type="button">凝望荒原</button>
+          </div>
+        </div>
+      </div>
+      <div class="realm-foot">荒界 · <strong id="wildOnline">0</strong> 位道友已立契</div>
+    </section>
+
+    <!--  魔界 · 幽都魔域：邪魅华丽而非恐怖，魔尊魔妃皆绝色  -->
+    <section class="screen realm-screen demon-realm" id="screen-demon">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="demonBackBtn">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">血月为证 · 幽都夜宴</div>
+          <h2 class="realm-title">魔界 · 幽都魔域</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="realm-tabs" id="demonTabs">
+        <button class="realm-tab active" data-tab="avatars">魔尊谱</button>
+        <button class="realm-tab" data-tab="pact">魔契</button>
+        <button class="realm-tab" data-tab="banquet">夜宴留名</button>
+        <button class="realm-tab" data-tab="demonTour">魔域凝望</button>
+      </div>
+      <div class="realm-stage">
+        <!-- 魔尊谱 -->
+        <div class="realm-panel active" data-panel="avatars">
+          <div class="demon-card">
+            <div class="demon-sigil">✦</div>
+            <h3>魔尊谱 · 择一为相</h3>
+            <p class="demon-sub">此间无狰狞，只有绝色。择一魔尊魔妃为你在魔界的形容。</p>
+            <div class="demon-grid" id="demonGrid"></div>
+            <p class="demon-mine" id="demonMine"></p>
+          </div>
+        </div>
+        <!-- 魔契 -->
+        <div class="realm-panel" data-panel="pact">
+          <div class="demon-card">
+            <div class="demon-sigil">❖</div>
+            <h3>魔契台</h3>
+            <p class="demon-sub">幽都之中，一诺为重。与一人结契，血月为证。</p>
+            <div class="covenant-mine" id="demonPactMine"></div>
+            <div class="covenant-form">
+              <input id="demonPactPartner" type="text" maxlength="24" placeholder="契友之名" />
+              <input id="demonPactVow" type="text" maxlength="60" placeholder="立一句魔契…" />
+              <button class="realm-primary-btn crimson" id="demonPactBtn" type="button">缔结魔契</button>
+            </div>
+          </div>
+        </div>
+        <!-- 夜宴留名 -->
+        <div class="realm-panel" data-panel="banquet">
+          <div class="demon-card">
+            <div class="demon-sigil">✧</div>
+            <h3>幽都夜宴</h3>
+            <p class="demon-sub">魔尊魔妃把酒言欢，留一句在此，便是夜宴中人。</p>
+            <div class="whisper-form">
+              <input id="banquetInput" type="text" maxlength="60" placeholder="夜宴上，你想说…" />
+              <button class="realm-primary-btn crimson" id="banquetSendBtn" type="button">留名夜宴</button>
+            </div>
+            <div class="whisper-list" id="banquetList"></div>
+          </div>
+        </div>
+        <!-- 魔域凝望 -->
+        <div class="realm-panel" data-panel="demonTour">
+          <div class="tour-card demon-tour-card">
+            <div class="gaze-preview demon-gaze-preview"></div>
+            <div class="tour-ornament">✦</div>
+            <h3>魔域凝望 · 幽都魔域</h3>
+            <p class="tour-sub">血月悬于魔宫之上，彼岸花开遍深渊，魔尊与魔妃谈笑其间——此间邪恶，却也风华绝代。</p>
+            <button class="realm-primary-btn crimson" id="demonGazeBtn" type="button">凝望魔域</button>
+          </div>
+        </div>
+      </div>
+      <div class="realm-foot">魔界 · <strong id="demonOnline">0</strong> 位道友已入幽都</div>
+    </section>
+
+    <section class="screen redust-hub" id="screen-redust">
+      <div class="hub-bg"></div>
+      <div class="hub-shade"></div>
+      <div class="gd-top">
+        <button class="text-btn light" id="redustBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 红尘往事</div>
+      </div>
+      <div class="hub-content">
+        <p class="eyebrow">山外有山 · 游艺天地</p>
+        <h2>红尘往事</h2>
+        <p class="hub-sub">牌桌上的输赢、云层里的战机、竹径上的小蛇——都是红尘里的一点热闹。<br />玩累了，随时回山里坐一会儿。</p>
+        <div class="dest-grid">
+          <button class="dest-card dest-card-game" data-scene="game">
+            <div class="dest-img"><img src="assets/images/game-lobby.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云海中的灵童牌桌" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">三缺一 · 就等你</span>
+              <h3>灵童牌桌</h3>
+              <p>挑三位灵童入局，按淮安规矩打一局掼蛋：级牌、逢人配、进贡、双下升三级，还会开口念出台词。</p>
+              <span class="dest-link">入座开局 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-match" data-scene="match3">
+            <div class="dest-img"><img src="assets/images/game-lobby.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="灵犀消消乐" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">指尖生花 · 步步有喜</span>
+              <h3>灵犀消消乐</h3>
+              <p>交换仙山灵物，三枚连成一线即可消除。连锁翻倍，步数有限，一关一关往上闯。</p>
+              <span class="dest-link">开始闯关 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-shoot" data-scene="shooter">
+            <div class="dest-img"><img src="assets/images/game-table.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="云端战斗机" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">御风而行 · 护住三心</span>
+              <h3>云端战斗机</h3>
+              <p>驾驶灵舟冲破云层，鼠标或手指操控，子弹自动发射。击落敌机，护住三颗心。</p>
+              <span class="dest-link">起飞迎敌 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-match" data-scene="arcade2048">
+            <div class="dest-img"><img src="assets/images/game-lobby.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="2048 数字合璧" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">合出一个好彩头</span>
+              <h3>仙山 2048</h3>
+              <p>滑动或按方向键合并相同数字，一路合出 2048。每一步都要留好退路。</p>
+              <span class="dest-link">开始合璧 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-shoot" data-scene="snake">
+            <div class="dest-img"><img src="assets/images/exp-bamboo.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="竹林贪吃蛇" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">竹径寻果 · 慢慢长大</span>
+              <h3>竹径贪吃蛇</h3>
+              <p>操纵小青蛇穿过竹径，吞食灵果长大。别撞墙，也别咬到自己。</p>
+              <span class="dest-link">进入竹径 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-game" data-scene="tetris">
+            <div class="dest-img"><img src="assets/images/game-table.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="方块落阵" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">落子无悔 · 消去烦恼</span>
+              <h3>云宫方块</h3>
+              <p>旋转下落方块，填满整行即可消除。节奏会越来越快，看你能撑到第几关。</p>
+              <span class="dest-link">开始落阵 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-match" data-scene="stack">
+            <div class="dest-img"><img src="assets/images/pet-phoenix.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="灵宠灵草叠叠消" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">三层叠塔 · 三枚同消</span>
+              <h3>灵宠叠叠消</h3>
+              <p>点取灵宠与灵草，凑齐三枚相同即可消除。七格 slot 满了就输了，善用洗牌与撤回。</p>
+              <span class="dest-link">开始叠塔 <i>→</i></span>
+            </div>
+          </button>
+          <button class="dest-card dest-card-game" data-scene="gomoku">
+            <div class="dest-img"><img src="assets/images/game-lobby.jpg?sharecode=JLKOKBH6WO&v=20261205p" alt="五子棋" /></div>
+            <div class="dest-body">
+              <span class="dest-tag">落子如兵 · 五子为胜</span>
+              <h3>云台五子棋</h3>
+              <p>与山灵对弈，横竖斜先连成五子者胜。落子无悔，静心思考。</p>
+              <span class="dest-link">对弈一局 <i>→</i></span>
+            </div>
+          </button>
+        </div>
+        <p class="hub-footnote">山里人常说：会玩的人，也会安心。</p>
+      </div>
+    </section>
+
+    <!--  灵宠空间：与凡人界并列的独立模块，四位灵宠  -->
+    <section class="screen pets-hub" id="screen-pets">
+      <div class="pets-bg"></div>
+      <div class="pets-shade"></div>
+      <div class="pets-top">
+        <button class="text-btn light" id="petsBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 灵宠空间</div>
+        <div class="pets-topright">
+          <div class="pets-stones"><span>◈ 灵石</span><strong id="petsStones">0</strong><button class="pets-exchange" id="dragonExchange" type="button">10 修行值换一颗</button></div>
+          <div class="pets-score"><span>修行值</span><strong id="petsScore">0</strong></div>
+        </div>
+      </div>
+      <div class="pets-content">
+        <p class="eyebrow">山海有灵 · 十七位同行</p>
+        <h2>云海之上，有灵来仪</h2>
+        <p class="pets-sub">应龙行云、金乌浴日、凤凰涅槃、玉兔戏月，白泽知世、九尾狐戏月、麒麟踏焰、鲲鹏击浪；白鹿踏溪、鲛人泣珠、青鸟传书、重明守山；又有师徒西行、玄鹤独舞、貔貅纳福、山鬼幽兰。寻一位有缘的，喂它一块灵石，看它蜕变。</p>
+        <div class="room-grid pets-grid" id="petsGrid">
+          <button class="room-card room-card-pet" data-room="dragon" style="--room-img:url('assets/images/dragon-cover.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">龙</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>有翼之龙 · 行云布雨</small>
+              <strong>应龙</strong>
+              <em>应龙行云，扶摇直上九万里</em>
+              <span class="room-enter">去见应龙 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="jinwu" style="--room-img:url('assets/images/pet-jinwu.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">乌</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>扶桑神鸟 · 驮日而行</small>
+              <strong>金乌</strong>
+              <em>金乌振翅，扶桑树上烈日当空</em>
+              <span class="room-enter">去见金乌 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="phoenix" style="--room-img:url('assets/images/pet-phoenix.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">凰</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>浴火重生 · 百鸟之王</small>
+              <strong>凤凰</strong>
+              <em>凤凰涅槃，浴火重生扶摇直上</em>
+              <span class="room-enter">去见凤凰 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="rabbits" style="--room-img:url('assets/images/pet-rabbits.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">兔</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>月宫捣药 · 桂下嬉戏</small>
+              <strong>玉兔</strong>
+              <em>两只玉兔，在月宫桂树下嬉戏</em>
+              <span class="room-enter">去见玉兔 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="baize" style="--room-img:url('assets/images/pet-baize.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">泽</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>知世之灵 · 洞悉万物</small>
+              <strong>白泽</strong>
+              <em>白泽现世，万物之情皆知</em>
+              <span class="room-enter">去见白泽 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="fox" style="--room-img:url('assets/images/pet-fox.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">狐</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>青丘月华 · 九尾生辉</small>
+              <strong>九尾狐</strong>
+              <em>青丘之狐，九尾在月下生辉</em>
+              <span class="room-enter">去见九尾狐 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="qilin" style="--room-img:url('assets/images/pet-qilin.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">麟</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>踏焰祥瑞 · 福泽四方</small>
+              <strong>麒麟</strong>
+              <em>麒麟踏焰，祥瑞自天而降</em>
+              <span class="room-enter">去见麒麟 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="kunpeng" style="--room-img:url('assets/images/pet-kunpeng.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">鹏</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>北冥击浪 · 扶摇万里</small>
+              <strong>鲲鹏</strong>
+              <em>北冥有鱼，化而为鹏，水击三千里</em>
+              <span class="room-enter">去见鲲鹏 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="fuzhu" style="--room-img:url('assets/images/pet-fuzhu.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">鹿</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>山海白鹿 · 踏水而行</small>
+              <strong>夫诸</strong>
+              <em>白鹿踏溪，水波随步而生</em>
+              <span class="room-enter">去见夫诸 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="jiaoren" style="--room-img:url('assets/images/pet-jiaoren.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">鲛</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>南海之灵 · 泣泪成珠</small>
+              <strong>鲛人</strong>
+              <em>沧海月明，一泪化珠</em>
+              <span class="room-enter">去见鲛人 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="qingniao" style="--room-img:url('assets/images/pet-qingniao.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">青</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>西王母使 · 云间传书</small>
+              <strong>青鸟</strong>
+              <em>青鸟衔书，越云海而来</em>
+              <span class="room-enter">去见青鸟 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="chongming" style="--room-img:url('assets/images/pet-chongming.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">明</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>双瞳瑞鸟 · 镇守山门</small>
+              <strong>重明鸟</strong>
+              <em>重明双瞳，光照幽冥</em>
+              <span class="room-enter">去见重明鸟 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="xiyou" style="--room-img:url('assets/images/pet-xiyou.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">游</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>师徒四人 · 一路西行</small>
+              <strong>西游师徒</strong>
+              <em>一路向西，师徒四人同行</em>
+              <span class="room-enter">去见师徒 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="xuanhe" style="--room-img:url('assets/images/pet-xuanhe.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">鹤</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>松间独舞 · 月明风清</small>
+              <strong>玄鹤</strong>
+              <em>玄鹤独舞，松间月明</em>
+              <span class="room-enter">去见玄鹤 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="pixiu" style="--room-img:url('assets/images/pet-pixiu.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">貔</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>镇守山门 · 纳福迎祥</small>
+              <strong>貔貅</strong>
+              <em>貔貅镇山，纳福迎祥</em>
+              <span class="room-enter">去见貔貅 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="shangui" style="--room-img:url('assets/images/pet-shangui.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">鬼</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>幽兰山阿 · 乘云而来</small>
+              <strong>山鬼</strong>
+              <em>山鬼乘云，幽兰满袖</em>
+              <span class="room-enter">去见山鬼 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card room-card-pet" data-room="zhulong" style="--room-img:url('assets/images/pet-zhulong.jpg?sharecode=JLKOKBH6WO&v=20261206v')">
+            <span class="room-index">烛</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>钟山之神 · 睁眼为昼</small>
+              <strong>烛龙</strong>
+              <em>烛龙睁眼为昼，闭眼为夜</em>
+              <span class="room-enter">去见烛龙 <i>→</i></span>
+            </span>
+          </button>
+        </div>
+        <p class="pets-footnote">轻点一处，便能与它相见 · 按 Esc 回到山中</p>
+      </div>
+    </section>
+
+    <!--  远古仙草：十株有上古出处的灵草，各有名字、功效与寓意  -->
+    <section class="screen herbs-hub" id="screen-herbs">
+      <div class="herbs-bg"></div>
+      <div class="herbs-shade"></div>
+      <div class="herbs-top">
+        <button class="text-btn light" id="herbsBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 远古仙草</div>
+        <div class="herbs-count"><span id="herbsFound">0</span> / 12 已识</div>
+      </div>
+      <div class="herbs-content">
+        <p class="eyebrow">太古遗植 · 百草有灵</p>
+        <h2>十二株远古仙草</h2>
+        <p class="herbs-sub">从混沌青莲到山海沙棠，十株各有出处的上古灵草。轻点一株，与它结个缘。</p>
+        <div class="herbs-grid" id="herbsGrid"></div>
+      </div>
+    </section>
+
+    <!--  仙草全屏影像：与灵宠空间同源的沉浸式详情  -->
+    <div class="herb-world" id="herbOverlay" hidden>
+      <video class="herb-world-video" id="herbVideo" muted playsinline loop preload="none" poster=""></video>
+      <div class="herb-world-shade"></div>
+      <div class="herb-world-topbar">
+        <button class="dragon-back" id="herbClose" type="button">← 回到仙草空间</button>
+        <div class="herb-world-title" id="herbName">仙草</div>
+        <span class="herb-world-index" id="herbIndex">第 01 株</span>
+      </div>
+      <div class="herb-world-caption">
+        <p class="herb-world-origin" id="herbOrigin"></p>
+        <h2 class="herb-world-name" id="herbNameBig">仙草</h2>
+        <p class="herb-world-effect" id="herbEffect"></p>
+        <p class="herb-world-meaning" id="herbMeaning"></p>
+      </div>
+      <div class="herb-world-bottom">
+        <button class="herb-remember" id="herbRemember" type="button">✦ 记住这株</button>
+        <span class="herb-world-hint">静静看它一会儿 · 按 Esc 返回</span>
+      </div>
+    </div>
+
+    <!--  凡人界：清明上河图风格的凡人城镇 · 新首页  -->
+    <section class="screen mortal-town" id="screen-mortal-town">
+      <div class="town-bg"></div>
+      <div class="town-shade"></div>
+      <div class="town-top">
+        <button class="text-btn light" id="townBackBtn">← 回到山中</button>
+        <div class="town-brand"><span class="brand-mark">✦</span> 凡人界 · 青岚城</div>
+        <div class="mortal-score"><span>修行值</span><strong id="townScore">0</strong></div>
+      </div>
+      <div class="town-content">
+        <div class="town-heading">
+          <p class="eyebrow">清明上河 · 山下人间</p>
+          <h2>桥上人往来，河边烟火生</h2>
+          <p class="town-sub">仙山不问来处，也舍不得人间这一口热气。走进青岚城的街巷，看看凡人把日子过成了什么样。</p>
+        </div>
+        <div class="town-streets">
+          <button class="street-card" id="streetCollection" type="button">
+            <span class="street-mark">藏</span>
+            <span class="street-body"><strong>十间收藏室</strong><small>风与自由、烟火与静气，十种认真生活的理由</small></span>
+            <span class="street-arrow">→</span>
+          </button>
+          <button class="street-card" id="streetManor" type="button">
+            <span class="street-mark">府</span>
+            <span class="street-body"><strong>洞府街</strong><small>二十扇官府门，题上自己的府名，推门是五进院落</small></span>
+            <span class="street-arrow">→</span>
+          </button>
+          <button class="street-card" id="streetChat" type="button">
+            <span class="street-mark">谈</span>
+            <span class="street-body"><strong>街巷闲谈</strong><small>茶楼酒肆里，留一句给街坊的话</small></span>
+            <span class="street-arrow">→</span>
+          </button>
+          <button class="street-card" id="streetChangan" type="button">
+            <span class="street-mark">宴</span>
+            <span class="street-body"><strong>长安夜宴</strong><small>万家灯火，满城烟花 — 看一眼盛世大唐</small></span>
+            <span class="street-arrow">→</span>
+          </button>
+        </div>
+        <div class="town-chat" id="townChatBox" hidden>
+          <div class="town-chat-head"><span>街巷闲谈 · 留一句</span><button class="text-btn light" id="townChatClose" type="button">收起 ✕</button></div>
+          <div class="whisper-form">
+            <input id="townChatInput" type="text" maxlength="60" placeholder="今日街上遇见了什么…" />
+            <button class="realm-primary-btn amber" id="townChatSend" type="button">说给街坊听</button>
+          </div>
+          <div class="whisper-list" id="townChatList"></div>
+        </div>
+        <p class="town-footnote">青瓦白墙，虹桥流水 — 此处无仙法，只有人间。</p>
+      </div>
+    </section>
+
+    <!--  凡人界：盛世长安烟花全屏播放  -->
+    <div class="gaze-overlay gaze-changan" id="changanOverlay">
+      <div class="gaze-bg" style="background-image:url('assets/images/changan-fireworks.jpg?sharecode=JLKOKBH6WO&v=20261206v')"></div>
+      <video class="gaze-video" id="changanVideo" playsinline muted loop preload="none"></video>
+      <div class="gaze-shade"></div>
+      <div class="gaze-caption">
+        <div class="gaze-kicker">万 家 灯 火 · 满 城 烟 花</div>
+        <div class="gaze-title">一 眼 长 安 &nbsp; 盛 世 大 唐</div>
+        <div class="gaze-sub">火树银花不夜天，长安城里共此时</div>
+      </div>
+      <button class="gaze-close" id="changanClose" type="button">收起 ✕</button>
+    </div>
+
+    <!--  凡人界：十间收藏室入口  -->
+    <section class="screen mortal-hub" id="screen-mortal">
+      <div class="mortal-bg"></div>
+      <div class="mortal-shade"></div>
+      <div class="mortal-top">
+        <button class="text-btn light" id="mortalBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 凡人界</div>
+        <div class="mortal-score"><span>修行值</span><strong id="mortalScore">0</strong></div>
+      </div>
+      <div class="mortal-content">
+        <p class="eyebrow">凡人的十份热爱 · 立体收藏室</p>
+        <h2>山下的烟火，也值得好好收藏</h2>
+        <p class="mortal-sub">仙山不问来处，也不必斩断人间欢喜。十间立体收藏室，十种认真生活的理由。推开一扇门，看看他们把热爱藏在了哪里。</p>
+        <div class="room-grid" id="roomGrid">
+          <button class="room-card" data-room="moto" style="--room-img:url('assets/images/room-moto.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">壹</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其一 · 风与自由</small>
+              <strong>摩托车收藏室</strong>
+              <em>引擎与皮革，是自由的另一种说法</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="fishing" style="--room-img:url('assets/images/room-fishing.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">贰</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其二 · 水边等候</small>
+              <strong>钓鱼渔具收藏室</strong>
+              <em>一竿一线，等一场水边的安静</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="gaming" style="--room-img:url('assets/images/room-gaming.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">叁</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其三 · 另一个世界</small>
+              <strong>高档游戏房</strong>
+              <em>another world，藏在屏幕亮起的一瞬</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="whisky" style="--room-img:url('assets/images/room-whisky.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">肆</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其四 · 琥珀时光</small>
+              <strong>威士忌收藏室</strong>
+              <em>琥珀色的光，慢慢沉淀成时间</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="kitchen" style="--room-img:url('assets/images/room-kitchen.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">伍</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其五 · 人间烟火</small>
+              <strong>超大厨房 + 美食收藏</strong>
+              <em>人间烟火气，最抚凡人心</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="coffee" style="--room-img:url('assets/images/room-coffee.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">陆</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其六 · 一杯温柔</small>
+              <strong>手冲咖啡收藏室</strong>
+              <em>慢下来的一杯，是对自己的温柔</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="vinyl" style="--room-img:url('assets/images/room-vinyl.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">柒</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其七 · 唱针落下</small>
+              <strong>黑胶唱片音乐室</strong>
+              <em>唱针落下，时间便有了温度</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="camera" style="--room-img:url('assets/images/room-camera.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">捌</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其八 · 留住一瞬</small>
+              <strong>复古相机收藏室</strong>
+              <em>把一瞬间，留成一辈子</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="calligraphy" style="--room-img:url('assets/images/room-calligraphy.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">玖</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其九 · 笔墨静气</small>
+              <strong>文房书画收藏室</strong>
+              <em>一笔一画，写着凡人的静气</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+          <button class="room-card" data-room="stargazing" style="--room-img:url('assets/images/room-stargazing.jpg?sharecode=JLKOKBH6WO&v=20261205p')">
+            <span class="room-index">拾</span>
+            <span class="room-visual"></span>
+            <span class="room-info">
+              <small>其十 · 抬头看星</small>
+              <strong>观星天文收藏室</strong>
+              <em>抬头看看，宇宙也在看着你</em>
+              <span class="room-enter">进入空间 <i>→</i></span>
+            </span>
+          </button>
+        </div>
+        <div class="manor-entry" id="manorEntry">
+          <div class="manor-entry-art"></div>
+          <div class="manor-entry-body">
+            <span class="manor-entry-tag">邀请制 · 十席洞府</span>
+            <h3>洞府街 · 二十扇官府门</h3>
+            <p>受邀的山友可在此择一扇府门，题上自己的府名。一经落名，便归你有，别人不能再占。推门而入，是五进院落的红楼府邸。</p>
+            <span class="manor-entry-link" id="manorEntryLink">去看我的洞府 <i>→</i></span>
+          </div>
+        </div>
+        <p class="mortal-footnote">按住鼠标拖动，可在收藏室里环视四周 · 点击藏品，收下凡人的故事</p>
+      </div>
+    </section>
+
+    <!--  凡人界：洞府街 · 二十扇官府门  -->
+    <section class="screen manor-hall" id="screen-manor">
+      <div class="manor-hall-bg"></div>
+      <div class="manor-hall-shade"></div>
+      <div class="manor-hall-top">
+        <button class="text-btn light" id="manorBackBtn">← 返回凡人界</button>
+        <div class="brand"><span class="brand-mark">✦</span> 洞府街</div>
+        <div class="manor-mine" id="manorMine">尚未落名</div>
+      </div>
+      <div class="manor-hall-content">
+        <p class="eyebrow">长安二十第 · 五坊风华</p>
+        <h2>择一扇门，题你的府名</h2>
+        <p class="manor-hall-sub">王府宫阙、名门望族、诗酒雅居、胡商宝肆、园林别院 — 五坊各四席。落名之后，这扇门便永远为你留着。</p>
+        <div class="manor-grid" id="manorGrid"></div>
+        <p class="manor-footnote">一人只占一席 · 落名后不可改换 · 门内是五进院落</p>
+      </div>
+    </section>
+
+    <!--  凡人界：五进院落府邸  -->
+    <section class="screen manor-view" id="screen-manor-view">
+      <div class="manor-view-bg" id="manorViewBg"></div>
+      <div class="manor-view-shade"></div>
+      <div class="manor-view-top">
+        <button class="text-btn light" id="manorViewBackBtn">← 回到洞府街</button>
+        <div class="manor-plaque" id="manorPlaque">无名府</div>
+        <div class="manor-owner" id="manorOwner">山友之府</div>
+      </div>
+      <div class="manor-view-content">
+        <div class="manor-courts" id="manorCourts"></div>
+        <p class="manor-view-foot">五进院落 · 一进一重天</p>
+      </div>
+    </section>
+
+    <!--  凡人界：三维收藏室  -->
+    <section class="screen vault" id="screen-vault">
+      <div class="vault-stage" id="vaultStage">
+        <div class="vault-world" id="vaultWorld">
+          <div class="vault-face vault-back" id="vaultBack"></div>
+          <div class="vault-face vault-wall vault-wall-left"></div>
+          <div class="vault-face vault-wall vault-wall-right"></div>
+          <div class="vault-face vault-floor"></div>
+          <div class="vault-face vault-ceiling"></div>
+          <div class="vault-platform"></div>
+          <div class="vault-artifacts" id="vaultArtifacts"></div>
+          <div class="vault-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="vault-vignette"></div>
+      <div class="vault-top">
+        <button class="text-btn light" id="vaultBackBtn">← 返回凡人界</button>
+        <div class="vault-room-name" id="vaultRoomName">摩托车收藏室</div>
+        <div class="vault-top-actions">
+          <button class="chat-fab small" id="vaultQuizBtn">✦ 答题领礼</button>
+          <button class="chat-fab small" id="vaultChatBtn">✦ 聊两句</button>
+          <div class="vault-score"><span>✦</span><strong id="vaultScore">0</strong></div>
+        </div>
+      </div>
+      <div class="vault-guide" id="vaultGuide">按住拖动 · 环视这间收藏室</div>
+      <button class="vault-reset" id="vaultReset" title="回正视角">⌖ 回正视角</button>
+      <div class="vault-bottom">
+        <button class="vault-nav" id="vaultPrev" aria-label="上一间收藏室">←</button>
+        <div class="vault-desc">
+          <span class="vault-kicker" id="vaultKicker">凡人收藏室 · 壹</span>
+          <h2 id="vaultTitle">摩托车收藏室</h2>
+          <p id="vaultText"></p>
+          <div class="vault-progress" id="vaultProgress"></div>
+        </div>
+        <button class="vault-nav" id="vaultNext" aria-label="下一间收藏室">→</button>
+      </div>
+    </section>
+
+    <!--  灵童牌桌：选人  -->
+    <section class="screen game-lobby" id="screen-game-lobby">
+      <div class="gd-lobby-bg"></div>
+      <div class="gd-lobby-shade"></div>
+      <div class="gd-top">
+        <button class="text-btn light" id="gdLobbyBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 灵童牌桌</div>
+        <div class="gd-level"><span>当前玩法</span><strong>淮安掼蛋 · 打2起</strong></div>
+      </div>
+      <div class="gd-lobby-content">
+        <p class="eyebrow">第五处天地 · 灵童掼蛋</p>
+        <h2>选三位灵童，凑一桌热闹</h2>
+        <p class="gd-lobby-sub">依次点选：左手、对家（你的队友）、右手。两副牌四人两队，按江苏淮安掼蛋规矩打：级牌、逢人配、进贡抗贡、双下升三级，从 2 一路打到 A。每位灵童都有自己的口头禅，还会开口念出来。</p>
+        <div class="gd-slots" id="gdSlots">
+          <div class="gd-slot" data-slot="0"><small>左手 · 对手</small><span>待选</span></div>
+          <div class="gd-slot" data-slot="1"><small>对家 · 队友</small><span>待选</span></div>
+          <div class="gd-slot" data-slot="2"><small>右手 · 对手</small><span>待选</span></div>
+        </div>
+        <div class="gd-guide-grid" id="gdGuideGrid"></div>
+        <div class="gd-lobby-actions">
+          <button class="primary-btn small" id="gdStartBtn" disabled><span>入座开局</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <p id="gdLobbyHint">已选 0 / 3 位灵童</p>
+        </div>
+        <p class="gd-rule-note">淮安牌型：单张、对子、三张、三带二、五张顺子、同花顺、三连对、钢板（两连三）、炸弹、天王炸弹。红桃级牌是「逢人配」，可配除大小王外的任意牌型。牌力：大王 &gt; 小王 &gt; 级牌 &gt; A &gt; K &gt; … &gt; 2。头游加对家二游升三级，加三游升二级，加末游升一级；打 A 时对家非末游才可过 A。</p>
+      </div>
+    </section>
+
+    <!--  灵童牌桌：对局（淮安掼蛋）  -->
+    <section class="screen game-table" id="screen-game">
+      <div class="gd-table-bg"></div>
+      <div class="gd-table-shade"></div>
+      <div class="gd-top">
+        <button class="text-btn light" id="gdGameBackBtn">← 离席</button>
+        <div class="brand"><span class="brand-mark">✦</span> 灵童牌桌</div>
+        <div class="gd-top-right">
+          <label class="gd-voice-toggle"><input type="checkbox" id="gdVoiceToggle" checked /> 语音</label>
+          <button class="gd-mini-btn" id="gdSortBtn" type="button">理牌</button>
+          <span id="gdLevel" hidden>2</span>
+        </div>
+      </div>
+      <div class="gd-scorebar">
+        <div class="gd-team gd-team-us">
+          <span class="gd-team-name">我方 · 道友与对家</span>
+          <strong id="gdOurLevel">打2</strong>
+          <em>同队共进退</em>
+        </div>
+        <div class="gd-score-mid">
+          <span id="gdRound">第 1 副</span>
+          <strong id="gdCurrentLevel">打2</strong>
+          <small>淮安掼蛋</small>
+        </div>
+        <div class="gd-team gd-team-them">
+          <span class="gd-team-name">对方 · 两位灵童</span>
+          <strong id="gdTheirLevel">打2</strong>
+          <em>对家同队</em>
+        </div>
+      </div>
+      <div class="gd-board">
+        <div class="gd-seat gd-seat-top" id="gdSeat2"></div>
+        <div class="gd-seat gd-seat-left" id="gdSeat1"></div>
+        <div class="gd-seat gd-seat-right" id="gdSeat3"></div>
+        <div class="gd-center">
+          <div class="gd-turn" id="gdTurn">轮到你出牌</div>
+          <div class="gd-last-label" id="gdLastLabel">新一轮 · 自由出牌</div>
+          <div class="gd-last-cards" id="gdLastCards"><span class="gd-empty">桌上还没有牌</span></div>
+          <div class="gd-talk" id="gdTalk">三位灵童已入座，等你出牌。</div>
+          <div class="gd-rankline" id="gdRankLine">四家各 27 张 · 对家同队</div>
+          <div class="gd-log" id="gdLog"></div>
+        </div>
+        <div class="gd-seat gd-seat-bottom" id="gdSeat0"></div>
+      </div>
+      <div class="gd-hand-area">
+        <div class="gd-hand" id="gdHand"></div>
+        <div class="gd-controls">
+          <button class="gd-btn ghost" id="gdHintBtn" type="button">提示</button>
+          <button class="gd-btn ghost" id="gdPassBtn" type="button">不出</button>
+          <button class="gd-btn main" id="gdPlayBtn" type="button">出牌</button>
+        </div>
+        <p class="gd-selection" id="gdSelection">点选手牌，凑出牌型后出牌 · 红桃级牌是逢人配</p>
+      </div>
+    </section>
+
+    <!--  牌局结果  -->
+    <div class="gd-result-overlay" id="gdResultOverlay" hidden>
+      <div class="gd-result-card">
+        <button class="artifact-close" id="gdResultClose" aria-label="关闭">×</button>
+        <p class="eyebrow">灵童牌桌</p>
+        <h2 id="gdResultTitle">本局结束</h2>
+        <p id="gdResultText"></p>
+        <div class="gd-result-actions">
+          <button class="gd-btn main" id="gdResultAgain">再来一局</button>
+          <button class="gd-btn ghost" id="gdResultBack">回到山中</button>
+        </div>
+      </div>
+    </div>
+
+    <!--  灵犀消消乐  -->
+    <section class="screen mini-game match3" id="screen-match3">
+      <div class="mg-bg mg-bg-match"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="mg3BackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 灵犀消消乐</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="mg3Voice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap">
+        <div class="mg-panel">
+          <div><span>关卡</span><strong id="mg3Level">1</strong></div>
+          <div><span>目标分</span><strong id="mg3Target">800</strong></div>
+          <div><span>当前分</span><strong id="mg3Score">0</strong></div>
+          <div><span>剩余步数</span><strong id="mg3Moves">26</strong></div>
+        </div>
+        <div class="mg-progress"><i id="mg3Progress"></i></div>
+        <div class="mg3-board" id="mg3Board"></div>
+        <p class="mg-tip" id="mg3Tip">点两枚相邻的元素交换，三个连成一线即可消除</p>
+      </div>
+    </section>
+
+    <!--  云端战斗机  -->
+    <section class="screen mini-game shooter" id="screen-shooter">
+      <div class="mg-bg mg-bg-shoot"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="shBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 云端战斗机</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="shVoice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap sh-wrap">
+        <div class="mg-panel">
+          <div><span>关卡</span><strong id="shLevel">1</strong></div>
+          <div><span>得分</span><strong id="shScore">0</strong></div>
+          <div><span>护体</span><strong id="shLives">♥♥♥</strong></div>
+          <div><span>击落</span><strong id="shKills">0 / 12</strong></div>
+        </div>
+        <div class="mg-progress"><i id="shProgress"></i></div>
+        <div class="sh-stage"><canvas id="shCanvas" width="420" height="600" aria-label="云端战斗机游戏画面"></canvas></div>
+        <p class="mg-tip" id="shTip">移动鼠标或手指操控战机，子弹自动发射</p>
+      </div>
+    </section>
+
+    <!--  仙山 2048  -->
+    <section class="screen mini-game arcade" id="screen-arcade2048">
+      <div class="mg-bg mg-bg-match"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="a2048BackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 仙山 2048</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="a2048Voice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap arcade-wrap">
+        <div class="mg-panel">
+          <div><span>得分</span><strong id="a2048Score">0</strong></div>
+          <div><span>最高</span><strong id="a2048Best">0</strong></div>
+          <div><span>目标</span><strong>2048</strong></div>
+          <div><span>修行值</span><strong id="a2048Cult">未得</strong></div>
+        </div>
+        <div class="a2048-board" id="a2048Board"></div>
+        <p class="mg-tip">方向键或滑动合并相同数字，合出 2048 可得修行值 +10</p>
+        <div class="arcade-actions"><button class="gd-btn main" id="a2048NewBtn" type="button">重新开始</button></div>
+      </div>
+    </section>
+
+    <!--  竹径贪吃蛇  -->
+    <section class="screen mini-game arcade" id="screen-snake">
+      <div class="mg-bg mg-bg-shoot"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="snakeBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 竹径贪吃蛇</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="snakeVoice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap arcade-wrap">
+        <div class="mg-panel">
+          <div><span>得分</span><strong id="snakeScore">0</strong></div>
+          <div><span>最高</span><strong id="snakeBest">0</strong></div>
+          <div><span>长度</span><strong id="snakeLength">3</strong></div>
+          <div><span>修行值</span><strong id="snakeCult">未得</strong></div>
+        </div>
+        <div class="snake-stage"><canvas id="snakeCanvas" width="360" height="360" aria-label="贪吃蛇游戏画面"></canvas></div>
+        <div class="arcade-pad">
+          <button type="button" data-dir="up">上</button>
+          <div><button type="button" data-dir="left">左</button><button type="button" data-dir="down">下</button><button type="button" data-dir="right">右</button></div>
+        </div>
+        <p class="mg-tip">方向键、滑动或点按方向键操控。得分 50 可得修行值 +10</p>
+        <div class="arcade-actions"><button class="gd-btn main" id="snakeNewBtn" type="button">重新开始</button></div>
+      </div>
+    </section>
+
+    <!--  云宫方块  -->
+    <section class="screen mini-game arcade" id="screen-tetris">
+      <div class="mg-bg mg-bg-match"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="tetrisBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 云宫方块</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="tetrisVoice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap arcade-wrap">
+        <div class="mg-panel">
+          <div><span>得分</span><strong id="tetrisScore">0</strong></div>
+          <div><span>消行</span><strong id="tetrisLines">0</strong></div>
+          <div><span>关卡</span><strong id="tetrisLevel">1</strong></div>
+          <div><span>修行值</span><strong id="tetrisCult">未得</strong></div>
+        </div>
+        <div class="tetris-stage"><canvas id="tetrisCanvas" width="300" height="420" aria-label="俄罗斯方块游戏画面"></canvas></div>
+        <div class="arcade-pad tetris-pad">
+          <button type="button" data-act="left">左</button>
+          <button type="button" data-act="rotate">转</button>
+          <button type="button" data-act="right">右</button>
+          <button type="button" data-act="down">下</button>
+          <button type="button" data-act="drop">落</button>
+        </div>
+        <p class="mg-tip">方向键操控：左右移动、上旋转、下加速、空格直接落下。消 10 行得修行值 +10</p>
+        <div class="arcade-actions"><button class="gd-btn main" id="tetrisNewBtn" type="button">重新开始</button></div>
+      </div>
+    </section>
+
+    <!--  灵宠叠叠消：羊了个羊类三消  -->
+    <section class="screen mini-game arcade" id="screen-stack">
+      <div class="mg-bg mg-bg-match"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="stackBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 灵宠叠叠消</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="stackVoice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap stack-wrap">
+        <div class="mg-panel">
+          <div><span>关卡</span><strong id="stackLevel">1</strong></div>
+          <div><span>剩余</span><strong id="stackRemain">0</strong></div>
+          <div><span>得分</span><strong id="stackScore">0</strong></div>
+          <div><span>最高</span><strong id="stackBest">0</strong></div>
+        </div>
+        <div class="stack-board" id="stackBoard"></div>
+        <div class="stack-slot" id="stackSlot"></div>
+        <div class="arcade-actions stack-actions">
+          <button class="gd-btn ghost" id="stackUndoBtn" type="button">撤回一步</button>
+          <button class="gd-btn ghost" id="stackShuffleBtn" type="button">洗牌</button>
+          <button class="gd-btn main" id="stackNewBtn" type="button">重新开始</button>
+        </div>
+        <p class="mg-tip">点取最上层的灵宠与灵草，槽位里凑齐三枚相同即可消除。槽满则败</p>
+      </div>
+    </section>
+
+    <!--  云台五子棋  -->
+    <section class="screen mini-game arcade" id="screen-gomoku">
+      <div class="mg-bg mg-bg-shoot"></div>
+      <div class="mg-top">
+        <button class="text-btn light" id="gomoBackBtn">← 回到山中</button>
+        <div class="brand"><span class="brand-mark">✦</span> 云台五子棋</div>
+        <label class="gd-voice-toggle"><input type="checkbox" id="gomoVoice" checked /> 语音</label>
+      </div>
+      <div class="mg-wrap gomo-wrap">
+        <div class="mg-panel">
+          <div><span>执子</span><strong id="gomoSide">黑</strong></div>
+          <div><span>回合</span><strong id="gomoTurn">你先</strong></div>
+          <div><span>胜局</span><strong id="gomoWins">0</strong></div>
+          <div><span>修行值</span><strong id="gomoCult">未得</strong></div>
+        </div>
+        <div class="gomo-stage"><canvas id="gomoCanvas" width="420" height="420" aria-label="五子棋棋盘"></canvas></div>
+        <p class="mg-tip" id="gomoTip">点击交叉点落子，横、竖、斜先连成五子者胜</p>
+        <div class="arcade-actions"><button class="gd-btn main" id="gomoNewBtn" type="button">重新开局</button></div>
+      </div>
+    </section>
+
+    <!--  小游戏结果弹层  -->
+    <div class="mg-result-overlay" id="mg3Overlay" hidden>
+      <div class="mg-result-card">
+        <h2 id="mg3ResultTitle">通关</h2>
+        <p id="mg3ResultText"></p>
+        <div class="mg-result-actions">
+          <button class="gd-btn main" id="mg3Next" type="button">下一关</button>
+          <button class="gd-btn ghost" id="mg3Retry" type="button">再玩一次</button>
+          <button class="gd-btn ghost" id="mg3BackResult" type="button">回到山中</button>
+        </div>
+      </div>
+    </div>
+    <div class="mg-result-overlay" id="shOverlay" hidden>
+      <div class="mg-result-card">
+        <h2 id="shResultTitle">突破云层</h2>
+        <p id="shResultText"></p>
+        <div class="mg-result-actions">
+          <button class="gd-btn main" id="shNext" type="button">下一关</button>
+          <button class="gd-btn ghost" id="shRetry" type="button">再飞一次</button>
+          <button class="gd-btn ghost" id="shBackResult" type="button">回到山中</button>
+        </div>
+      </div>
+    </div>
+
+    <!--  藏品详情弹层  -->
+    <div class="artifact-overlay" id="artifactOverlay" hidden>
+      <div class="artifact-backdrop" id="artifactBackdrop"></div>
+      <div class="artifact-card" id="artifactCard">
+        <button class="artifact-close" id="artifactClose" aria-label="关闭">×</button>
+        <div class="artifact-image" id="artifactImage"></div>
+        <div class="artifact-body">
+          <p class="artifact-kicker">凡人界 · 藏品故事</p>
+          <h3 id="artifactName">藏品名称</h3>
+          <p id="artifactStory"></p>
+          <button class="primary-btn small" id="artifactCollect"><span>收下这份热爱</span></button>
+          <p class="artifact-collected" id="artifactCollected" hidden>已收入你的凡人收藏</p>
+        </div>
+      </div>
+    </div>
+
+    <!--  Immersive explorable scene  -->
+    <section class="screen scene" id="screen-scene" data-scene="taoist">
+      <div class="world" id="world">
+        <div class="world-bg" id="worldBg"></div>
+        <div class="world-shade"></div>
+        <div class="scene-cloud scene-cloud-a"></div>
+        <div class="scene-cloud scene-cloud-b"></div>
+        <div class="cranes" aria-hidden="true">
+          <svg class="crane crane-1" viewBox="0 0 140 70">
+            <g class="crane-wing wing-back"><path d="M62 37 Q42 8 12 12 Q38 24 58 42 Z" /></g>
+            <path class="crane-body" d="M48 40 Q76 30 102 38 Q122 43 136 31 L132 38 Q118 51 100 45 Q74 39 50 47 Z" />
+            <path class="crane-neck" d="M100 39 Q119 30 132 20" />
+            <circle class="crane-head" cx="133" cy="19" r="3.2" />
+            <path class="crane-legs" d="M61 46 L48 57 M67 46 L55 59" />
+            <g class="crane-wing wing-front"><path d="M66 38 Q50 14 24 18 Q48 30 62 43 Z" /></g>
+          </svg>
+          <svg class="crane crane-2" viewBox="0 0 140 70">
+            <g class="crane-wing wing-back"><path d="M62 37 Q42 8 12 12 Q38 24 58 42 Z" /></g>
+            <path class="crane-body" d="M48 40 Q76 30 102 38 Q122 43 136 31 L132 38 Q118 51 100 45 Q74 39 50 47 Z" />
+            <path class="crane-neck" d="M100 39 Q119 30 132 20" />
+            <circle class="crane-head" cx="133" cy="19" r="3.2" />
+            <path class="crane-legs" d="M61 46 L48 57 M67 46 L55 59" />
+            <g class="crane-wing wing-front"><path d="M66 38 Q50 14 24 18 Q48 30 62 43 Z" /></g>
+          </svg>
+        </div>
+
+        <!-- 交互物件层：由 JS 按场景动态生成 -->
+        <div class="props-layer" id="propsLayer"></div>
+
+        <!-- 玩家角色 -->
+        <div class="player" id="player"><img src="" alt="你选择的角色" /></div>
+        <div class="player-name" id="playerNameTag" hidden></div>
+        <div class="player-shadow" id="playerShadow"></div>
+
+        <!-- 靠近物件时的交互提示 -->
+        <div class="interact-hint" id="interactHint" hidden><kbd>E</kbd> <span id="interactHintText">互动</span></div>
+        <!-- NPC 对话气泡 -->
+        <div class="npc-dialog" id="npcDialog" hidden>
+          <div class="npc-dialog-name" id="npcDialogName">山中灵童</div>
+          <p id="npcDialogText"></p>
+        </div>
+        <!-- 浮动飘字 -->
+        <div class="float-blessing" id="floatBlessing" hidden></div>
+      </div>
+
+      <!-- 顶部 HUD -->
+      <div class="scene-top">
+        <div class="scene-top-left">
+          <button class="text-btn light" id="sceneBackBtn">← 回到山中</button>
+          <div class="scene-place" id="scenePlace">清虚观</div>
+        </div>
+        <div class="scene-top-right">
+          <div class="cultivation-hud" id="cultivationHud" title="修行值">
+            <span class="cultivation-icon">✦</span>
+            <span class="cultivation-info"><small id="cultivationRank">初入山门</small><strong id="cultivationScore">0</strong></span>
+          </div>
+          <button class="chat-fab" id="chatFab">✦ 与引导者闲聊</button>
+          <button class="fortune-fab" id="fortuneFab">✦ 求一支好运签</button>
+        </div>
+      </div>
+
+      <div class="scene-stage">
+        <div class="scene-intro-mini">
+          <span class="scene-kicker" id="sceneKicker">道教音乐</span>
+          <h2 id="sceneTitle">清虚观 · 道法自然</h2>
+        </div>
+        <div class="sky-phrase" id="skyPhrase">道法自然</div>
+      </div>
+
+      <!-- 场景指引 -->
+      <div class="explore-guide" id="exploreGuide">
+        <span class="guide-desktop"><span class="explore-guide-keys">W A S D / 方向键</span> 走进大殿 · <span class="explore-guide-keys">↑/W</span> 向深处 · <span class="explore-guide-keys">↓/S</span> 走回来 · 靠近发光物件按 <kbd>E</kbd> 互动</span>
+        <span class="guide-touch"><span class="explore-guide-keys">◀ ▲ ▼ ▶</span> 走出去 · 靠近发光物件点右下角 <kbd>✦</kbd> 互动</span>
+      </div>
+
+      <!-- 移动端虚拟方向键 -->
+      <div class="touch-pad" id="touchPad">
+        <button data-dir="up" aria-label="向深处走">▲</button>
+        <div class="touch-pad-row">
+          <button data-dir="left" aria-label="向左走">◀</button>
+          <button data-dir="down" aria-label="走回来">▼</button>
+          <button data-dir="right" aria-label="向右走">▶</button>
+        </div>
+        <button class="touch-use" id="touchUse" aria-label="互动">✦</button>
+      </div>
+
+      <!-- 右下角控制面板 -->
+      <aside class="scene-panel compact" id="scenePanel">
+        <div class="panel-head">
+          <div class="panel-head-text">
+            <small>声音 · 静坐</small>
+            <strong id="trackName">道教音乐</strong>
+          </div>
+          <button class="panel-toggle" id="panelToggle" aria-label="收起或展开面板">收起</button>
+        </div>
+        <div class="panel-body" id="panelBody">
+          <div class="player-controls">
+            <button class="play-btn small" id="playBtn" aria-label="播放或暂停">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+            </button>
+            <span class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i></span>
+            <div class="volume-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" /><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round" /></svg>
+              <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="音量" />
+            </div>
+          </div>
+
+          <div class="mixer">
+            <p class="panel-label">声音图层 · 点按开关</p>
+            <div class="mixer-chips" id="mixerChips"></div>
+          </div>
+
+          <div class="meditation">
+            <p class="panel-label">静坐计时 · 选一段静默</p>
+            <div class="timer-options" id="timerOptions">
+              <button data-min="5" class="active">5 分钟</button>
+              <button data-min="10">10 分钟</button>
+              <button data-min="20">20 分钟</button>
+            </div>
+            <div class="timer-body">
+              <div class="breath-orb" id="breathOrb"><span id="breathText">准备好</span></div>
+              <div class="timer-meta">
+                <strong id="timerDisplay">05:00</strong>
+                <button class="timer-btn" id="timerBtn">开始静坐</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- 心愿墙弹层 -->
+  <div class="wish-overlay" id="wishOverlay" hidden>
+    <div class="wish-backdrop" id="wishBackdrop"></div>
+    <div class="wish-card" id="wishCard">
+      <button class="wish-close" id="wishClose" aria-label="关闭">×</button>
+      <p class="wish-kicker" id="wishKicker">✦ 兜兜仙山 · 心愿墙</p>
+      <h2 id="wishTitle">把心愿说给山林听</h2>
+      <div class="wish-form">
+        <input type="text" id="wishNickname" maxlength="12" placeholder="你的名字（可留空）" />
+        <textarea id="wishText" maxlength="100" placeholder="写下你的心愿或祝福，仙山会给你一句回响……"></textarea>
+        <button class="primary-btn small" id="wishSubmit"><span>挂上心愿牌</span></button>
+      </div>
+      <div class="wish-reply" id="wishReply" hidden>
+        <span class="wish-reply-tag">仙山回响</span>
+        <p id="wishReplyText"></p>
+      </div>
+      <div class="wish-list-head"><span id="wishListLabel">山中的心愿</span><small id="wishCount"></small></div>
+      <div class="wish-list" id="wishList"><p class="wish-empty">正在读取山林里的心愿……</p></div>
+    </div>
+  </div>
+
+  <!-- 求签弹层 -->
+  <div class="fortune-overlay" id="fortuneOverlay" hidden>
+    <div class="fortune-backdrop" id="fortuneBackdrop"></div>
+    <div class="fortune-card" id="fortuneCard">
+      <button class="fortune-close" id="fortuneClose" aria-label="关闭">×</button>
+      <p class="fortune-kicker" id="fortuneKicker">仙山吉签</p>
+      <h3 id="fortuneLevel">上上签</h3>
+      <h2 id="fortuneTitle">青云直上</h2>
+      <div class="fortune-rule"><span></span>✦<span></span></div>
+      <p class="fortune-poem" id="fortunePoem"></p>
+      <p class="fortune-meaning" id="fortuneMeaning"></p>
+      <p class="fortune-cloud" id="fortuneCloud" hidden>
+        <span class="fortune-cloud-tag">云端解签 · 仙山回音</span>
+        <span id="fortuneCloudText"></span>
+      </p>
+      <div class="fortune-actions">
+        <button class="primary-btn small" id="fortuneAgain">再求一支</button>
+        <button class="text-btn" id="fortuneShare">存成签卡分享</button>
+        <button class="text-btn" id="fortuneAccept">收下这份好运</button>
+      </div>
+      <div class="fortune-card-share" id="fortuneShareWrap" hidden><canvas id="fortuneShareCanvas" width="720" height="960"></canvas><p>长按图片保存，发给朋友一起沾好运</p></div>
+    </div>
+  </div>
+
+  <!-- 进入地点的语音迎宾字幕 -->
+  <div class="welcome-toast" id="welcomeToast" hidden>
+    <span class="welcome-speaker" id="welcomeSpeaker"></span>
+    <p id="welcomeText"></p>
+  </div>
+
+  <!-- AI 引导者闲聊弹层 -->
+  <div class="chat-overlay" id="chatOverlay" hidden>
+    <div class="chat-backdrop" id="chatBackdrop"></div>
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <div class="chat-guide">
+          <img id="chatAvatar" src="" alt="引导者" />
+          <div>
+            <small>山中引导者 · 有问必答（但不保证正经）</small>
+            <strong id="chatGuideName">清虚小道童</strong>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="关闭">×</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-quick" id="chatQuick"></div>
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" maxlength="120" placeholder="说点什么吧，比如「今天心情不好」" autocomplete="off" />
+        <button type="submit" id="chatSend">发送</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!--  入山闸门：已停用验证，改为免验证直接入山（保留结构兼容旧脚本）  -->
+  <div class="gate-overlay" id="gateOverlay" hidden>
+    <div class="gate-card">
+      <div class="gate-seal">✦</div>
+      <p class="gate-kicker">兜兜仙山 · 山门验证</p>
+      <div id="gateLoading">
+        <h2>正在核验山门……</h2>
+        <p class="gate-desc">稍候片刻，山林正在确认你的来处。</p>
+      </div>
+      <div id="gateSignin" hidden>
+        <h2>微信注册，申请入山</h2>
+        <p class="gate-desc">用微信登录即完成注册。首次进入需经山主验证，通过后便可长久自由出入仙山。</p>
+        <button class="gate-wechat" id="gateWechatBtn" type="button"><span>✦</span> 微信登录并申请入山</button>
+        <p class="gate-tip">自建二维码可长按识别、免山主审核；微信官方登录二维码只能用摄像头扫。</p>
+        <div class="gate-qr-inline">
+          <img id="gateQrImage" src="assets/images/doudou-login-qr.png?sharecode=JLKOKBH6WO&v=20261205p" alt="长按识别二维码，直接入山" />
+          <p class="gate-qr-tip">手机微信内长按上方二维码 →「识别图中二维码」，授权后可直接入山。电脑端请截图后用手机微信「扫一扫 → 相册」识别。</p>
+        </div>
+        <button class="gate-link" id="gateWxQrBtn" type="button">放大二维码 →</button>
+        <button class="gate-link" id="gateCopyLinkBtn" type="button">复制本页链接 →</button>
+        <button class="gate-link" id="gateAdminOpen" type="button">山主验证入口 →</button>
+        <button class="gate-link gate-local" id="gateLocalBtn" type="button" hidden>本地预览（不上传数据）</button>
+        <p class="gate-error" id="gateError" hidden></p>
+      </div>
+      <div id="gatePending" hidden>
+        <h2>申请已送达山主</h2>
+        <p class="gate-desc" id="gatePendingName">仙友，你的入山申请正在等待山主验证。<br />通过后再次打开本页，即可直接入山，无需重复申请。</p>
+        <button class="gate-link" id="gateRefreshBtn" type="button">重新核验 →</button>
+      </div>
+      <div id="gateRejected" hidden>
+        <h2>暂未通过验证</h2>
+        <p class="gate-desc">山主暂时没有放行。若认为有误，请联系山主重新审核。</p>
+        <button class="gate-link" id="gateRejectedRefresh" type="button">重新核验 →</button>
+      </div>
+      <div id="gateAdmin" hidden>
+        <h2>山主审核台</h2>
+        <p class="gate-desc">输入山主口令，查看待验证的访客并决定是否放行。</p>
+        <div class="gate-admin-row">
+          <input type="password" id="gateAdminKey" maxlength="24" placeholder="山主口令" autocomplete="off" />
+          <button class="gate-btn" id="gateAdminLogin" type="button">进入审核台</button>
+        </div>
+        <div class="gate-admin-list" id="gateAdminList"><p class="gate-empty">输入口令后显示访客列表</p></div>
+        <p class="gate-error" id="gateAdminError" hidden></p>
+        <button class="gate-link" id="gateAdminBack" type="button">← 返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!--  可长按识别的登录二维码  -->
+  <div class="wxqr-overlay" id="wxQrOverlay" hidden>
+    <div class="wxqr-card">
+      <button class="artifact-close" id="wxQrClose" aria-label="关闭">×</button>
+      <p class="lock-kicker">微信授权入山</p>
+      <h2>微信内长按识别，轻触允许即可</h2>
+      <p class="lock-desc">这张码直接通向微信授权入口：在微信里长按识别，轻触「允许」便用你的微信名进山，全程不需要摄像头扫自己的屏幕。</p>
+      <div class="wxqr-box">
+        <img id="wxQrImage" src="assets/images/doudou-wechat-auth-qr.png?sharecode=JLKOKBH6WO&v=20261205p" alt="兜兜仙山微信授权入口二维码" />
+        <div id="wxQrCode" hidden></div>
+      </div>
+      <p class="wxqr-hint">手机微信内长按图片 →「识别图中二维码」→ 轻触「允许」。电脑上请截图发到手机，再在微信里长按识别。</p>
+    </div>
+  </div>
+
+  <!--  凡人界房门密码锁  -->
+  <div class="lock-overlay" id="lockOverlay" hidden>
+    <div class="lock-card">
+      <button class="artifact-close" id="lockCancel" aria-label="关闭">×</button>
+      <div class="lock-emblem">✦</div>
+      <p class="lock-kicker">凡人界 · 密码锁</p>
+      <h2 id="lockTitle">这扇门需要密码</h2>
+      <p class="lock-desc">山主为收藏室设了密码，输入正确，门便会为你打开。</p>
+      <input type="text" id="lockCode" maxlength="10" inputmode="text" placeholder="请输入十位密码" autocomplete="off" />
+      <button class="gate-btn" id="lockSubmit" type="button">推门进入</button>
+      <p class="lock-error" id="lockError" hidden></p>
+      <p class="lock-foot">验证通过后，下次进入这间房便不再询问</p>
+    </div>
+  </div>
+
+  <!--  洞府题名弹层  -->
+  <div class="manor-name-overlay" id="manorNameOverlay" hidden>
+    <div class="manor-name-card">
+      <button class="artifact-close" id="manorNameCancel" aria-label="关闭">×</button>
+      <div class="manor-name-seal">府</div>
+      <p class="manor-name-kicker">洞府题名</p>
+      <h2 id="manorNameTitle">为这扇府门题个名</h2>
+      <p class="manor-name-desc">写上府名，这扇门便归你了。落名之后不可更改，别人也不能再占。</p>
+      <input type="text" id="manorNameInput" maxlength="8" inputmode="text" placeholder="如：听雪府、拾光小筑" autocomplete="off" />
+      <p class="manor-name-count"><span id="manorNameCount">0</span>/8</p>
+      <button class="gate-btn" id="manorNameSubmit" type="button">落 名 定 府</button>
+      <p class="manor-name-error" id="manorNameError" hidden></p>
+    </div>
+  </div>
+
+  <!--  凡人界答题弹层  -->
+  <div class="quiz-overlay" id="quizOverlay" hidden>
+    <div class="quiz-card">
+      <button class="artifact-close" id="quizClose" aria-label="关闭">×</button>
+      <p class="quiz-kicker" id="quizKicker">凡人界 · 五问领礼</p>
+      <h2 id="quizRoomTitle">收藏室</h2>
+      <div class="quiz-progress" id="quizProgress"></div>
+      <p class="quiz-question" id="quizQuestion"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-feedback" id="quizFeedback" hidden></p>
+      <button class="gate-btn" id="quizNext" hidden type="button">下一题 →</button>
+    </div>
+  </div>
+
+  <!--  礼物弹层 / 我的礼物柜  -->
+  <div class="gift-overlay" id="giftOverlay" hidden>
+    <div class="gift-card" id="giftCard">
+      <button class="artifact-close" id="giftClose" aria-label="关闭">×</button>
+      <div class="gift-image" id="giftImage"></div>
+      <div class="gift-body">
+        <p class="gift-kicker" id="giftKicker">凡人界 · 专属礼物</p>
+        <h2 id="giftName">礼物</h2>
+        <p id="giftStory"></p>
+        <button class="gate-btn" id="giftDone" type="button">收进礼物柜</button>
+      </div>
+    </div>
+  </div>
+  <div class="cabinet-overlay" id="cabinetOverlay" hidden>
+    <div class="cabinet-card">
+      <button class="artifact-close" id="cabinetClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 你的山中收藏</p>
+      <h2>我的礼物柜</h2>
+      <p class="cabinet-sub">十间凡人收藏室，十件认真生活的礼物。答对每间房的五道问题，就能领走它。</p>
+      <div class="cabinet-grid" id="cabinetGrid"></div>
+    </div>
+  </div>
+
+  <!--  山友驿站：今日 / 动态 / 约局 / 图鉴 / 山主运营  -->
+  <div class="social-overlay" id="socialOverlay" hidden>
+    <div class="social-card">
+      <button class="artifact-close" id="socialClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 山友驿站</p>
+      <h2>山中人，山中事</h2>
+      <p class="social-sub">不设排行榜的压迫，只留一起走过的痕迹。</p>
+      <div class="social-tabs" id="socialTabs">
+        <button class="social-tab active" data-tab="today" type="button">今日</button>
+        <button class="social-tab" data-tab="feed" type="button">山友动态</button>
+        <button class="social-tab" data-tab="room" type="button">约一桌</button>
+        <button class="social-tab" data-tab="codex" type="button">山中图鉴</button>
+        <button class="social-tab" data-tab="owner" type="button">山主运营</button>
+      </div>
+      <div class="social-panel" id="socialPanel"></div>
+    </div>
+  </div>
+
+  <!--  序章后：破结界入山（念心咒「自由的心」破界）  -->
+  <div class="ward-overlay" id="wxNameGate" hidden>
+    <div class="ward-scene">
+      <img class="ward-art" src="assets/images/ward/ward-01.jpg?sharecode=JLKOKBH6WO&v=20261205t" alt="山门结界" />
+      <img class="ward-art ward-art-reveal" src="assets/images/ward/ward-02.jpg?sharecode=JLKOKBH6WO&v=20261205t" alt="破界后的仙山" />
+      <div class="ward-veil"></div>
+      <div class="ward-rune-ring ward-rune-a"></div>
+      <div class="ward-rune-ring ward-rune-b"></div>
+      <div class="ward-rune-ring ward-rune-c"></div>
+      <div class="ward-rays" aria-hidden="true"></div>
+      <div class="ward-motes" aria-hidden="true"></div>
+      <div class="ward-break" aria-hidden="true"></div>
+      <div class="ward-content">
+        <div class="ward-seal">封</div>
+        <p class="wng-kicker ward-kicker">兜兜仙山 · 山门结界</p>
+        <h2 class="ward-title">心静者，结界自开</h2>
+        <p class="wng-desc ward-desc">山门有一重结界，非有缘人不得入。<br>念出心咒，界门自为你开。</p>
+        <form class="pass-form" id="passForm" autocomplete="off">
+          <div class="ward-input-wrap">
+            <span class="ward-input-glyph">✦</span>
+            <input class="pass-input" id="passInput" type="text" maxlength="12" placeholder="默念心咒" aria-label="入山心咒" />
+          </div>
+          <p class="pass-error" id="passError" hidden>心念未契，结界纹丝不动。</p>
+          <button class="ward-break-btn" id="passSubmit" type="submit"><span>破 界 入 山</span></button>
+        </form>
+        <p class="wng-hint ward-hint">Hint：四个字，与心境有关。</p>
+        <button class="ward-alt" id="webAuthBtn" type="button">或以微信名入山 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!--  山中名片：可长按保存分享  -->
+  <div class="card-overlay" id="cardOverlay" hidden>
+    <div class="card-card">
+      <button class="artifact-close" id="cardClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 山中名片</p>
+      <h2>把这一刻的山，分享给朋友</h2>
+      <div class="card-tabs">
+        <button class="card-tab active" data-cardtab="mine" type="button">我的名片</button>
+        <button class="card-tab" data-cardtab="invite" type="button">邀请门牌</button>
+      </div>
+      <div id="cardPaneMine">
+        <div class="card-canvas-wrap"><canvas id="cardCanvas" width="720" height="1080"></canvas></div>
+        <p class="card-hint">手机长按图片保存，或点下方下载后发到微信。</p>
+        <div class="card-actions">
+          <button class="gate-btn" id="cardDownload" type="button">下载名片</button>
+          <button class="gate-btn" id="cardRefresh" type="button">换一句签文</button>
+        </div>
+      </div>
+      <div id="cardPaneInvite" hidden>
+        <div class="card-canvas-wrap">
+          <img id="invitePoster" src="assets/images/doudou-share-card.png?sharecode=JLKOKBH6WO&v=20261205p" alt="兜兜仙山邀请门牌，长按识别邀请朋友入山" />
+        </div>
+        <p class="card-hint">把这扇门牌发给朋友，长按识别二维码即可入山。</p>
+        <div class="card-actions">
+          <a class="gate-btn" id="inviteDownload" href="assets/images/doudou-share-card.png?sharecode=JLKOKBH6WO&v=20261205p" download="兜兜仙山-邀请门牌.png">保存门牌</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--  修行值兑换：让攒下的修行值有地方用  -->
+  <div class="reward-overlay" id="rewardOverlay" hidden>
+    <div class="reward-card">
+      <button class="artifact-close" id="rewardClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 山中小铺</p>
+      <h2>修行值能换什么</h2>
+      <p class="reward-sub">你当前的修行值：<strong id="rewardScore">0</strong>。换来的都是山中心意，不影响游玩。</p>
+      <div class="reward-grid" id="rewardGrid"></div>
+      <p class="reward-note">兑换后即时生效，永久保留。</p>
+    </div>
+  </div>
+
+  <!--  初见引导：三十秒认识仙山  -->
+  <div class="first-overlay" id="firstOverlay" hidden>
+    <div class="first-card">
+      <button class="artifact-close" id="firstClose" aria-label="关闭">×</button>
+      <p class="gift-kicker">✦ 初入仙山</p>
+      <h2>三十秒，认识这座山</h2>
+      <div class="first-steps">
+        <div class="first-step"><span>一</span><p><strong>择一处清修</strong><br />道观、庙宇、竹林，点进去就能走动、上香、打坐。</p></div>
+        <div class="first-step"><span>二</span><p><strong>找山友聊聊</strong><br />点「山友驿站」看今日签、打卡、约一桌掼蛋。</p></div>
+        <div class="first-step"><span>三</span><p><strong>留下你的痕迹</strong><br />写心愿、答题领礼、生成名片分享给朋友。</p></div>
+      </div>
+      <p class="first-note">这里没有体力、没有惩罚、不必连续上线。想来就来，想走就走。</p>
+      <button class="gate-btn" id="firstStart" type="button">随缘看看 →</button>
+    </div>
+  </div>
+
+  <!-- 云服务 SDK（纯静态站，CDN 全局形式）与公开配置 -->
+  <script src="assets/js/workbuddy-cloud-sdk.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="assets/js/qrcode.min.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="app.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="access.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="quiz.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="guandan.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="match3.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="shooter.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="arcade.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="stack.js?sharecode=JLKOKBH6WO&v=20261206"></script>
+  <script src="jump.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="social.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="polish.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="progress.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="prologue.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="cave.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="dragon.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="presence.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="manor.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="mortal-town.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="herbs-data.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="herbs.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="realms.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="realms-extra.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script>
+    /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
+       30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */
+    (function () {
+      setTimeout(function () {
+        try {
+          var prologue = document.getElementById('prologue');
+          if (prologue && !prologue.hidden && prologue.style.display !== 'none') {
+            // 走序章自身的结束流程，确保弹出入山引导界面
+            var pa = window.DouXiuPrologueApi;
+            if (pa && typeof pa.finish === 'function') pa.finish();
+            else {
+              prologue.hidden = true;
+              prologue.style.display = 'none';
+              document.body.classList.remove('prologue-open');
+              if (window.DouXiuGameApi && typeof window.DouXiuGameApi.showWxNameGate === 'function') {
+                window.DouXiuGameApi.showWxNameGate();
+              }
+            }
+          }
+        } catch (e) {}
+      }, 30000);
+    })();
+  </script>
+</body>
+</html>
