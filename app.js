@@ -1681,9 +1681,16 @@
     // 再把 uid 绑定到当前身份档案，下次即可跨设备认出。失败不影响原有登录流程。
     try {
       if (window.DouXiuIdentity && typeof window.DouXiuIdentity.restoreByWechat === 'function') {
-        await window.DouXiuIdentity.restoreByWechat(uid);
+        const restored = await window.DouXiuIdentity.restoreByWechat(uid);
         window.DouXiuIdentity.bindWechat(uid, currentUser.name || '');
         restoreSelectedChar();
+        // 换设备找回身份后，立刻把云端档案（修行值/灵石/灵宠等级）合并回本地
+        if (restored && window.DouXiuProfile && typeof window.DouXiuProfile.pull === 'function') {
+          window.DouXiuProfile.pull().then(() => {
+            if (typeof renderCultivation === 'function') renderCultivation();
+            if (window.DouXiuPet && typeof window.DouXiuPet.renderCards === 'function') window.DouXiuPet.renderCards();
+          });
+        }
       }
     } catch (e) {}
     // 微信登录拿到的昵称直接作为山中称呼，朋友同场可见时显示的就是微信名
@@ -2385,6 +2392,11 @@
   };
 
   /* ---------- 启动 ---------- */
+  // 单一真相源：云端档案合并回本地后刷新修行值与灵宠卡片，让换设备恢复立即生效
+  window.addEventListener('douxiu:profile-synced', () => {
+    try { renderCultivation(); } catch (e) {}
+    try { if (window.DouXiuPet && typeof window.DouXiuPet.renderCards === 'function') window.DouXiuPet.renderCards(); } catch (e) {}
+  });
   createPetals();
   bindEvents();
   $('#playerNameInput').value = getPlayerName();
