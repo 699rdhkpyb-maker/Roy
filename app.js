@@ -1649,30 +1649,16 @@
     } catch (e) {}
   }
   function enterApp(reason) {
-    admitted = true;
-    try { localStorage.setItem(ADMITTED_KEY, '1'); } catch (e) {}
-    const gateOverlayEl = $('#gateOverlay');
-    if (gateOverlayEl) gateOverlayEl.hidden = true;
-    // 序章播放中或引导门已弹出时，异步登录恢复不得把引导门关掉
-    const prologueEl = document.getElementById('prologue');
-    const inPrologue = document.body.classList.contains('prologue-open')
-      || !!(prologueEl && !prologueEl.hidden);
-    const wxGate = $('#wxNameGate');
-    // 关键：心咒门正在等待首次访问者输入时，异步登录恢复绝不能关层 / 切屏。
-    // 否则序章→心咒门刚显示就被拉回 landing，反复出现「闪屏、输入框打不了字」。
-    if (wxGate && !wxGate.hidden && wxGate.dataset.awaiting === '1') return;
-    if (!inPrologue && !(wxGate && !wxGate.hidden)) closeWxNameGate();
-    // 关键修复：restoreAuth 是异步的，若在心咒进山/选角/主界面之后才完成，
-    // 绝不能把用户已经进入的屏幕拉回 landing（正是这个竞态导致「入山点了没反应 / 自动跳来跳去」）。
-    const current = document.body.dataset.screen || '';
-    const deepScreen = ['screen-character', 'screen-hub', 'screen-jump', 'screen-mortal-town',
-      'screen-mortal', 'screen-manor', 'screen-pets', 'screen-herbs', 'screen-redust',
-      'screen-immortal', 'screen-spirit', 'screen-wild', 'screen-demon'];
-    if (!inPrologue && !(wxGate && !wxGate.hidden) && deepScreen.indexOf(current) !== -1) {
-      // 已在山中深层界面，仅静默放行，不切屏
+    // 入山链路唯一入口：异步登录恢复只能发事件，是否切屏由状态机决定。
+    // 过去这里直接 showScreen('screen-landing')，再用 deepScreen 白名单 / awaiting 标记打补丁，
+    // 补丁本身又成为新竞态；现在 boot 之后的 AUTH_SETTLED 会被状态机明确忽略。
+    if (window.DouEntryFlow) {
+      try { window.DouEntryFlow.send('AUTH_SETTLED', { reason: reason }); } catch (e) { showScreen('screen-landing'); }
     } else {
       showScreen('screen-landing');
     }
+    admitted = true;
+    try { localStorage.setItem(ADMITTED_KEY, '1'); } catch (e) {}
     reportActivity('entry', '今日踏入山中');
     if (reason === 'offline') showToast('网络不稳定，已按上次验证结果放行');
   }
@@ -1920,19 +1906,20 @@
     try { localStorage.setItem(PASS_KEY, String(Date.now())); } catch (e) {}
   }
   function showWxNameGate() {
+    // 唯一职责：向状态机提交请求。切屏与弹层渲染一律由状态机 action 执行，
+    // 异步登录恢复 / 序章看门狗 / 视频兜底重复调用时，状态机会直接拒绝。
+    const ef = window.DouEntryFlow;
+    if (!ef) { if (passUnlocked()) enterMountainScene(); else renderWardView(); return; }
+    if (ef.phase() === 'mountain' || ef.phase() === 'breaking') return;
+    if (ef.phase() === 'boot') ef.send('AUTH_SETTLED');
+    if (passUnlocked()) { ef.send('ENTER_MOUNTAIN'); return; }
+    ef.send('WARD_SHOW');
+  }
+  function renderWardView() {
     const gate = $('#wxNameGate');
     if (!gate) return;
-    // 幂等守卫：心咒门正在等待输入时，任何重复调用（异步登录恢复 / 序章看门狗 /
-    // 视频 error 兜底）都不得再次初始化——否则会反复 input.value='' + focus()，
-    // 表现为首次访问者「输入框打不了字、整屏闪动」。
+    // 渲染层防抖（竞态裁决已交给状态机，这里只防重复 focus）
     if (!gate.hidden && gate.dataset.awaiting === '1') return;
-    // 24 小时内已念过心咒：结界自开，直接进山，不再打扰
-    if (passUnlocked()) {
-      gate.hidden = true;
-      delete gate.dataset.awaiting;
-      enterMountainScene();
-      return;
-    }
     // 独占顶层：先关掉其余全屏层，避免底层动画在心咒门后面重播造成闪屏
     ['gateOverlay', 'wxQrOverlay', 'changanOverlay'].forEach((id) => {
       const el = document.getElementById(id);
@@ -1984,17 +1971,20 @@
     const val = (input && input.value ? input.value : '').trim();
     tk('ward_input', { length: val.length });
     if (val === PASS_WORD) {
-      tk('ward_success');
       markPassed();
-      if (gate) gate.classList.add('breaking');
-      showToast('心咒相合，结界散去 · 一日之内不再相问');
-      // 破界仪式 4.2 秒：符文急旋 → 金光贯天 → 结界粉碎 → 仙山真容显现
-      try { playKey('gong'); } catch (e) {}
-      setTimeout(() => { try { playKey('bell'); } catch (e) {} }, 1500);
-      setTimeout(() => {
-        closeWxNameGate();
-        enterMountainScene();
-      }, 4200);
+      const ef = window.DouEntryFlow;
+      if (ef) {
+        // 破界仪式与 4.2 秒定时器由状态机统一执行，重复提交会被拒绝
+        let saved = '';
+        try { saved = localStorage.getItem('douxiu_char_key') || ''; } catch (e) {}
+        ef.send('WARD_PASS', { hasChar: !!saved });
+      } else {
+        if (gate) gate.classList.add('breaking');
+        showToast('心咒相合，结界散去 · 一日之内不再相问');
+        try { playKey('gong'); } catch (e) {}
+        setTimeout(() => { try { playKey('bell'); } catch (e) {} }, 1500);
+        setTimeout(() => { closeWxNameGate(); enterMountainScene(); }, 4200);
+      }
     } else {
       if (err) { err.hidden = false; err.textContent = '心念未契，结界纹丝不动。'; }
       if (gate) { gate.classList.remove('shake'); void gate.offsetWidth; gate.classList.add('shake'); }
@@ -2002,9 +1992,12 @@
     }
   }
   function enterMountainScene() {
-    tk('mountain_entered');
-    // 心咒已相合、结界已破：直接进山，不再停在 landing 等用户点「入山」。
-    // （用户反馈该按钮时灵时不灵，根源是异步 restoreAuth 会把屏幕切回 landing 造成竞态）
+    // 唯一职责：向状态机提交入山请求；实际切屏由 mountain action 执行
+    if (window.DouEntryFlow) { window.DouEntryFlow.send('ENTER_MOUNTAIN'); return; }
+    doEnterMountain();
+  }
+  function doEnterMountain() {
+    // 心咒已相合、结界已破：直接进山。告警埋点由状态机统一发出。
     admitted = true;
     try { localStorage.setItem(ADMITTED_KEY, '1'); } catch (e) {}
     // 清理可能残留的全屏层，避免遮挡
@@ -2115,6 +2108,7 @@
       renderPlayerName();
       // 选人后先跃五重云台，再入主界面；跳过或完成都会走 enterHub
       const enterHub = () => {
+        try { if (window.DouEntryFlow) window.DouEntryFlow.send('CHAR_PICKED'); } catch (e) {}
         showScreen('screen-hub');
         showToast(name ? name + '，五跃登云，山门已开' : '五跃登云，山门已开');
       };
@@ -2421,6 +2415,25 @@
     try { renderCultivation(); } catch (e) {}
     try { if (window.DouXiuPet && typeof window.DouXiuPet.renderCards === 'function') window.DouXiuPet.renderCards(); } catch (e) {}
   });
+  // 入山状态机：所有切屏、弹层与仪式动作集中注册；异步回调只发事件，不再直接操作界面
+  if (window.DouEntryFlow) {
+    var ef = window.DouEntryFlow;
+    ef.on('landing', function () { showScreen('screen-landing'); });
+    ef.on('ward', function () {
+      // 24 小时内已念过心咒：结界自开，不再打扰
+      if (passUnlocked()) { ef.send('ENTER_MOUNTAIN'); return; }
+      renderWardView();
+    });
+    ef.on('breaking', function () {
+      var gate = $('#wxNameGate');
+      if (gate) gate.classList.add('breaking');
+      showToast('心咒相合，结界散去 · 一日之内不再相问');
+      try { playKey('gong'); } catch (e) {}
+      setTimeout(function () { try { playKey('bell'); } catch (e) {} }, 1500);
+    });
+    ef.on('choosing', function () { showScreen('screen-character'); });
+    ef.on('mountain', function () { closeWxNameGate(); doEnterMountain(); });
+  }
   createPetals();
   bindEvents();
   $('#playerNameInput').value = getPlayerName();

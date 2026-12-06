@@ -38,3 +38,6 @@ jobs:
 
       - name: Interaction smoke check
         run: python3 scripts/check-interactions.py
+
+      - name: Entry flow state machine check
+        run: python3 scripts/check-entry-flow.py

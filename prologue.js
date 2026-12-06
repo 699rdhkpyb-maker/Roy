@@ -290,8 +290,14 @@
   function afterPrologue() {
     if (ended && document.body.dataset.afterPrologue === '1') return;
     document.body.dataset.afterPrologue = '1';
+    // 入山状态机：序章结束只提交 PROLOGUE_DONE，由状态机决定进心咒门还是直接进山
+    const ef = window.DouEntryFlow;
+    if (ef) {
+      if (ef.phase() === 'boot') ef.send('AUTH_SETTLED');
+      ef.send('PROLOGUE_DONE');
+      return;
+    }
     const api = window.DouXiuGameApi;
-    // 每次序章后都显示入山引导（首次答暗号，回访一键进山）
     if (api && typeof api.showWxNameGate === 'function') {
       api.showWxNameGate();
     } else {
@@ -302,6 +308,7 @@
   window.DouXiuPrologueApi = { finish: finish, afterPrologue: afterPrologue };
 
   function start() {
+    try { if (window.DouEntryFlow) window.DouEntryFlow.send('PROLOGUE_START'); } catch (e) {}
     try { if (window.DouAnalytics) window.DouAnalytics.track('prologue_start'); } catch (e) {}
     // 每次进山都播放序章（手机、微信都一样）；只有显式 ?fast=1 才跳过（供排障用）。
     // 视频卡死由下方智能兜底处理，不再按是否看过 / 微信 UA 一刀切跳过。
