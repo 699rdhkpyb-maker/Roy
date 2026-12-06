@@ -16,7 +16,10 @@
     'prologue_start', 'prologue_complete', 'ward_shown', 'ward_input',
     'ward_success', 'character_selected', 'mountain_entered', 'hub_entered',
     'screen_enter', 'scene_entered', 'realm_entered', 'tour_opened',
-    'pet_interacted', 'wish_sent', 'lantern_lit', 'memory_opened', 'share_clicked'
+    'pet_interacted', 'wish_sent', 'lantern_lit', 'memory_opened', 'share_clicked',
+    'tongxin_entered', 'tongxin_boat_created', 'tongxin_boat_joined', 'tongxin_role_chosen',
+    'tongxin_realm_selected', 'tongxin_array_started', 'tongxin_array_resonated',
+    'tongxin_realm_completed', 'tongxin_bond_complete', 'tongxin_sync', 'tongxin_boat_left'
   ];
 
   var cloud = null;

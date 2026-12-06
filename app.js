@@ -2123,6 +2123,7 @@
     $$('.dest-card').forEach((card) => card.addEventListener('click', () => {
       const key = card.dataset.scene;
       if (key === 'redust') { showScreen('screen-redust'); return; }
+      if (key === 'tongxin') { if (window.DouTongXinDu) window.DouTongXinDu.enter(); else showScreen('screen-tongxin'); return; }
       if (key === 'immortal' || key === 'spirit') { if (window.DouXiuRealms) window.DouXiuRealms.enter(key); return; }
       if (key === 'wild' || key === 'demon') { if (window.DouXiuRealms2) window.DouXiuRealms2.enter(key); return; }
       if (key === 'herbs') { if (window.DouXiuHerbsUI) window.DouXiuHerbsUI.enter(); return; }

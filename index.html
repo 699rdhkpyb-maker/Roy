@@ -300,12 +300,58 @@
               <p>掼蛋、消消乐，笑作一团。</p>
             </div>
           </button>
+          <button class="dest-card dest-card-tongxin" data-scene="tongxin">
+            <div class="dest-img"><img src="assets/images/realm/immortal-heaven.jpg?sharecode=JLKOKBH6WO&v=20261206v" alt="五界云海·同舟共渡" /></div>
+            <div class="dest-body">
+              <h3>同心渡</h3>
+              <p>约上道友，五界共舟；一人起阵，一人共鸣。</p>
+            </div>
+          </button>
         </div>
         <p class="hub-footnote">不设门槛，不问来处。<button class="memory-entry" id="memoryEntry" type="button">✦ 翻阅山志</button><span class="credit-line">音乐素材：道教之音 · Freesound (CC0) · SoundDino（免版税）</span></p>
       </div>
     </section>
 
     <!--  仙界：凌霄天庭，飞升·名册·蟠桃会·封神台  -->
+    <!--  同心渡 · 五界共舟：多人协作空间  -->
+    <section class="screen realm-screen tongxin-realm" id="screen-tongxin">
+      <div class="realm-bg"></div>
+      <div class="realm-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="txBackBtn" type="button">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">五界之间 · 忘川云海</div>
+          <h2 class="realm-title">同心渡 · 五界共舟</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="tx-stage">
+        <div class="tx-lobby" id="txLobby">
+          <p class="tx-sigil">✦</p>
+          <h3>一舟几人，共渡五界</h3>
+          <p class="tx-lead">五界之间隔着忘川云海，一个人渡不过去。<br />约上二到六位道友同舟，每处阵眼一人起阵、一人共鸣，方能同抵彼岸。</p>
+          <button class="realm-primary-btn" id="txCreateBtn" type="button">备一条舟</button>
+          <div class="tx-join">
+            <input id="txJoinInput" type="text" maxlength="6" placeholder="输入道友的六位分享码" autocomplete="off" />
+            <button class="realm-primary-btn teal" id="txJoinBtn" type="button">登舟</button>
+          </div>
+          <p class="tx-note">仅凭分享码登舟，同舟皆是熟人。</p>
+        </div>
+        <div class="tx-board" id="txBoard" hidden>
+          <div class="tx-board-head">
+            <div class="tx-boat-code">分享码 <b id="txCode">——</b> <button id="txCopyBtn" type="button">复制邀请</button></div>
+            <div class="tx-board-meta"><span id="txBond">羁绊 0/5</span> · <span id="txLamps">心灯 5/5</span> <button id="txLeaveBtn" type="button">离舟</button></div>
+          </div>
+          <div class="tx-members" id="txMembers"></div>
+          <div class="tx-roles" id="txRoles"></div>
+          <div class="tx-realms" id="txRealms"></div>
+          <h4 class="tx-realm-title" id="txRealmTitle">凡人界 · 三处阵眼</h4>
+          <div class="tx-arrays" id="txArrays"></div>
+          <p class="tx-hint">每人选一界职；起阵后十五息内需另一位道友共鸣。缺职可以心灯代持。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="screen realm-screen immortal-realm" id="screen-immortal">
       <div class="realm-bg"></div>
       <div class="realm-shade"></div>
@@ -1953,10 +1999,10 @@
   <!-- 云服务 SDK（纯静态站，CDN 全局形式）与公开配置 -->
   <script src="assets/js/workbuddy-cloud-sdk.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="assets/js/qrcode.min.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
-  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
@@ -1986,6 +2032,7 @@
   <script src="herbs.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="realms.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="realms-extra.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261206A"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */

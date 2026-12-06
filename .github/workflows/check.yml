@@ -41,3 +41,6 @@ jobs:
 
       - name: Entry flow state machine check
         run: python3 scripts/check-entry-flow.py
+
+      - name: Tongxin co-op space check
+        run: python3 scripts/check-tongxin.py
