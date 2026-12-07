@@ -32,7 +32,7 @@ check(not re.search(r"cafe.*pass.*(localStorage|sessionStorage)", js, re.I), "�
 
 # 3D 场景
 check("screen-share-cafe" in html and "cafeStage" in html, "缺少咖啡馆场景")
-check("transform-style: preserve-3d" in css and "perspective" in css, "缺少 3D 透视样式")
+check("transform-style: preserve-3d" in css and "--bgx" in css and "--bgy" in css, "缺少 3D 视差样式")
 check("pointerdown" in js and "rotateX(var(--cx" in css and "rotateY(var(--cy" in css, "无法拖拽环视")
 
 # 四人桌名牌
@@ -47,9 +47,18 @@ check("cafeBarBtn" in html and "BEANS" in js, "缺少手冲吧台或豆单")
 check(len(re.findall(r"key: '(?:yirgacheffe|colombia|mandheling|geisha)'", js)) == 4, "豆单数量不对")
 check("cafe_brew_done" in js and "hasCoffee" in js, "手冲完成未生成咖啡")
 
-# 灵宠：内联 SVG，透明底，数量充足
-check("petFace" in js and "<svg" in js, "缺少内联 SVG 灵宠")
-check(".png" not in js and ".jpg" not in js, "灵宠引用了外部图片，可能带方块背景")
+# 灵宠：真实透明底 PNG，数量充足
+check("cafe-pet-" in js and "cafe-pet-art" in js, "缺少灵宠图片渲染")
+check(not re.search(r"petFace\s*\(", js), "仍在使用旧的内联 SVG 灵宠")
+for kind in ("fox", "rabbit", "panda", "bird", "deer", "cat"):
+    img = ROOT / "assets" / "images" / ("cafe-pet-" + kind + ".png")
+    check(img.exists(), f"缺少灵宠透明底素材 {kind}")
+    if img.exists():
+        from PIL import Image
+        im = Image.open(img)
+        check(im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0,
+              f"灵宠 {kind} 不是透明底")
+check((ROOT / "assets" / "images" / "cafe-interior.jpg").exists(), "缺少咖啡馆内景图")
 check(len(re.findall(r"\['(?:fox|rabbit|panda|bird|deer|cat)'", js)) >= 6, "灵宠数量不足")
 
 # 记忆：云端共享，先查后写
@@ -62,7 +71,7 @@ for ev in ("cafe_pass_success", "cafe_brew_done", "cafe_sat", "cafe_memory_saved
     check("'" + ev + "'" in analytics, f"埋点未登记 {ev}")
 
 # 缓存版本
-check("v=20261207E" in html, "缓存版本未升级到 20261207E")
+check("v=20261207F" in html, "缓存版本未升级到 20261207F")
 
 if errors:
     print("CHECK FAILED: Share Cafe")

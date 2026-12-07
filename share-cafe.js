@@ -1,12 +1,12 @@
 /* 兜兜仙山 · 灵界深处彩蛋：Share Cafe
  * 一间藏在灵语林里的现代手冲咖啡馆。四张椅子写着 Roger / Carina / TL / Robin。
  * 每次进入都要念「自由的心」；咖啡要自己手冲；座位记忆云端共享，四人都能写、都能看。
- * 灵宠是内联 SVG 手绘，天然透明，不依赖外部图片，绝不会出现方块背景。
+ * 内景为真实生成的咖啡馆图片；灵宠为透明底 PNG 立绘，绝不出现方块背景。
  */
 (function () {
   'use strict';
 
-  var QC = '?sharecode=JLKOKBH6WO&v=20261207E';
+  var QC = '?sharecode=JLKOKBH6WO&v=20261207F';
   var PASS = '自由的心';
   var MEM_KEY = 'douxiu_cafe_memory_v1';
   var MEM_TABLE = 'yunxiu_cafe_memory';
@@ -47,39 +47,7 @@
     try { var w = typeof api().wechatName === 'function' ? api().wechatName() : ''; return w || (typeof api().playerName === 'function' ? api().playerName() : '') || '道友'; } catch (e) { return '道友'; }
   }
 
-  /* ---------- 手绘灵宠（内联 SVG，透明底） ---------- */
-  function petFace(x, y, scale, kind) {
-    var eyes = '<g fill="#3a2b25"><ellipse cx="-9" cy="-2" rx="2.7" ry="3.6"/><ellipse cx="9" cy="-2" rx="2.7" ry="3.6"/></g>'
-      + '<path d="M-3 7 Q0 10 3 7" stroke="#3a2b25" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="-17" cy="6" rx="5" ry="3" fill="#e79a9a" opacity=".55"/><ellipse cx="17" cy="6" rx="5" ry="3" fill="#e79a9a" opacity=".55"/>';
-    var ears = '';
-    var tail = '';
-    var body = '#f3e2c8';
-    if (kind === 'fox') {
-      ears = '<path d="M-24-30 L-12-12 L-30-14 Z" fill="#e08b4f"/><path d="M24-30 L12-12 L30-14 Z" fill="#e08b4f"/>';
-      body = '#eda765'; tail = '<path d="M18 20 Q40 10 32-12 Q40 6 26 20 Z" fill="#e08b4f"/>';
-    } else if (kind === 'rabbit') {
-      ears = '<ellipse cx="-13" cy="-34" rx="7" ry="21" fill="#f6eef0" transform="rotate(-10 -13 -34)"/><ellipse cx="13" cy="-34" rx="7" ry="21" fill="#f6eef0" transform="rotate(10 13 -34)"/><ellipse cx="-13" cy="-34" rx="3" ry="14" fill="#eeb8c2" transform="rotate(-10 -13 -34)"/><ellipse cx="13" cy="-34" rx="3" ry="14" fill="#eeb8c2" transform="rotate(10 13 -34)"/>';
-      body = '#faf3f1'; tail = '<circle cx="24" cy="22" r="8" fill="#faf3f1"/>';
-    } else if (kind === 'panda') {
-      ears = '<circle cx="-20" cy="-26" r="10" fill="#3b3632"/><circle cx="20" cy="-26" r="10" fill="#3b3632"/>';
-      body = '#fbf8f2'; tail = '<ellipse cx="-12" cy="2" rx="7" ry="9" fill="#3b3632" opacity=".9"/><ellipse cx="12" cy="2" rx="7" ry="9" fill="#3b3632" opacity=".9"/>';
-    } else if (kind === 'bird') {
-      body = '#9fd2d6';
-      ears = '<path d="M-8-26 Q0-34 8-26 Q0-22-8-26 Z" fill="#79b9c0"/>';
-      tail = '<path d="M-6 22 L-18 36 L2 26 Z" fill="#79b9c0"/><path d="M6 22 L18 36 L-2 26 Z" fill="#79b9c0"/>';
-    } else if (kind === 'deer') {
-      ears = '<ellipse cx="-22" cy="-22" rx="9" ry="5" fill="#c99662" transform="rotate(-25 -22 -22)"/><ellipse cx="22" cy="-22" rx="9" ry="5" fill="#c99662" transform="rotate(25 22 -22)"/><path d="M-14-24 L-20-44 M-20-38 L-30-44 M14-24 L20-44 M20-38 L30-44" stroke="#a8794a" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-      body = '#e3b985'; tail = '<circle cx="22" cy="20" r="7" fill="#f6ece0"/>';
-    } else {
-      ears = '<path d="M-22-26 L-16-8 L-30-14 Z" fill="#b9a7a0"/><path d="M22-26 L16-8 L30-14 Z" fill="#b9a7a0"/>';
-      body = '#cfc1b8'; tail = '<path d="M16 20 Q38 18 32-6 Q36 12 22 20 Z" fill="#b9a7a0"/>';
-    }
-    return '<svg viewBox="-46 -48 92 92" width="100%" height="100%" aria-hidden="true">'
-      + tail + ears + '<ellipse cx="0" cy="8" rx="25" ry="23" fill="' + body + '"/>'
-      + '<ellipse cx="0" cy="24" rx="18" ry="14" fill="' + body + '"/>' + eyes + '</svg>';
-  }
-
+  /* ---------- 灵宠：透明底 PNG 立绘 ---------- */
   function petNode(kind, x, y, z, size, delay) {
     var el = document.createElement('button');
     el.type = 'button';
@@ -88,9 +56,11 @@
     el.style.setProperty('--px', x);
     el.style.setProperty('--py', y);
     el.style.setProperty('--pz', z + 'px');
-    el.style.setProperty('--ps', size);
     el.style.animationDelay = delay + 's';
-    el.innerHTML = '<span class="cafe-pet-art" style="width:' + size + 'px;height:' + size + 'px">' + petFace(0, 0, 1, kind) + '</span><span class="cafe-pet-bubble">♡</span>';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.innerHTML = '<img class="cafe-pet-art" src="assets/images/cafe-pet-' + kind + '.png' + QC + '" alt="" draggable="false">'
+      + '<span class="cafe-pet-bubble">♡</span>';
     el.addEventListener('click', function () {
       el.classList.remove('pet-react'); void el.offsetWidth; el.classList.add('pet-react');
       tk('cafe_pet_patted', { kind: kind });
@@ -186,6 +156,11 @@
     world.style.setProperty('--cy', yaw + 'deg');
     world.style.setProperty('--cx', pitch + 'deg');
     world.style.setProperty('--cz', zoom);
+    var stage = $('#cafeStage');
+    if (stage) {
+      stage.style.setProperty('--bgx', (-yaw * 2.4).toFixed(1) + 'px');
+      stage.style.setProperty('--bgy', (pitch * 2).toFixed(1) + 'px');
+    }
   }
   function resetView() { yaw = 0; pitch = 0; zoom = 1; setView(); }
 
@@ -386,9 +361,9 @@
     var pets = $('#cafePets');
     if (pets) {
       var specs = [
-        ['fox', '-30%', '18%', '150', 74, 0], ['rabbit', '26%', '12%', '80', 66, .7],
-        ['panda', '-12%', '30%', '230', 82, 1.4], ['bird', '34%', '26%', '190', 60, 2.1],
-        ['deer', '-38%', '34%', '60', 78, 2.8], ['cat', '14%', '22%', '120', 70, 3.5]
+        ['fox', '14%', '18%', 150, 80, 0], ['rabbit', '78%', '16%', 80, 74, .7],
+        ['panda', '32%', '13%', 230, 88, 1.4], ['bird', '86%', '30%', 190, 66, 2.1],
+        ['deer', '8%', '36%', 60, 84, 2.8], ['cat', '70%', '9%', 120, 72, 3.5]
       ];
       specs.forEach(function (s) { pets.appendChild(petNode(s[0], s[1], s[2], s[3], s[4], s[5])); });
     }

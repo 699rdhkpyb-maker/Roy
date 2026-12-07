@@ -77,11 +77,16 @@
 }
 .cafe-top-action:hover { border-color: rgba(230, 214, 186, .55); }
 
-/* 3D 舞台 */
+/* 3D 舞台：真实咖啡馆内景打底 + 视差环视 + 前景热区 */
 .cafe-stage {
-  position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 46%;
-  overflow: hidden; cursor: grab; touch-action: none;
-  background: radial-gradient(circle at 50% 40%, #33383d, #14171a 75%);
+  position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none;
+  background-color: #1a1c20;
+  background-image:
+    linear-gradient(180deg, rgba(8,10,12,.46), rgba(8,10,12,.06) 26%, rgba(8,10,12,.08) 62%, rgba(8,10,12,.42)),
+    url('assets/images/cafe-interior.jpg?sharecode=JLKOKBH6WO&v=20261207F');
+  background-repeat: no-repeat;
+  background-position: calc(50% + var(--bgx, 0px)) calc(50% + var(--bgy, 0px));
+  background-size: auto 124%;
 }
 .cafe-stage.dragging { cursor: grabbing; }
 .cafe-world {
@@ -90,161 +95,74 @@
   transition: transform .5s var(--ease, ease);
 }
 .cafe-stage.dragging .cafe-world { transition: none; }
-.cafe-face { position: absolute; pointer-events: none; }
-.cafe-floor {
-  left: -40%; right: -40%; bottom: -34%; height: 78%; transform-origin: top center;
-  transform: rotateX(70deg) translateZ(0);
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 92px),
-    linear-gradient(180deg, #7a5c43, #513a2a 70%, #35251c);
-  box-shadow: inset 0 40px 80px rgba(0,0,0,.35);
-}
-.cafe-ceiling {
-  left: -40%; right: -40%; top: -40%; height: 62%; transform-origin: bottom center;
-  transform: rotateX(-70deg) translateZ(0);
-  background: linear-gradient(0deg, #e8e2d8, #cfc8bd);
-}
-.cafe-back-wall {
-  left: -34%; right: -34%; top: -22%; bottom: 18%; transform: translateZ(-320px);
-  background: linear-gradient(180deg, #efeae1 0 58%, #d9d1c4 58% 100%);
-  border-bottom: 3px solid #b8ab99;
-}
-.cafe-window {
-  position: absolute; left: 18%; right: 18%; top: 8%; height: 62%;
-  border: 9px solid #3c4045; border-radius: 3px; overflow: hidden;
-  background:
-    radial-gradient(circle at 72% 26%, rgba(255,214,140,.7), transparent 18%),
-    radial-gradient(circle at 30% 34%, rgba(255,190,120,.35), transparent 22%),
-    linear-gradient(180deg, #1d2a3a, #35455a 52%, #6a5a52 78%, #242a30);
-  box-shadow: inset 0 0 60px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.1);
-}
-.cafe-window::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, transparent 49.4%, #3c4045 49.4% 50.6%, transparent 50.6%),
-    linear-gradient(0deg, transparent 59%, #3c4045 59% 61%, transparent 61%);
-}
-.cafe-city-lights { position: absolute; inset: 0; }
-.cafe-city-lights i {
-  position: absolute; width: 3px; height: 3px; border-radius: 50%;
-  background: #ffd89a; box-shadow: 0 0 8px #ffc978; opacity: .8;
-  animation: cafe-blink 3s ease-in-out infinite alternate;
-}
-@keyframes cafe-blink { from { opacity: .25; } to { opacity: .95; } }
-.cafe-wall-left {
-  top: -22%; bottom: 18%; width: 40%; left: -34%; transform-origin: right center;
-  transform: rotateY(62deg) translateZ(-30px);
-  background: linear-gradient(90deg, #d8cfc1, #efeae1);
-}
-.cafe-wall-right {
-  top: -22%; bottom: 18%; width: 40%; right: -34%; transform-origin: left center;
-  transform: rotateY(-62deg) translateZ(-30px);
-  background: linear-gradient(270deg, #d8cfc1, #efeae1);
-}
-.cafe-shelf { position: absolute; left: 12%; right: 12%; top: 26%; height: 10px; background: #8c735a; box-shadow: 0 6px 12px rgba(0,0,0,.2); }
-.cafe-shelf::before, .cafe-shelf::after {
-  content: ''; position: absolute; bottom: 10px; width: 14px; height: 26px; border-radius: 2px 2px 0 0;
-  background: #7a9b87;
-}
-.cafe-shelf::before { left: 18%; box-shadow: 22px 0 0 #c49a6a, 46px 4px 0 #9a7c9e; }
-.cafe-shelf::after { right: 20%; box-shadow: -22px 0 0 #c47f6a, -46px 3px 0 #6f8fa8; }
+.cafe-face { position: absolute; pointer-events: none; display: none; }
 
-/* 吧台 */
+/* 吧台热区：对准图左侧手冲台 */
 .cafe-bar-btn {
-  position: absolute; left: -30%; top: 40%; width: 34%; height: 130px;
-  transform: translate(-50%, -50%) translateZ(-40px) rotateY(20deg);
-  pointer-events: auto; cursor: pointer; border: none; background: none; padding: 0;
+  position: absolute; left: 18%; top: 55%; width: 152px; height: 116px;
+  transform: translate(-50%, -50%) translateZ(46px);
+  pointer-events: auto; cursor: pointer; border: 1px dashed rgba(255,236,200,.4);
+  border-radius: 14px; background: rgba(18,16,14,.34); padding: 0;
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+  transition: background .25s, border-color .25s;
 }
+.cafe-bar-btn:hover { background: rgba(60,44,28,.5); border-color: rgba(255,222,170,.8); }
 .cafe-bar-top {
-  position: absolute; inset: 0; border-radius: 8px;
-  background: linear-gradient(180deg, #8a6b4e 0 22%, #5d4634 22% 30%, #4a3829 30% 100%);
-  box-shadow: 0 26px 40px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.16);
-  transition: filter .25s, transform .25s;
+  position: absolute; inset: 0; border-radius: 13px;
+  background: linear-gradient(180deg, rgba(255,240,210,.12), rgba(0,0,0,.1));
 }
-.cafe-bar-btn:hover .cafe-bar-top { filter: brightness(1.12); transform: translateY(-3px); }
 .cafe-bar-label {
-  position: absolute; left: 0; right: 0; top: 34%; text-align: center;
-  color: #f4e6cf; font-size: 13px; letter-spacing: .14em; text-shadow: 0 2px 6px rgba(0,0,0,.5);
+  position: absolute; left: 0; right: 0; top: 38%; text-align: center;
+  color: #fff2d8; font-size: 13px; letter-spacing: .14em; text-shadow: 0 2px 8px rgba(0,0,0,.8);
 }
-.cafe-bar-label small { display: block; font-size: 10px; opacity: .7; margin-top: 3px; }
-.cafe-dripper { position: absolute; left: 16%; top: 4%; width: 70px; opacity: .95; }
+.cafe-bar-label small { display: block; font-size: 10px; opacity: .78; margin-top: 4px; }
+.cafe-dripper { position: absolute; left: 14%; top: 8%; width: 64px; opacity: .95; }
 
-/* 四人桌 */
+/* 四人桌名牌：对准图中央圆桌的四把椅子 */
 .cafe-table-group {
-  position: absolute; left: 50%; top: 62%; width: 1px; height: 1px;
-  transform: translateZ(70px); transform-style: preserve-3d;
+  position: absolute; left: 53%; top: 63%; width: 1px; height: 1px;
+  transform: translateZ(56px); transform-style: preserve-3d;
 }
-.cafe-table-top {
-  position: absolute; left: -160px; top: -22px; width: 320px; height: 150px;
-  transform: rotateX(66deg); border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 40%, #b08a63, #6b4f38 76%);
-  box-shadow: 0 18px 30px rgba(0,0,0,.38), inset 0 0 0 6px rgba(255,255,255,.05);
-}
-.cafe-table-top::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px;
-  transform: translate(-50%,-50%); border-radius: 50%;
-  background: radial-gradient(circle, #5a412f, #3c2b20); box-shadow: 0 0 0 4px rgba(255,255,255,.06);
-}
+.cafe-table-top { display: none; }
 .cafe-seat {
-  position: absolute; width: 92px; height: 78px; transform-style: preserve-3d;
+  position: absolute; width: 96px; height: 92px; transform: translate(-50%, -50%);
   pointer-events: auto; cursor: pointer; border: none; background: none; padding: 0;
-  transition: filter .25s;
 }
-.cafe-seat[data-seat="roger"]  { left: -200px; top: -60px; transform: rotateY(28deg) translateZ(20px); }
-.cafe-seat[data-seat="carina"] { left: -70px;  top: -150px; transform: rotateY(8deg) translateZ(-10px); }
-.cafe-seat[data-seat="tl"]     { left: 80px;   top: -150px; transform: rotateY(-8deg) translateZ(-10px); }
-.cafe-seat[data-seat="robin"]  { left: 150px;  top: -58px; transform: rotateY(-28deg) translateZ(20px); }
-.cafe-chair {
-  position: absolute; inset: 0; border-radius: 8px 8px 4px 4px;
-  background: linear-gradient(180deg, #4c5550, #2f3733);
-  box-shadow: 0 12px 22px rgba(0,0,0,.38), inset 0 2px 0 rgba(255,255,255,.08);
-}
-.cafe-chair::before {
-  content: ''; position: absolute; left: 10%; right: 10%; top: -34px; height: 46px; border-radius: 8px;
-  background: linear-gradient(180deg, #58625c, #39423d);
-}
-.cafe-seat:hover .cafe-chair, .cafe-seat.seated .cafe-chair { filter: brightness(1.22); }
-.cafe-seat.seated .cafe-chair { box-shadow: 0 0 0 2px #e7c78f, 0 12px 26px rgba(0,0,0,.5); }
+.cafe-seat[data-seat="carina"] { left: 0;    top: -78px; }
+.cafe-seat[data-seat="roger"]  { left: -96px; top: 4px; }
+.cafe-seat[data-seat="tl"]     { left: 96px;  top: 4px; }
+.cafe-seat[data-seat="robin"]  { left: 0;     top: 84px; }
+.cafe-chair { display: none; }
 .cafe-nameplate {
-  position: absolute; left: 50%; top: -44px; transform: translateX(-50%) translateZ(26px);
-  min-width: 66px; padding: 3px 8px; border-radius: 4px; white-space: nowrap;
-  background: #f5efe4; color: #3c332b; font-size: 11px; letter-spacing: .08em;
-  box-shadow: 0 4px 10px rgba(0,0,0,.3); text-align: center;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  min-width: 70px; padding: 5px 11px; border-radius: 20px; white-space: nowrap;
+  background: rgba(250,244,232,.94); color: #3c332b; font-size: 12px; letter-spacing: .08em;
+  box-shadow: 0 5px 14px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.7);
+  text-align: center; transition: transform .25s, background .25s;
 }
-.cafe-nameplate::after {
-  content: ''; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px;
-  transform: translateX(-50%) rotate(45deg); background: #f5efe4;
-}
-.cafe-seat.seated .cafe-nameplate { background: #e7c78f; }
+.cafe-seat:hover .cafe-nameplate { transform: translate(-50%, -50%) scale(1.08); }
+.cafe-seat.seated .cafe-nameplate { background: #e7c78f; box-shadow: 0 0 0 2px #fff2d8, 0 6px 18px rgba(0,0,0,.45); }
 
-/* 灵宠 */
+/* 灵宠：真实透明底立绘 */
 .cafe-pets { position: absolute; inset: 0; transform-style: preserve-3d; }
 .cafe-pet {
   position: absolute; left: var(--px); top: var(--py); transform: translate(-50%,-50%) translateZ(var(--pz));
   border: none; background: none; padding: 0; cursor: pointer; pointer-events: auto;
   animation: cafe-float 5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 12px 10px rgba(0,0,0,.35));
+  filter: drop-shadow(0 12px 10px rgba(0,0,0,.4));
 }
-.cafe-pet-art { display: block; transition: transform .25s; }
+.cafe-pet-art { display: block; width: 100%; height: 100%; transition: transform .25s; }
 .cafe-pet:hover .cafe-pet-art { transform: scale(1.14) rotate(-6deg); }
 .cafe-pet-bubble {
-  position: absolute; right: -8px; top: -8px; color: #e88fa0; font-size: 16px; opacity: 0;
+  position: absolute; right: -8px; top: -8px; color: #ff9fb0; font-size: 18px; opacity: 0;
   transition: opacity .25s, transform .25s; transform: translateY(6px);
+  text-shadow: 0 2px 6px rgba(0,0,0,.5);
 }
 .cafe-pet.pet-react .cafe-pet-bubble { opacity: 1; transform: translateY(-8px); }
 @keyframes cafe-float { from { margin-top: 0; } to { margin-top: -12px; } }
 
 /* 吊灯 */
-.cafe-lamp {
-  position: absolute; left: var(--lx); top: -8%; width: 2px; height: 130px;
-  background: linear-gradient(180deg, #5a5f63, #9a9182); transform-origin: top center;
-  transform: translateZ(var(--lz)) rotate(var(--lr, 0deg));
-}
-.cafe-lamp::after {
-  content: ''; position: absolute; left: -22px; bottom: -16px; width: 46px; height: 24px;
-  border-radius: 50% 50% 12px 12px; background: radial-gradient(ellipse at 50% 30%, #ffe6b0, #b98d55);
-  box-shadow: 0 12px 42px 14px rgba(255, 205, 130, .28);
-}
+.cafe-lamp { display: none; }
 .cafe-view-reset {
   position: absolute; right: 16px; bottom: 16px; z-index: 15;
 }
@@ -333,15 +251,16 @@
 
 @media (max-width: 720px) {
   .cafe-topbar { padding: 12px 14px; }
-  .cafe-stage { perspective: 820px; }
-  .cafe-table-group { top: 60%; }
-  .cafe-table-top { left: -130px; width: 260px; height: 130px; }
-  .cafe-seat { width: 76px; height: 66px; }
-  .cafe-seat[data-seat="roger"]  { left: -164px; top: -52px; }
-  .cafe-seat[data-seat="carina"] { left: -56px;  top: -126px; }
-  .cafe-seat[data-seat="tl"]     { left: 66px;   top: -126px; }
-  .cafe-seat[data-seat="robin"]  { left: 122px;  top: -50px; }
-  .cafe-pet-art { transform: scale(.85); }
+  .cafe-stage { background-size: auto 108%; }
+  .cafe-bar-btn { left: 20%; top: 52%; width: 112px; height: 92px; }
+  .cafe-bar-label { font-size: 11px; }
+  .cafe-table-group { left: 54%; top: 62%; }
+  .cafe-seat { width: 76px; height: 72px; }
+  .cafe-seat[data-seat="carina"] { top: -62px; }
+  .cafe-seat[data-seat="roger"]  { left: -76px; }
+  .cafe-seat[data-seat="tl"]     { left: 76px; }
+  .cafe-seat[data-seat="robin"]  { top: 66px; }
+  .cafe-nameplate { min-width: 58px; padding: 4px 8px; font-size: 11px; }
   .cafe-sit-panel { max-height: 62%; padding: 14px 16px 18px; }
   .cafe-bean-list { grid-template-columns: 1fr; }
 }
