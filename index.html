@@ -6,7 +6,7 @@
   <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <title>兜兜仙山 · 一处安放心绪的地方</title>
-  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207B" />
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207C" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -105,9 +105,9 @@
     <section class="screen character" id="screen-character">
       <div class="character-bg"></div>
       <div class="section-head">
-        <p class="eyebrow">第一步 · 选择山中身份</p>
-        <h2>你以何种模样入山？</h2>
-        <p class="section-sub">山门从不问来处。选一位喜欢的同行者，陪你走过这片云海。</p>
+        <p class="eyebrow" id="charEyebrow">第一步 · 选择你的山中化身</p>
+        <h2 id="charTitle">你以何种模样行走仙山？</h2>
+        <p class="section-sub" id="charSub">这是你在游戏中的本人形象，不是同行者。山门从不问来处——往后每一分修行，都记在这个形象之下。</p>
       </div>
       <div class="char-grid" id="charGrid">
         <button class="char-card" data-char="cultivator-m" data-name="修仙者 · 男">
@@ -136,13 +136,13 @@
         </button>
         <button class="char-card" data-char="spirit-m" data-name="灵族 · 少年">
           <span class="char-aura"></span>
-          <img src="assets/images/char-spirit-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="灵族拟人少年" />
+          <img src="assets/images/char-spirit-m.png?sharecode=JLKOKBH6WO&v=20261207D" alt="灵族拟人少年" />
           <span class="char-name">灵族 · 少年</span>
           <span class="char-desc">狐耳灵契，青鸟相随</span>
         </button>
         <button class="char-card" data-char="spirit-f" data-name="灵族 · 少女">
           <span class="char-aura"></span>
-          <img src="assets/images/char-spirit-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="灵族拟人少女" />
+          <img src="assets/images/char-spirit-f.png?sharecode=JLKOKBH6WO&v=20261207D" alt="灵族拟人少女" />
           <span class="char-name">灵族 · 少女</span>
           <span class="char-desc">兔耳双髻，怀中小狐</span>
         </button>
@@ -160,25 +160,25 @@
         </button>
         <button class="char-card" data-char="wild-m" data-name="荒族 · 少年">
           <span class="char-aura"></span>
-          <img src="assets/images/char-wild-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="荒族拟人少年" />
+          <img src="assets/images/char-wild-m.png?sharecode=JLKOKBH6WO&v=20261207D" alt="荒族拟人少年" />
           <span class="char-name">荒族 · 少年</span>
           <span class="char-desc">角生玄纹，与太古为邻</span>
         </button>
         <button class="char-card" data-char="wild-f" data-name="荒族 · 少女">
           <span class="char-aura"></span>
-          <img src="assets/images/char-wild-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="荒族拟人少女" />
+          <img src="assets/images/char-wild-f.png?sharecode=JLKOKBH6WO&v=20261207D" alt="荒族拟人少女" />
           <span class="char-name">荒族 · 少女</span>
           <span class="char-desc">鹿角藤蔓，万灵初生</span>
         </button>
         <button class="char-card" data-char="demon-m" data-name="魔族 · 少年">
           <span class="char-aura"></span>
-          <img src="assets/images/char-demon-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="魔族拟人少年" />
+          <img src="assets/images/char-demon-m.png?sharecode=JLKOKBH6WO&v=20261207D" alt="魔族拟人少年" />
           <span class="char-name">魔族 · 少年</span>
           <span class="char-desc">彼岸花开，夜宴把酒</span>
         </button>
         <button class="char-card" data-char="demon-f" data-name="魔族 · 少女">
           <span class="char-aura"></span>
-          <img src="assets/images/char-demon-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="魔族拟人少女" />
+          <img src="assets/images/char-demon-f.png?sharecode=JLKOKBH6WO&v=20261207D" alt="魔族拟人少女" />
           <span class="char-name">魔族 · 少女</span>
           <span class="char-desc">幽蓝指火，血月为证</span>
         </button>
@@ -189,12 +189,14 @@
         <span>入山后，名字会跟在你的角色身边</span>
       </div>
       <div class="char-footer">
-        <p id="charHint">请挑选一位同行者</p>
+        <p id="charHint">请选择你的山中形象</p>
+        <button class="text-btn light" id="charBackBtn" type="button" hidden>← 返回山中</button>
         <button class="primary-btn small" id="toMountainBtn" disabled>
-          <span>随缘入山</span>
+          <span id="toMountainLabel">以此身入山</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
       </div>
+      <p class="char-switch-note" id="charSwitchNote" hidden>同一账号更换形象，修行值、灵石、灵宠与境界分都会原样保留。</p>
     </section>
 
     <!--  入山跳跃：选人后用所选人物跃上五重云台  -->
@@ -230,6 +232,8 @@
               <button class="text-btn" id="cardHubBtn">我的山中名片</button>
               <button class="text-btn" id="giftCabinetBtn">我的礼物柜</button>
               <button class="text-btn" id="messageWallBtn">修行留言</button>
+              <button class="text-btn" id="changeAvatarBtn" type="button">更改形象</button>
+              <button class="text-btn" id="realmTableBtn2" type="button">修仙体系对照</button>
               <button class="text-btn" id="hubGuideBtn2" type="button">怎么玩</button>
               <button class="text-btn" id="rewardShopBtn2" type="button">修行值兑换</button>
             </div>
@@ -1991,17 +1995,50 @@
     </div>
   </div>
 
-  <!--  五族境界对照表  -->
+  <!--  五族修仙体系对照表  -->
   <section class="screen realm-screen" id="screen-realm-table">
     <div class="realm-bg"></div><div class="realm-shade"></div>
     <div class="rt-stage">
       <div class="rt-panel">
         <div class="rt-top">
           <button class="text-btn light" id="realmTableBack" type="button">← 回到山中</button>
-          <h2>五族同心 · 境界对照</h2>
+          <span class="rt-kicker">✦ 五族同心 · 一表通览</span>
         </div>
-        <p class="rt-lead">无论以何种模样入山，修行皆归一途。各族称呼不同，境界一一对应；熊猫与灵猴为散修伙伴，沿用仙门通用阶名。</p>
-        <div class="rt-table" id="realmTableBody"></div>
+        <h2 class="rt-title">修仙体系对照</h2>
+        <p class="rt-lead">无论以何种模样入山，修行皆归一途。各族称呼不同，境界一一对应；熊猫与灵猴为散修，沿用仙门通用阶名。</p>
+
+        <div class="rt-hero" id="rtHero">
+          <div class="rt-hero-avatar" id="rtHeroAvatar" aria-hidden="true"></div>
+          <div class="rt-hero-main">
+            <div class="rt-hero-line">
+              <span class="rt-hero-race" id="rtHeroRace">仙修</span>
+              <strong class="rt-hero-tier" id="rtHeroTier">有灵根</strong>
+              <span class="rt-hero-std" id="rtHeroStd">仙门对照 · 有灵根</span>
+            </div>
+            <div class="rt-hero-progress"><i id="rtHeroBar"></i></div>
+            <p class="rt-hero-next" id="rtHeroNext">距下一境还差 · 境界分</p>
+          </div>
+          <div class="rt-hero-score"><span>境界分</span><strong id="rtHeroScore">0</strong></div>
+        </div>
+
+        <div class="rt-tabs" id="rtRaceTabs" role="tablist" aria-label="选择对照族群">
+          <button type="button" class="rt-tab active" data-race="cultivator" role="tab">仙修</button>
+          <button type="button" class="rt-tab" data-race="mortal" role="tab">凡修</button>
+          <button type="button" class="rt-tab" data-race="spirit" role="tab">灵修</button>
+          <button type="button" class="rt-tab" data-race="wild" role="tab">荒修</button>
+          <button type="button" class="rt-tab" data-race="demon" role="tab">魔修</button>
+          <button type="button" class="rt-tab" data-race="free" role="tab">散修</button>
+        </div>
+        <p class="rt-focus-note" id="rtFocusNote">括号内为仙门通用阶名；点上方族群可切换聚焦。</p>
+
+        <div class="rt-scroll"><div class="rt-table" id="realmTableBody"></div></div>
+        <div class="rt-legend" id="rtLegend">
+          <span><i class="rt-dot now"></i>当前境界</span>
+          <span><i class="rt-dot next"></i>下一境</span>
+          <span><i class="rt-dot mine"></i>我的族群</span>
+          <span class="rt-swipe-tip">左右滑动查看全表 →</span>
+        </div>
+        <p class="rt-footnote">境界分 = 累计修行值 + 来访天数 × 6 + 里程碑 × 10，只升不降。换形象只换模样，修行与境界分跟随账号，不重置。</p>
       </div>
     </div>
   </section>
@@ -2088,11 +2125,11 @@
   <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207C"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
-  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
+  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
   <script src="lantern.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="memory-book.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="dashboard.js?sharecode=JLKOKBH6WO&v=20261206y"></script>
@@ -2103,9 +2140,9 @@
   <script src="shooter.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="arcade.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="stack.js?sharecode=JLKOKBH6WO&v=20261206"></script>
-  <script src="jump.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
+  <script src="jump.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
   <script src="social.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
-  <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
+  <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
   <script src="polish.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="progress.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="prologue.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
@@ -2120,7 +2157,7 @@
   <script src="realms-extra.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
-  <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
+  <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */

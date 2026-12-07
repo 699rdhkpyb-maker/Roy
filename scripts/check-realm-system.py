@@ -66,4 +66,34 @@ check("realm-system=1" in cfg and "realm-five-races=1" in cfg and "chars-12=1" i
 check(".realm-badge" in css and ".rt-table" in css and ".rt-row.rt-now" in css,
       "境界样式缺失")
 
-print("CHECK OK: realm system + 12 characters + five-race comparison")
+# 8. 玩家本人形象：改形象只换外衣，不动账号成长
+app = read("app.js")
+jum = read("jump.js")
+prof = read("profile.js")
+check('id="changeAvatarBtn"' in html and 'id="charBackBtn"' in html, "山事改形象入口缺失")
+check('id="charEyebrow"' in html and 'id="toMountainLabel"' in html and 'id="charSwitchNote"' in html,
+      "形象页双模式锚点缺失")
+check("本人形象" in html and "不是同行者" in html and "山中化身" in jum and "同行者，跃" not in jum,
+      "角色定位文案未改为玩家本人形象")
+check("function openCharacterChange" in app and "function applyCharacterChange" in app,
+      "改形象流程缺失")
+check("function closeCharacterChange" in app and "selectedChar = null" in app,
+      "改形象缺少放弃预览的回退")
+check("charMode === 'change'" in app and "applyCharacterChange(); return;" in app,
+      "改形象误走入山仪式")
+check("character_changed" in app and "'character_changed'" in an,
+      "改形象埋点缺失")
+check("douxiu_char_key" in prof and "NUM_FIELDS" in prof and "'char_key'" in prof,
+      "形象未纳入云端账号档案")
+
+# 9. 对照表 UI：当前化身卡 + 族群聚焦 + 图例
+for anchor in ["rtHeroAvatar", "rtHeroRace", "rtHeroTier", "rtHeroStd", "rtHeroBar",
+               "rtHeroNext", "rtHeroScore", "rtRaceTabs", "rtFocusNote", "rtLegend"]:
+    check(anchor in html, "对照表锚点缺失: " + anchor)
+for fn in ["function renderHero", "function renderTable", "function renderFocusNote", "function bindTabs"]:
+    check(fn in js, "对照表渲染函数缺失: " + fn)
+check("realm_table_focus" in js and "'realm_table_focus'" in an, "族群聚焦埋点缺失")
+check(".rt-hero" in css and ".rt-tab.active" in css and ".rt-scroll" in css and ".rt-cell.rt-mine" in css,
+      "对照表样式缺失")
+
+print("CHECK OK: realm system + 12 characters + five-race comparison + avatar change + comparison UI")

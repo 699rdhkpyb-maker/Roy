@@ -24,7 +24,8 @@
     'login_day_claimed', 'login_streak_broken', 'login_makeup_used', 'login_cycle_completed',
     'shop_opened', 'shop_item_bought', 'shop_item_blocked', 'stones_balance_changed',
     'pet_phase_up', 'pet_phase_viewed', 'pet_transform_shown', 'pet_bonded', 'pet_destiny_set',
-    'realm_badge_shown', 'realm_level_up', 'realm_table_opened', 'realm_compare_viewed'
+    'realm_badge_shown', 'realm_level_up', 'realm_table_opened', 'realm_compare_viewed',
+    'realm_table_focus', 'character_changed'
   ];
 
   var cloud = null;

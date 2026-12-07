@@ -4,7 +4,7 @@
   const api = window.DouXiuGameApi;
   if (!api) return;
   const $ = (s) => document.querySelector(s);
-  const QC = '?sharecode=JLKOKBH6WO&v=20261206c';
+  const QC = '?sharecode=JLKOKBH6WO&v=20261207D';
   const TOTAL = 5;
 
   let raf = 0, img = null, ready = false;
@@ -216,7 +216,7 @@
     updateHud();
     stop();
     loop();
-    say('选一位同行者，跃上五重云台，便可入山');
+    say('带着你的山中化身，跃上五重云台，便可入山');
   }
 
   function bind() {

@@ -448,6 +448,8 @@
   let activeLayers = [];
   let currentScene = null;
   let selectedChar = null;
+  // first：首次入山，选完走跃云台仪式；change：山中改形象，只换模样不动修行
+  let charMode = 'first';
   let playing = false;
   let timerInterval = null, breathInterval = null, phraseInterval = null;
   let timerSeconds = 300, timerRunning = false;
@@ -557,7 +559,7 @@
       if (card) card.classList.add('selected');
       $('#charHint').textContent = '已选：' + selectedChar.name;
       $('#toMountainBtn').disabled = false;
-      const src = 'assets/images/char-' + key + '.png?sharecode=JLKOKBH6WO&v=20261202';
+      const src = 'assets/images/char-' + key + '.png?sharecode=JLKOKBH6WO&v=20261207D';
       const companion = $('#companionAvatar');
       if (companion) { companion.innerHTML = '<img src="' + src + '" alt="' + selectedChar.name + '" />'; companion.classList.add('visible'); }
     } catch (e) {}
@@ -568,15 +570,63 @@
     $$('.char-card').forEach((c) => c.classList.remove('selected'));
     card.classList.add('selected');
     selectedChar = { key: card.dataset.char, name: card.dataset.name };
-    tk('character_selected', { key: selectedChar.key });
-    try { localStorage.setItem('douxiu_char_key', selectedChar.key); } catch (e) {}
+    // 改形象时先预览，点「换上此形象」才提交；返回山中则保留原形象。
+    if (charMode !== 'change') {
+      tk('character_selected', { key: selectedChar.key });
+      try { localStorage.setItem('douxiu_char_key', selectedChar.key); } catch (e) {}
+    }
     $('#charHint').textContent = '已选：' + selectedChar.name;
     $('#toMountainBtn').disabled = false;
-    const src = 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261202';
+    const src = 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261207D';
     const companion = $('#companionAvatar');
     companion.innerHTML = '<img src="' + src + '" alt="' + selectedChar.name + '" />';
     companion.classList.add('visible');
     playKey('bell');
+  }
+
+  // 形象页两种身份：first = 玩家本人在山中的第一次化身；change = 从山事里换装。
+  // 两种模式共用同一批卡片，但只有 first 会走跃云台入山仪式。
+  function setCharacterMode(mode) {
+    charMode = mode === 'change' ? 'change' : 'first';
+    const change = charMode === 'change';
+    const text = (sel, value) => { const el = $(sel); if (el) el.textContent = value; };
+    text('#charEyebrow', change ? '山事 · 更改形象' : '第一步 · 选择你的山中化身');
+    text('#charTitle', change ? '换一种模样，还是你' : '你以何种模样行走仙山？');
+    text('#charSub', change
+      ? '这是你的山中化身，不是同行者。换个形象只是换件外衣，修行值、灵石与境界分都留在你的账号里。'
+      : '这是你在游戏中的本人形象，不是同行者。山门从不问来处——往后每一分修行，都记在这个形象之下。');
+    text('#charHint', selectedChar ? '已选：' + selectedChar.name : (change ? '当前形象：' : '请选择你的山中形象'));
+    text('#toMountainLabel', change ? '换上此形象' : '以此身入山');
+    const back = $('#charBackBtn'), note = $('#charSwitchNote');
+    if (back) back.hidden = !change;
+    if (note) note.hidden = !change;
+    document.body.dataset.charMode = charMode;
+  }
+  function openCharacterChange() {
+    restoreSelectedChar(); // 已选形象要先回填，进页就能看到当前化身
+    setCharacterMode('change');
+    showScreen('screen-character');
+    showToast('换形象不动修行，挑一个喜欢的吧');
+  }
+  function closeCharacterChange() {
+    // 放弃预览：从本地记录重新取回原形象，不把点过但未确认的卡片写进去。
+    selectedChar = null;
+    setCharacterMode('first');
+    restoreSelectedChar();
+    showScreen('screen-hub');
+  }
+  function applyCharacterChange() {
+    if (!selectedChar) return;
+    tk('character_changed', { key: selectedChar.key });
+    try { localStorage.setItem('douxiu_char_key', selectedChar.key); } catch (e) {}
+    // char_key 变了，但修行值 / 灵石 / 灵宠 / 境界最高分一个都不动：形象是外衣，账号才是本体。
+    try { if (window.DouXiuIdentity && typeof window.DouXiuIdentity.sync === 'function') window.DouXiuIdentity.sync(); } catch (e) {}
+    try { if (window.DouXiuEnhance && typeof window.DouXiuEnhance.refreshIdentity === 'function') window.DouXiuEnhance.refreshIdentity(); } catch (e) {}
+    try { if (window.DouRealmSystem && typeof window.DouRealmSystem.renderBadge === 'function') window.DouRealmSystem.renderBadge(); } catch (e) {}
+    try { if (window.DouXiuProfile && typeof window.DouXiuProfile.push === 'function') window.DouXiuProfile.push(); } catch (e) {}
+    setCharacterMode('first');
+    showScreen('screen-hub');
+    showToast('已换上' + selectedChar.name + '的形象，修行与境界分毫未动');
   }
 
   /* ---------- 玩家名字 ---------- */
@@ -1585,7 +1635,7 @@
     const scene = SCENES[key];
     if (!scene) return;
     restoreSelectedChar();
-    if (!selectedChar) { showScreen('screen-character'); showToast('请先选择一位同行道童'); return; }
+    if (!selectedChar) { showScreen('screen-character'); showToast('请先选择你的山中形象'); return; }
     currentScene = key;
     tk('scene_entered', { scene: key });
     pendingGateProp = null;
@@ -1598,7 +1648,7 @@
     $('#sceneKicker').textContent = scene.kicker;
     $('#sceneTitle').textContent = scene.title;
     $('#trackName').textContent = scene.track;
-    const avatarSrc = 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261202';
+    const avatarSrc = 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261207D';
     $('#player').innerHTML = '<img src="' + avatarSrc + '" alt="' + selectedChar.name + '" />';
     const companion = $('#companionAvatar');
     companion.innerHTML = '<img src="' + avatarSrc + '" alt="' + selectedChar.name + '" />';
@@ -2015,6 +2065,7 @@
     try {
       if (window.DouXiuIdentity && typeof window.DouXiuIdentity.sync === 'function') window.DouXiuIdentity.sync();
     } catch (e) {}
+    setCharacterMode('first');
     showScreen(saved && selectedChar ? 'screen-hub' : 'screen-character');
   }
   function fallbackCopyText(text) {
@@ -2056,6 +2107,13 @@
       };
       relay('#hubGuideBtn2', '#hubGuideBtn');
       relay('#rewardShopBtn2', '#rewardShopBtn');
+      const changeAvatarBtn = $('#changeAvatarBtn');
+      if (changeAvatarBtn) changeAvatarBtn.addEventListener('click', openCharacterChange);
+      const realmTableBtn = $('#realmTableBtn2');
+      if (realmTableBtn) realmTableBtn.addEventListener('click', () => {
+        if (window.DouRealmSystem && typeof window.DouRealmSystem.openTable === 'function') window.DouRealmSystem.openTable();
+        else showScreen('screen-realm-table');
+      });
       const menuList = $('#hubMenuList');
       if (menuList) menuList.addEventListener('click', (e) => {
         if (e.target.closest('button')) setTimeout(() => hubMenu.classList.remove('open'), 100);
@@ -2083,6 +2141,8 @@
         document.body.classList.remove('prologue-open');
         const gate = $('#gateOverlay'); if (gate) gate.hidden = true;
       } catch (e) {}
+      restoreSelectedChar();
+      setCharacterMode('first');
       showScreen('screen-character');
     };
     $('#enterBtn').addEventListener('click', enterHandler);
@@ -2100,12 +2160,16 @@
     $('#gateAdminKey').addEventListener('keydown', (event) => { if (event.key === 'Enter') adminLogin(); });
     $('#gateLocalBtn').addEventListener('click', () => { enterApp(); showToast('本地预览模式：数据不会写入云端'); });
     $$('.char-card').forEach((card) => card.addEventListener('click', () => selectCharacter(card)));
+    const charBackBtn = $('#charBackBtn');
+    if (charBackBtn) charBackBtn.addEventListener('click', closeCharacterChange);
     $('#toMountainBtn').addEventListener('click', () => {
       if (!selectedChar) return;
       const nameInput = $('#playerNameInput');
       const name = (nameInput.value || '').trim().slice(0, 10);
       savePlayerName(name);
       renderPlayerName();
+      // 山中改形象：不重跑入山仪式、不重置任何成长数据，直接回到山中。
+      if (charMode === 'change') { applyCharacterChange(); return; }
       // 选人后先跃五重云台，再入主界面；跳过或完成都会走 enterHub
       const enterHub = () => {
         try { if (window.DouEntryFlow) window.DouEntryFlow.send('CHAR_PICKED'); } catch (e) {}
@@ -2377,7 +2441,7 @@
   window.DouXiuGameApi = {
     guides: CHAT_GUIDES,
     playerName: playerDisplayName,
-    playerAvatar: () => selectedChar ? 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261202' : 'assets/images/char-cultivator-m.png?sharecode=JLKOKBH6WO&v=20261202',
+    playerAvatar: () => selectedChar ? 'assets/images/char-' + selectedChar.key + '.png?sharecode=JLKOKBH6WO&v=20261207D' : 'assets/images/char-cultivator-m.png?sharecode=JLKOKBH6WO&v=20261207D',
     speak: speakText,
     showScreen: showScreen,
     showToast: showToast,

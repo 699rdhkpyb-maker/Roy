@@ -1,5 +1,6 @@
 /* 兜兜仙山 · 修仙境界体系
- * 四族同阶，一张对照表：修仙者 / 凡人 / 灵猴(妖修) / 熊猫(瑞兽)
+ * 五族同阶，一张对照表：仙修 / 凡修 / 灵修 / 荒修 / 魔修；熊猫与灵猴为散修。
+ * 角色是玩家本人在山中的化身，不是同行者；换形象只换称号，不换账号成长。
  * 境界分 = 累计修行值 + 来访天数×6 + 里程碑×10，取历史最高，只升不降。
  */
 (function () {
@@ -125,6 +126,8 @@
   }
 
   /* ---------- UI ---------- */
+  var focusRace = null; // 表格聚焦的族群；默认跟随玩家当前形象
+
   function renderBadge() {
     var st = current();
     var badge = document.getElementById('realmBadge') || document.getElementById('identityRank');
@@ -138,32 +141,117 @@
     if (remain) remain.textContent = st.nextName ? ('距 ' + st.nextName + ' 还差 ' + st.progress.remain + ' 境界分') : '已至巅峰 · 飞升在望';
     var bar = document.getElementById('realmBar');
     if (bar) bar.style.setProperty('--realm-pct', Math.round(st.progress.ratio * 100) + '%');
+    if (document.getElementById('screen-realm-table') && document.getElementById('screen-realm-table').classList.contains('active')) renderHero();
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function renderHero() {
+    var st = current();
+    var av = document.getElementById('rtHeroAvatar');
+    if (av) av.style.backgroundImage = "url('assets/images/char-" + st.charKey + ".png?sharecode=JLKOKBH6WO&v=20261207D')";
+    setText('rtHeroRace', st.raceLabel + ' · ' + (st.charKey === 'monkey' || st.charKey === 'panda' ? '散修' : '山中化身'));
+    setText('rtHeroTier', st.name);
+    setText('rtHeroStd', '仙门对照 · ' + st.standard);
+    setText('rtHeroScore', String(st.score));
+    setText('rtHeroNext', st.nextName ? ('距「' + st.nextName + '」还差 ' + st.progress.remain + ' 境界分') : '已至巅峰 · 飞升在望');
+    var bar = document.getElementById('rtHeroBar');
+    if (bar) bar.style.width = Math.round(st.progress.ratio * 100) + '%';
+    var hero = document.getElementById('rtHero');
+    if (hero) hero.dataset.race = st.race;
+  }
+
+  function focusedRace() { return focusRace || current().race; }
+  function columnOf(race) {
+    return { cultivator: 1, mortal: 2, spirit: 3, wild: 4, demon: 5, free: 1 }[race] || 1;
+  }
+
+  function renderTable() {
+    var box = document.getElementById('realmTableBody');
+    if (!box) return;
+    var st = current();
+    var focus = focusedRace();
+    var col = columnOf(focus);
+    var races = ['cultivator', 'mortal', 'spirit', 'wild', 'demon'];
+    var html = '<div class="rt-head"><span>阶</span>' +
+      races.map(function (race) {
+        var mark = columnOf(race) === col ? '<em>· 聚焦</em>' : '';
+        return '<span data-race="' + race + '">' + RACE_LABEL[race] + mark + '</span>';
+      }).join('') + '<span>境界分</span></div>';
+
+    compareTable().forEach(function (r) {
+      var cls = '';
+      if (r.tier === st.tier) cls = ' rt-now';
+      else if (r.tier === st.tier + 1) cls = ' rt-next';
+      html += '<div class="rt-row' + cls + '">' +
+        '<span class="rt-tier">' + (r.tier + 1) + '</span>' +
+        races.map(function (race, i) {
+          return '<span class="rt-cell' + (i + 1 === col ? ' rt-mine' : '') + '" data-race="' + race + '">' + r[race] + '</span>';
+        }).join('') +
+        '<span class="rt-score">' + r.min + '</span></div>';
+    });
+    box.innerHTML = html;
+    box.dataset.focus = focus;
+  }
+
+  function renderFocusNote() {
+    var st = current();
+    var focus = focusedRace();
+    var tip = focus === 'free'
+      ? '散修不属于五族，沿用仙门通用阶名；你的修行与境界分照常累积。'
+      : (focus === st.race
+        ? '聚焦你的族群「' + RACE_LABEL[focus] + '」：你现在是「' + st.name + '」，换形象后这一列会同步变成新族群的称呼。'
+        : '聚焦「' + RACE_LABEL[focus] + '」：同阶异名，阶位与境界分完全一致。点「' + RACE_LABEL[st.race] + '」可回到你的族群。');
+    setText('rtFocusNote', tip);
+    var tabs = document.getElementById('rtRaceTabs');
+    if (tabs) {
+      Array.prototype.forEach.call(tabs.querySelectorAll('.rt-tab'), function (btn) {
+        btn.classList.toggle('active', btn.dataset.race === focus);
+        btn.setAttribute('aria-selected', btn.dataset.race === focus ? 'true' : 'false');
+      });
+    }
+  }
+
+  function bindTabs() {
+    var tabs = document.getElementById('rtRaceTabs');
+    if (!tabs || tabs.dataset.bound) return;
+    tabs.dataset.bound = '1';
+    tabs.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.rt-tab') : null;
+      if (!btn || !btn.dataset.race) return;
+      focusRace = btn.dataset.race;
+      renderTable();
+      renderFocusNote();
+      if (root.DouAnalytics && root.DouAnalytics.track) root.DouAnalytics.track('realm_table_focus', { race: focusRace });
+    });
   }
 
   function openTable() {
-    var box = document.getElementById('realmTableBody');
-    if (box && !box.dataset.ready) {
-      var html = '<div class="rt-head"><span>阶</span><span>仙修</span><span>凡修</span><span>灵修</span><span>荒修</span><span>魔修</span><span>境界分</span></div>';
-      compareTable().forEach(function (r) {
-        var st = current();
-        var cls = r.tier === st.tier ? ' class="rt-now"' : '';
-        html += '<div class="rt-row"' + cls + '><span>' + (r.tier + 1) + '</span>' +
-          '<span>' + r.cultivator + '</span><span>' + r.mortal + '</span>' +
-          '<span>' + r.spirit + '</span><span>' + r.wild + '</span><span>' + r.demon + '</span><span>' + r.min + '</span></div>';
-      });
-      box.innerHTML = html;
-      box.dataset.ready = '1';
-    }
+    bindTabs();
+    focusRace = null; // 每次打开都先聚焦玩家当前形象，换形象后立刻跟上
+    renderHero();
+    renderTable();
+    renderFocusNote();
     var panel = document.getElementById('screen-realm-table');
     if (root.DouAnalytics && root.DouAnalytics.track) root.DouAnalytics.track('realm_table_opened', {});
     if (panel && window.DouXiuGameApi && window.DouXiuGameApi.showScreen) window.DouXiuGameApi.showScreen('screen-realm-table');
   }
 
+  function backToHub() {
+    if (window.DouXiuGameApi && window.DouXiuGameApi.showScreen) window.DouXiuGameApi.showScreen('screen-hub');
+  }
+
   function bind() {
     var btn = document.getElementById('realmTableBtn') || document.getElementById('identityRank');
     if (btn) btn.addEventListener('click', openTable);
+    var menuBtn = document.getElementById('realmTableBtn2');
+    if (menuBtn) menuBtn.addEventListener('click', openTable);
     var back = document.getElementById('realmTableBack');
-    if (back) back.addEventListener('click', function () { if (window.DouXiuGameApi) window.DouXiuGameApi.showScreen('screen-hub'); });
+    if (back) back.addEventListener('click', backToHub);
+    bindTabs();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) renderBadge(); });
   }
 
@@ -171,7 +259,8 @@
     TIERS: TIERS, RACE_LABEL: RACE_LABEL, CHAR_RACE: CHAR_RACE,
     raceOf: raceOf, tierOf: tierOf, scoreFormula: scoreFormula,
     nameOf: nameOf, progressOf: progressOf, compareTable: compareTable,
-    current: current, renderBadge: renderBadge, openTable: openTable, bind: bind
+    current: current, renderBadge: renderBadge, renderHero: renderHero,
+    renderTable: renderTable, openTable: openTable, bind: bind
   };
   root.DouRealmSystem = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

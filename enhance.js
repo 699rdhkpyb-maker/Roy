@@ -45,7 +45,7 @@
     const av = $('#identityAvatar');
     if (av) {
       const key = charKey();
-      av.style.backgroundImage = "url('assets/images/char-" + key + ".png?sharecode=JLKOKBH6WO&v=20261202')";
+      av.style.backgroundImage = "url('assets/images/char-" + key + ".png?sharecode=JLKOKBH6WO&v=20261207D')";
       av.title = CHAR_NAME[key] || '山中道友';
     }
   }
