@@ -4,10 +4,11 @@
 /* ---------- 入口：藏在灵语林里的隐秘小门 ---------- */
 .cafe-secret-wrap { margin-top: 14px; text-align: center; }
 .cafe-secret-door {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
-  border: 1px solid rgba(150, 200, 180, .1); border-radius: 20px;
-  background: rgba(200, 230, 215, .025); color: rgba(210, 235, 220, .26);
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px;
+  border: 1px solid rgba(150, 200, 180, .3); border-radius: 20px;
+  background: rgba(200, 230, 215, .1); color: rgba(216, 240, 226, .58);
   font-family: var(--kai); font-size: 11px; letter-spacing: .12em; cursor: pointer;
+  box-shadow: 0 0 16px rgba(140, 200, 170, .1);
   transition: color .35s, border-color .35s, background .35s, box-shadow .35s;
 }
 .cafe-secret-door:hover, .cafe-secret-door:focus-visible {
@@ -58,7 +59,7 @@
 
 /* ---------- 咖啡馆主界面 ---------- */
 .cafe-screen {
-  position: relative; padding: 0; overflow: hidden; background: #1a1c20; font-family: var(--kai);
+  position: fixed; inset: 0; padding: 0; overflow: hidden; background: #1a1c20; font-family: var(--kai);
 }
 .cafe-topbar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: flex-start;
