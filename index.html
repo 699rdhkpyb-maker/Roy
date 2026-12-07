@@ -6,7 +6,8 @@
   <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <title>兜兜仙山 · 一处安放心绪的地方</title>
-  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207C" />
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207E" />
+  <link rel="stylesheet" href="share-cafe.css?sharecode=JLKOKBH6WO&v=20261207E" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -574,6 +575,9 @@
               <button class="realm-primary-btn teal" id="whisperSendBtn" type="button">系上枝头</button>
             </div>
             <div class="whisper-list" id="whisperList"></div>
+            <div class="cafe-secret-wrap">
+              <button type="button" class="cafe-secret-door" id="cafeSecretDoor" title="林子深处，似乎还有一扇没写名字的门"><span class="cafe-secret-mark">☕</span>林间小门 · 未启</button>
+            </div>
           </div>
         </div>
         <!-- 守夜灵 -->
@@ -588,6 +592,100 @@
         </div>
       </div>
       <div class="realm-foot">灵界同游者 <strong id="spiritOnline">0</strong> 位 · 细水长流，常有相伴</div>
+    </section>
+
+    <!--  灵界深处彩蛋：Share Cafe · 四人的手冲咖啡馆  -->
+    <section class="screen cafe-screen" id="screen-share-cafe">
+      <div class="cafe-topbar">
+        <button class="text-btn light" id="cafeBackBtn" type="button">← 回到灵界</button>
+        <div class="cafe-title">
+          <span class="cafe-kicker">灵界深处 · 一扇没有名字的门</span>
+          <h2>Share Cafe</h2>
+          <p>手冲一杯，坐一会儿，把记忆留下</p>
+        </div>
+        <button class="cafe-top-action" id="cafeResetView" type="button">归位视角</button>
+      </div>
+
+      <div class="cafe-stage" id="cafeStage">
+        <div class="cafe-world" id="cafeWorld">
+          <div class="cafe-face cafe-floor"></div>
+          <div class="cafe-face cafe-ceiling"></div>
+          <div class="cafe-face cafe-back-wall">
+            <div class="cafe-window" id="cafeWindow"></div>
+          </div>
+          <div class="cafe-face cafe-wall-left"><div class="cafe-shelf"></div></div>
+          <div class="cafe-face cafe-wall-right"><div class="cafe-shelf"></div></div>
+          <div class="cafe-face" style="left:0;top:0;width:100%;height:100%;pointer-events:none">
+            <i class="cafe-lamp" style="--lx:26%;--lz:-120px;--lr:-12deg"></i>
+            <i class="cafe-lamp" style="--lx:74%;--lz:-120px;--lr:12deg"></i>
+          </div>
+
+          <button type="button" class="cafe-bar-btn" id="cafeBarBtn" aria-label="去吧台手冲咖啡">
+            <span class="cafe-bar-top"></span>
+            <span class="cafe-bar-label">手冲吧台<small>点击选豆 · 现磨现冲</small></span>
+          </button>
+
+          <div class="cafe-table-group">
+            <div class="cafe-table-top"></div>
+            <button type="button" class="cafe-seat" data-seat="roger" aria-label="坐在 Roger 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Roger</span></button>
+            <button type="button" class="cafe-seat" data-seat="carina" aria-label="坐在 Carina 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Carina</span></button>
+            <button type="button" class="cafe-seat" data-seat="tl" aria-label="坐在 TL 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">TL</span></button>
+            <button type="button" class="cafe-seat" data-seat="robin" aria-label="坐在 Robin 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Robin</span></button>
+          </div>
+          <div class="cafe-pets" id="cafePets"></div>
+        </div>
+      </div>
+
+      <!-- 手冲面板 -->
+      <div class="cafe-brew-panel" id="cafeBrewPanel" hidden>
+        <div class="cafe-panel-head"><h3>手冲咖啡</h3><button type="button" class="cafe-close-x" id="cafeBrewClose" aria-label="关闭">✕</button></div>
+        <div class="cafe-dripper-stage">
+          <svg viewBox="0 0 130 92" class="cafe-dripper-svg" aria-hidden="true">
+            <path d="M18 58 h30 l4 22 a8 8 0 0 1-8 9 H22 a8 8 0 0 1-8-9 Z" fill="#e9e2d8" stroke="#b9ab9b" stroke-width="2"/>
+            <path d="M60 14 q18 0 26 34 H52 q8-34 8-34 Z" fill="#fff" stroke="#b9ab9b" stroke-width="2"/>
+            <path d="M58 22 q14 4 22 22 H56 Z" fill="#8a6144" opacity=".85"/>
+            <path d="M60 52 v10" stroke="#b9ab9b" stroke-width="3"/>
+          </svg>
+          <span class="cafe-brew-flow" id="cafeBrewFlow"></span>
+          <svg viewBox="0 0 80 92" width="70" height="82" aria-hidden="true">
+            <path d="M14 40 h52 l-6 40 a8 8 0 0 1-8 7 H28 a8 8 0 0 1-8-7 Z" fill="#f3efe8" stroke="#bcb2a4" stroke-width="2"/>
+            <path d="M16 44 q24 8 48 0 Z" fill="#6d4a35"/>
+            <path d="M66 50 q16 4 0 22" fill="none" stroke="#f3efe8" stroke-width="6"/>
+          </svg>
+        </div>
+        <p class="cafe-brew-status" id="cafeBrewStatus">选一支豆子，慢一点冲</p>
+        <div class="cafe-brew-track"><i id="cafeBrewBar"></i></div>
+        <div class="cafe-bean-list" id="cafeBeanList"></div>
+        <button type="button" class="cafe-brew-btn" id="cafeBrewBtn">开始手冲</button>
+      </div>
+
+      <!-- 坐下视角 -->
+      <div class="cafe-sit-panel" id="cafeSitPanel" hidden>
+        <div class="cafe-sit-head">
+          <h3><span class="cafe-sit-badge" id="cafeSitBadge"></span>坐在 <span id="cafeSitWho"></span> 的位置</h3>
+          <button type="button" class="cafe-action" id="cafeStandBtn">起身</button>
+        </div>
+        <p class="cafe-sit-note" id="cafeSitNote"></p>
+        <div class="cafe-cup-slot" id="cafeCupSlot"></div>
+        <div class="cafe-sit-actions">
+          <button type="button" class="cafe-action" id="cafeDrinkBtn">喝一口</button>
+          <button type="button" class="cafe-action" id="cafeMemEditBtn">写下记忆</button>
+        </div>
+        <div class="cafe-memory-card">
+          <p id="cafeMemRoger"></p><small id="cafeMemByRoger"></small>
+          <p id="cafeMemCarina"></p><small id="cafeMemByCarina"></small>
+          <p id="cafeMemTl"></p><small id="cafeMemByTl"></small>
+          <p id="cafeMemRobin"></p><small id="cafeMemByRobin"></small>
+        </div>
+        <div class="cafe-mem-edit" id="cafeMemEdit" hidden>
+          <p id="cafeMemEditBy"></p>
+          <textarea id="cafeMemText" maxlength="240" placeholder="写一句只属于你们的话…"></textarea>
+          <div class="cafe-mem-edit-actions">
+            <button type="button" class="cafe-action" id="cafeMemCancel">取消</button>
+            <button type="button" class="cafe-action" id="cafeMemSave">放进抽屉</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!--  红尘往事：六款小游戏，与凡人界并列  -->
@@ -1965,6 +2063,23 @@
   </div>
 
   <!--  序章后：破结界入山（念心咒「自由的心」破界）  -->
+  <!--  灵界深处 · Share Cafe 密码门  -->
+  <div class="cafe-gate-overlay" id="shareCafeGateOverlay" hidden>
+    <div class="cafe-gate-card">
+      <div class="cafe-gate-seal">☕</div>
+      <p class="cafe-gate-kicker">灵界深处 · 未署名的门</p>
+      <h2>门后有一间咖啡馆</h2>
+      <p class="cafe-gate-desc">门上贴着一张纸条：<br>只有心是自由的人，才找得到这里。</p>
+      <form class="cafe-pass-row" id="cafePassForm" autocomplete="off">
+        <input class="cafe-pass-input" id="cafePassInput" type="text" maxlength="8" placeholder="四个字" aria-label="咖啡馆暗语" />
+        <button class="cafe-pass-btn" id="cafePassSubmit" type="submit">推 门</button>
+      </form>
+      <p class="cafe-pass-error" id="cafePassError" hidden">暗语不对，门纹丝不动。</p>
+      <p class="cafe-gate-hint">Hint：和入山那句心咒一样。</p>
+      <button class="cafe-gate-cancel" id="cafeGateCancel" type="button">转身回去</button>
+    </div>
+  </div>
+
   <div class="ward-overlay" id="wxNameGate" hidden>
     <div class="ward-scene">
       <img class="ward-art" src="assets/images/ward/ward-01.jpg?sharecode=JLKOKBH6WO&v=20261205t" alt="山门结界" />
@@ -2125,7 +2240,7 @@
   <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207C"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207E"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
@@ -2158,6 +2273,7 @@
   <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
+  <script src="share-cafe.js?sharecode=JLKOKBH6WO&v=20261207E"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */
