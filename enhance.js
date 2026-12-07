@@ -36,7 +36,11 @@
     const override = (window.DouXiuEnhance && window.DouXiuEnhance.getRankOverride && window.DouXiuEnhance.getRankOverride()) || '';
     const rank = override || (api().getRank ? api().getRank() : '初入山门');
     const n = $('#identityName'); if (n) n.textContent = name;
-    const r = $('#identityRank'); if (r) r.textContent = rank;
+    const r = $('#identityRank');
+    if (r) {
+      if (window.DouRealmSystem && window.DouRealmSystem.current) window.DouRealmSystem.renderBadge();
+      else r.textContent = rank;
+    }
     const s = $('#identityScore'); if (s) s.textContent = score;
     const av = $('#identityAvatar');
     if (av) {

@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""修仙境界体系冒烟检查：DOM 锚点、五族对照、角色卡、脚本顺序、埋点、proof。"""
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def check(cond, msg):
+    if not cond:
+        raise SystemExit("FAIL: " + msg)
+
+
+html = read("index.html")
+js = read("realm-system.js")
+an = read("analytics.js")
+css = read("styles.css")
+cfg = read("cloud-config.js")
+enh = read("enhance.js")
+
+# 1. 角色卡：12 个（五族各 2 + 散修 2）
+for key in ["cultivator-m", "cultivator-f", "mortal-m", "mortal-f",
+            "spirit-m", "spirit-f", "wild-m", "wild-f", "demon-m", "demon-f",
+            "monkey", "panda"]:
+    check('data-char="%s"' % key in html, "角色卡缺失: " + key)
+
+# 2. 新角色图片存在
+for img in ["char-spirit-m.png", "char-spirit-f.png", "char-wild-m.png",
+            "char-wild-f.png", "char-demon-m.png", "char-demon-f.png"]:
+    check((ROOT / "assets" / "images" / img).exists(), "角色图缺失: " + img)
+
+# 3. DOM 锚点：境界牌 + 对照面板
+check('id="identityRank"' in html and "realm-badge" in html, "境界牌缺失")
+check('id="realmRemain"' in html, "境界进度提示缺失")
+check('id="screen-realm-table"' in html, "对照面板缺失")
+check('id="realmTableBody"' in html and 'id="realmTableBack"' in html, "对照面板锚点缺失")
+
+# 4. 五族对照与规则
+check("var TIERS = [" in js and len(re.findall(r"\{ min:", js)) == 18, "境界阶数应为18")
+for race in ["cultivator", "mortal", "spirit", "wild", "demon"]:
+    check("%s: '有灵根'" % race in js or race in js, "族群字段缺失: " + race)
+check("'monkey': 'free'" in js and "'panda': 'free'" in js, "散修映射缺失")
+check("渡劫飞升" in js and "陆地神仙" in js and "太古荒神" in js and "幽都魔尊" in js,
+      "各族巅峰境界缺失")
+check("function scoreFormula" in js and "v * 6" in js and "m * 10" in js, "境界分公式缺失")
+check("function compareTable" in js, "对照表函数缺失")
+
+# 5. 脚本顺序：realm-system 在 enhance 之后（enhance 会调 renderBadge）
+pos_enh = html.find("enhance.js")
+pos_realm = html.find("realm-system.js")
+check(pos_enh > 0 and pos_realm > pos_enh, "脚本顺序错误：realm-system 须在 enhance 之后")
+check("DouRealmSystem" in js, "未暴露 DouRealmSystem")
+check("DouRealmSystem.renderBadge" in enh, "enhance 未接入境界渲染")
+
+# 6. 埋点与 proof
+for ev in ["realm_badge_shown", "realm_level_up", "realm_table_opened", "realm_compare_viewed"]:
+    check("'%s'" % ev in an, "埋点缺失: " + ev)
+check("realm-system=1" in cfg and "realm-five-races=1" in cfg and "chars-12=1" in cfg,
+      "proof 标记缺失")
+
+# 7. 样式
+check(".realm-badge" in css and ".rt-table" in css and ".rt-row.rt-now" in css,
+      "境界样式缺失")
+
+print("CHECK OK: realm system + 12 characters + five-race comparison")

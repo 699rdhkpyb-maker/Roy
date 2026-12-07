@@ -6,7 +6,7 @@
   <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <title>兜兜仙山 · 一处安放心绪的地方</title>
-  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207A" />
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207B" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -134,17 +134,53 @@
           <span class="char-name">凡人 · 女</span>
           <span class="char-desc">野花在怀，岁月温柔</span>
         </button>
+        <button class="char-card" data-char="spirit-m" data-name="灵族 · 少年">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-spirit-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="灵族拟人少年" />
+          <span class="char-name">灵族 · 少年</span>
+          <span class="char-desc">狐耳灵契，青鸟相随</span>
+        </button>
+        <button class="char-card" data-char="spirit-f" data-name="灵族 · 少女">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-spirit-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="灵族拟人少女" />
+          <span class="char-name">灵族 · 少女</span>
+          <span class="char-desc">兔耳双髻，怀中小狐</span>
+        </button>
         <button class="char-card" data-char="monkey" data-name="灵猴">
           <span class="char-aura"></span>
           <img src="assets/images/char-monkey.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系小灵猴" />
-          <span class="char-name">灵猴</span>
+          <span class="char-name">灵猴 · 散修</span>
           <span class="char-desc">林间小友，最会寻欢</span>
         </button>
         <button class="char-card" data-char="panda" data-name="熊猫">
           <span class="char-aura"></span>
           <img src="assets/images/char-panda.png?sharecode=JLKOKBH6WO&v=20261205p" alt="萌系小熊猫" />
-          <span class="char-name">熊猫</span>
+          <span class="char-name">熊猫 · 散修</span>
           <span class="char-desc">抱竹而坐，憨态可掬</span>
+        </button>
+        <button class="char-card" data-char="wild-m" data-name="荒族 · 少年">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-wild-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="荒族拟人少年" />
+          <span class="char-name">荒族 · 少年</span>
+          <span class="char-desc">角生玄纹，与太古为邻</span>
+        </button>
+        <button class="char-card" data-char="wild-f" data-name="荒族 · 少女">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-wild-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="荒族拟人少女" />
+          <span class="char-name">荒族 · 少女</span>
+          <span class="char-desc">鹿角藤蔓，万灵初生</span>
+        </button>
+        <button class="char-card" data-char="demon-m" data-name="魔族 · 少年">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-demon-m.png?sharecode=JLKOKBH6WO&v=20261207B" alt="魔族拟人少年" />
+          <span class="char-name">魔族 · 少年</span>
+          <span class="char-desc">彼岸花开，夜宴把酒</span>
+        </button>
+        <button class="char-card" data-char="demon-f" data-name="魔族 · 少女">
+          <span class="char-aura"></span>
+          <img src="assets/images/char-demon-f.png?sharecode=JLKOKBH6WO&v=20261207B" alt="魔族拟人少女" />
+          <span class="char-name">魔族 · 少女</span>
+          <span class="char-desc">幽蓝指火，血月为证</span>
         </button>
       </div>
       <div class="name-row">
@@ -205,7 +241,10 @@
         <div class="hub-status" id="identityCard">
           <div class="identity-avatar" id="identityAvatar"></div>
           <span class="status-name" id="identityName">道友</span>
-          <span class="status-rank" id="identityRank">初入山门</span>
+          <button class="status-rank realm-badge" id="identityRank" type="button" title="查看五族境界对照">
+            <span class="realm-race">仙修</span><strong class="realm-name">有灵根</strong>
+          </button>
+          <span class="realm-mini" id="realmRemain">距下一境还差 · 境界分</span>
           <span class="status-score">✦ <strong id="identityScore">0</strong></span>
           <button class="hub-quick-btn" id="hubCheckinBtn" type="button">签到<i class="red-dot" id="checkinDot" hidden></i></button>
           <!-- 以下保留但默认收起，供功能与 JS 使用 -->
@@ -1952,6 +1991,21 @@
     </div>
   </div>
 
+  <!--  五族境界对照表  -->
+  <section class="screen realm-screen" id="screen-realm-table">
+    <div class="realm-bg"></div><div class="realm-shade"></div>
+    <div class="rt-stage">
+      <div class="rt-panel">
+        <div class="rt-top">
+          <button class="text-btn light" id="realmTableBack" type="button">← 回到山中</button>
+          <h2>五族同心 · 境界对照</h2>
+        </div>
+        <p class="rt-lead">无论以何种模样入山，修行皆归一途。各族称呼不同，境界一一对应；熊猫与灵猴为散修伙伴，沿用仙门通用阶名。</p>
+        <div class="rt-table" id="realmTableBody"></div>
+      </div>
+    </div>
+  </section>
+
   <!--  山中名片：可长按保存分享  -->
   <div class="card-overlay" id="cardOverlay" hidden>
     <div class="card-card">
@@ -2031,14 +2085,14 @@
   <!-- 云服务 SDK（纯静态站，CDN 全局形式）与公开配置 -->
   <script src="assets/js/workbuddy-cloud-sdk.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="assets/js/qrcode.min.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
-  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
+  <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
-  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
+  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="lantern.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="memory-book.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="dashboard.js?sharecode=JLKOKBH6WO&v=20261206y"></script>
@@ -2051,7 +2105,7 @@
   <script src="stack.js?sharecode=JLKOKBH6WO&v=20261206"></script>
   <script src="jump.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="social.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
-  <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
+  <script src="enhance.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="polish.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="progress.js?sharecode=JLKOKBH6WO&v=20261205p"></script>
   <script src="prologue.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
@@ -2066,6 +2120,7 @@
   <script src="realms-extra.js?sharecode=JLKOKBH6WO&v=20261206v"></script>
   <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
+  <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */

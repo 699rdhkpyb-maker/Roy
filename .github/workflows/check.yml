@@ -50,3 +50,9 @@ jobs:
 
       - name: Growth economy integration simulation
         run: node scripts/simulate-growth-economy.js
+
+      - name: Realm system check
+        run: python3 scripts/check-realm-system.py
+
+      - name: Realm system integration simulation
+        run: node scripts/simulate-realm-system.js
