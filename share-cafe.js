@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var QC = '?sharecode=JLKOKBH6WO&v=20261207F';
+  var QC = '?sharecode=JLKOKBH6WO&v=20261207G';
   var PASS = '自由的心';
   var MEM_KEY = 'douxiu_cafe_memory_v1';
   var MEM_TABLE = 'yunxiu_cafe_memory';
@@ -139,6 +139,8 @@
   /* ---------- 状态 ---------- */
   var ready = false;
   var yaw = 0, pitch = 0, zoom = 1;
+  // 纵深：door=站在门口（房间外），table=走到桌前；walk 0→1
+  var walk = 0;
   var drag = null;
   var currentBean = BEANS[0];
   var currentSeat = null;
@@ -153,16 +155,31 @@
   function apiShow(id) { try { if (typeof api().showScreen === 'function') api().showScreen(id); } catch (e) {} }
   function setView() {
     var world = $('#cafeWorld'); if (!world) return;
+    // 沿房间纵深移动：站在门口时房间整体后撤；走到桌前时推近并略降视角
+    var depth = Math.round(120 + walk * 440);           // 门口 120 → 桌前 560
+    var lift = Math.round(-walk * 30);                   // 走近时视点略降
+    world.style.setProperty('--wd', depth + 'px');
+    world.style.setProperty('--wy', lift + 'px');
+    world.style.setProperty('--wx', (yaw * -1.6).toFixed(1) + 'px');
     world.style.setProperty('--cy', yaw + 'deg');
-    world.style.setProperty('--cx', pitch + 'deg');
-    world.style.setProperty('--cz', zoom);
-    var stage = $('#cafeStage');
-    if (stage) {
-      stage.style.setProperty('--bgx', (-yaw * 2.4).toFixed(1) + 'px');
-      stage.style.setProperty('--bgy', (pitch * 2).toFixed(1) + 'px');
-    }
+    world.style.setProperty('--cx', (pitch - walk * 2) + 'deg');
   }
   function resetView() { yaw = 0; pitch = 0; zoom = 1; setView(); }
+
+  /* ---------- 纵深行走：门口 → 桌前 ---------- */
+  function setWalk(v, silent) {
+    walk = Math.max(0, Math.min(1, v));
+    setView();
+    var dot = $('#cafeWalkDot'); if (dot) dot.style.left = Math.round(walk * 74) + 'px';
+    var hint = $('#cafeSceneHint');
+    if (hint) hint.textContent = walk < .3
+      ? '拖动画面环视四周 · 点「走进去」到桌前 · 点椅子入座'
+      : '已到桌前 · 点 Roger / Carina / TL / Robin 的椅子坐下';
+    if (!silent) tk('cafe_walk', { to: walk > .5 ? 'table' : 'door' });
+  }
+  function walkTo(v) { setWalk(v); }
+  function walkDoor() { setWalk(0); var sit = $('#cafeSitPanel'); if (sit) sit.hidden = true; currentSeat = null; $$('.cafe-seat').forEach(function (s) { s.classList.remove('seated'); }); }
+  function walkTable() { setWalk(1); }
 
   /* ---------- 密码门 ---------- */
   function openGate() {
@@ -198,6 +215,7 @@
     tk('cafe_entered');
     apiShow('screen-share-cafe');
     resetView();
+    setWalk(0, true);   // 每次从门口开始，重新体验「走进去」
     hasCoffee = false;
     currentSeat = null;
     $$('.cafe-seat').forEach(function (s) { s.classList.remove('seated'); });
@@ -266,7 +284,9 @@
   }
   function sit(seat) {
     currentSeat = seat;
-    yaw = seat.yaw; pitch = -4; zoom = 1.16; setView();
+    // 先走到桌前，再把视角推到这张椅子旁、朝向桌面
+    setWalk(1, true);
+    yaw = seat.yaw; pitch = -8; zoom = 1; setView();
     $$('.cafe-seat').forEach(function (el) { el.classList.toggle('seated', el.dataset.seat === seat.key); });
     var p = $('#cafeSitPanel'); if (p) p.hidden = false;
     renderSeats();
@@ -338,6 +358,8 @@
     var cancel = $('#cafeGateCancel'); if (cancel) cancel.addEventListener('click', closeGate);
     var back = $('#cafeBackBtn'); if (back) back.addEventListener('click', leave);
     var reset = $('#cafeResetView'); if (reset) reset.addEventListener('click', function () { resetView(); });
+    var wd = $('#cafeWalkDoor'); if (wd) wd.addEventListener('click', walkDoor);
+    var wt = $('#cafeWalkTable'); if (wt) wt.addEventListener('click', walkTable);
     var barBtn = $('#cafeBarBtn'); if (barBtn) barBtn.addEventListener('click', openBrew);
     var brewClose = $('#cafeBrewClose'); if (brewClose) brewClose.addEventListener('click', closeBrew);
     var beanList = $('#cafeBeanList');
@@ -360,10 +382,14 @@
     var memSave = $('#cafeMemSave'); if (memSave) memSave.addEventListener('click', saveMem);
     var pets = $('#cafePets');
     if (pets) {
+      // x/y 相对世界中心（像素），z 为房间纵深（后墙 -1000，桌前 -360）
       var specs = [
-        ['fox', '14%', '18%', 150, 80, 0], ['rabbit', '78%', '16%', 80, 74, .7],
-        ['panda', '32%', '13%', 230, 88, 1.4], ['bird', '86%', '30%', 190, 66, 2.1],
-        ['deer', '8%', '36%', 60, 84, 2.8], ['cat', '70%', '9%', 120, 72, 3.5]
+        ['fox', '-420px', '-120px', -640, 78, 0],
+        ['rabbit', '470px', '-150px', -720, 70, .7],
+        ['panda', '-190px', '-215px', -830, 84, 1.4],
+        ['bird', '410px', '-60px', -560, 64, 2.1],
+        ['deer', '-530px', '30px', -500, 80, 2.8],
+        ['cat', '250px', '-235px', -880, 70, 3.5]
       ];
       specs.forEach(function (s) { pets.appendChild(petNode(s[0], s[1], s[2], s[3], s[4], s[5])); });
     }

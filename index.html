@@ -6,8 +6,8 @@
   <meta name="description" content="兜兜仙山——一座不分教派、向所有寻找安静的人开放的在线仙山。走进道观、庙宇与竹林高台，上香、点烛、打坐、写下心愿，与山中灵童对话。" />
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <title>兜兜仙山 · 一处安放心绪的地方</title>
-  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207F" />
-  <link rel="stylesheet" href="share-cafe.css?sharecode=JLKOKBH6WO&v=20261207F" />
+  <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207G" />
+  <link rel="stylesheet" href="share-cafe.css?sharecode=JLKOKBH6WO&v=20261207G" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -608,32 +608,50 @@
 
       <div class="cafe-stage" id="cafeStage">
         <div class="cafe-world" id="cafeWorld">
+          <!-- 真正的三维房间：地面 / 天花板 / 左右墙 / 后墙，围合成可进入的空间 -->
           <div class="cafe-face cafe-floor"></div>
           <div class="cafe-face cafe-ceiling"></div>
+          <div class="cafe-face cafe-wall-left"></div>
+          <div class="cafe-face cafe-wall-right"></div>
           <div class="cafe-face cafe-back-wall">
-            <div class="cafe-window" id="cafeWindow"></div>
+            <div class="cafe-neon" aria-hidden="true">Share Cafe<span class="cafe-neon-sub">EST. 四人的下午</span></div>
           </div>
-          <div class="cafe-face cafe-wall-left"><div class="cafe-shelf"></div></div>
-          <div class="cafe-face cafe-wall-right"><div class="cafe-shelf"></div></div>
-          <div class="cafe-face" style="left:0;top:0;width:100%;height:100%;pointer-events:none">
-            <i class="cafe-lamp" style="--lx:26%;--lz:-120px;--lr:-12deg"></i>
-            <i class="cafe-lamp" style="--lx:74%;--lz:-120px;--lr:12deg"></i>
-          </div>
+          <div class="cafe-face cafe-front-frame"></div>
 
-          <button type="button" class="cafe-bar-btn" id="cafeBarBtn" aria-label="去吧台手冲咖啡">
-            <span class="cafe-bar-top"></span>
-            <span class="cafe-bar-label">手冲吧台<small>点击选豆 · 现磨现冲</small></span>
+          <!-- 吧台：左侧实体，带店名铜牌 -->
+          <button type="button" class="cafe-bar" id="cafeBarBtn" aria-label="去吧台手冲咖啡">
+            <span class="cafe-bar-body"></span>
+            <span class="cafe-bar-counter"></span>
+            <span class="cafe-bar-plaque">Share Cafe<small>手冲吧台 · 点击选豆</small></span>
           </button>
 
+          <!-- 四人桌：有体积的桌面 + 四把可坐的椅子 -->
           <div class="cafe-table-group">
-            <div class="cafe-table-top"></div>
-            <button type="button" class="cafe-seat" data-seat="roger" aria-label="坐在 Roger 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Roger</span></button>
-            <button type="button" class="cafe-seat" data-seat="carina" aria-label="坐在 Carina 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Carina</span></button>
-            <button type="button" class="cafe-seat" data-seat="tl" aria-label="坐在 TL 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">TL</span></button>
-            <button type="button" class="cafe-seat" data-seat="robin" aria-label="坐在 Robin 的位置"><span class="cafe-chair"></span><span class="cafe-nameplate">Robin</span></button>
+            <div class="cafe-table-pedestal"></div>
+            <div class="cafe-table-top"><div class="cafe-table-inner"></div></div>
+            <button type="button" class="cafe-seat" data-seat="roger" aria-label="坐在 Roger 的位置">
+              <span class="cafe-chair seat-back"></span><span class="cafe-chair seat-cushion"></span><span class="cafe-nameplate">Roger</span>
+            </button>
+            <button type="button" class="cafe-seat" data-seat="carina" aria-label="坐在 Carina 的位置">
+              <span class="cafe-chair seat-back"></span><span class="cafe-chair seat-cushion"></span><span class="cafe-nameplate">Carina</span>
+            </button>
+            <button type="button" class="cafe-seat" data-seat="tl" aria-label="坐在 TL 的位置">
+              <span class="cafe-chair seat-back"></span><span class="cafe-chair seat-cushion"></span><span class="cafe-nameplate">TL</span>
+            </button>
+            <button type="button" class="cafe-seat" data-seat="robin" aria-label="坐在 Robin 的位置">
+              <span class="cafe-chair seat-back"></span><span class="cafe-chair seat-cushion"></span><span class="cafe-nameplate">Robin</span>
+            </button>
           </div>
           <div class="cafe-pets" id="cafePets"></div>
         </div>
+
+        <!-- 纵深控制：站在门口 / 走进店里 / 坐到桌前 -->
+        <div class="cafe-walk-bar" id="cafeWalkBar">
+          <button type="button" class="cafe-walk-btn" id="cafeWalkDoor">门口</button>
+          <div class="cafe-walk-track"><span id="cafeWalkDot"></span></div>
+          <button type="button" class="cafe-walk-btn primary" id="cafeWalkTable">走进去</button>
+        </div>
+        <div class="cafe-scene-hint" id="cafeSceneHint">拖动画面环视四周 · 点「走进去」到桌前 · 点椅子入座</div>
       </div>
 
       <!-- 手冲面板 -->
@@ -2240,7 +2258,7 @@
   <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207F"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207G"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
@@ -2273,7 +2291,7 @@
   <script src="tongxin-du.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
-  <script src="share-cafe.js?sharecode=JLKOKBH6WO&v=20261207F"></script>
+  <script src="share-cafe.js?sharecode=JLKOKBH6WO&v=20261207G"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */

@@ -77,73 +77,157 @@
 }
 .cafe-top-action:hover { border-color: rgba(230, 214, 186, .55); }
 
-/* 3D 舞台：真实咖啡馆内景打底 + 视差环视 + 前景热区 */
+/* ---------- 真三维房间：可走进去的 CSS 3D 盒子 ---------- */
 .cafe-stage {
   position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none;
-  background-color: #1a1c20;
-  background-image:
-    linear-gradient(180deg, rgba(8,10,12,.46), rgba(8,10,12,.06) 26%, rgba(8,10,12,.08) 62%, rgba(8,10,12,.42)),
-    url('assets/images/cafe-interior.jpg?sharecode=JLKOKBH6WO&v=20261207F');
-  background-repeat: no-repeat;
-  background-position: calc(50% + var(--bgx, 0px)) calc(50% + var(--bgy, 0px));
-  background-size: auto 124%;
+  perspective: 1100px; perspective-origin: 50% 50%;
+  background: radial-gradient(circle at 50% 45%, #2a2320, #0c0b0b 78%);
 }
 .cafe-stage.dragging { cursor: grabbing; }
 .cafe-world {
-  position: absolute; inset: 0; transform-style: preserve-3d;
-  transform: scale(var(--cz, 1)) rotateX(var(--cx, 0deg)) rotateY(var(--cy, 0deg));
-  transition: transform .5s var(--ease, ease);
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(calc(var(--wx, 0px)), calc(var(--wy, 0px)), var(--wd, 0px))
+             rotateX(var(--cx, 0deg)) rotateY(var(--cy, 0deg));
+  transition: transform .8s cubic-bezier(.22,.68,.24,1);
 }
 .cafe-stage.dragging .cafe-world { transition: none; }
-.cafe-face { position: absolute; pointer-events: none; display: none; }
+.cafe-face { position: absolute; pointer-events: none; }
+.cafe-face::after { content:''; position:absolute; inset:0; pointer-events:none; }
 
-/* 吧台热区：对准图左侧手冲台 */
-.cafe-bar-btn {
-  position: absolute; left: 18%; top: 55%; width: 152px; height: 116px;
-  transform: translate(-50%, -50%) translateZ(46px);
-  pointer-events: auto; cursor: pointer; border: 1px dashed rgba(255,236,200,.4);
-  border-radius: 14px; background: rgba(18,16,14,.34); padding: 0;
-  box-shadow: 0 10px 26px rgba(0,0,0,.22);
-  transition: background .25s, border-color .25s;
+/* 盒子尺寸：半宽 620、半高 400、进深 1000（后墙在 z=-1000） */
+.cafe-floor {
+  width: 1240px; height: 1000px; left: -620px; top: 400px;
+  transform-origin: 50% 0; transform: rotateX(90deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.26) 0 2px, transparent 2px 154px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 108px),
+    linear-gradient(180deg, #6d523c, #8a6a4b 45%, #4a3627);
+  box-shadow: inset 0 60px 100px rgba(0,0,0,.4);
 }
-.cafe-bar-btn:hover { background: rgba(60,44,28,.5); border-color: rgba(255,222,170,.8); }
-.cafe-bar-top {
-  position: absolute; inset: 0; border-radius: 13px;
-  background: linear-gradient(180deg, rgba(255,240,210,.12), rgba(0,0,0,.1));
+.cafe-ceiling {
+  width: 1240px; height: 1000px; left: -620px; top: -400px;
+  transform-origin: 50% 100%; transform: rotateX(-90deg);
+  background: linear-gradient(180deg, #e6dfd2, #cfc4b1);
+  box-shadow: inset 0 40px 80px rgba(0,0,0,.16);
 }
-.cafe-bar-label {
-  position: absolute; left: 0; right: 0; top: 38%; text-align: center;
-  color: #fff2d8; font-size: 13px; letter-spacing: .14em; text-shadow: 0 2px 8px rgba(0,0,0,.8);
+.cafe-back-wall {
+  width: 1240px; height: 800px; left: -620px; top: -400px;
+  transform: translateZ(-1000px);
+  background: #d9cdbb url('assets/images/cafe-back-wall.jpg?sharecode=JLKOKBH6WO&v=20261207G') center/cover no-repeat;
+  box-shadow: inset 0 -60px 90px rgba(0,0,0,.28);
 }
-.cafe-bar-label small { display: block; font-size: 10px; opacity: .78; margin-top: 4px; }
-.cafe-dripper { position: absolute; left: 14%; top: 8%; width: 64px; opacity: .95; }
+.cafe-back-wall::after { background: linear-gradient(180deg, rgba(0,0,0,.24), transparent 28%, transparent 72%, rgba(0,0,0,.3)); }
+.cafe-wall-left {
+  width: 1000px; height: 800px; left: -620px; top: -400px;
+  transform-origin: 100% 50%; transform: rotateY(90deg) translateZ(0);
+  background: linear-gradient(90deg, #c9bda9, #e7ded0);
+}
+.cafe-wall-right {
+  width: 1000px; height: 800px; left: 620px; top: -400px;
+  transform-origin: 0 50%; transform: rotateY(-90deg) translateZ(0);
+  background: linear-gradient(270deg, #c9bda9, #e7ded0);
+}
+.cafe-front-frame {
+  width: 1240px; height: 800px; left: -620px; top: -400px;
+  transform: translateZ(90px);
+  border: 7px solid rgba(24,20,17,.85); border-radius: 4px;
+  background: none; box-shadow: inset 0 0 0 2px rgba(214,190,148,.22);
+}
 
-/* 四人桌名牌：对准图中央圆桌的四把椅子 */
-.cafe-table-group {
-  position: absolute; left: 53%; top: 63%; width: 1px; height: 1px;
-  transform: translateZ(56px); transform-style: preserve-3d;
+/* 店招：后墙上的暖色发光字，门口与桌前都看得见 */
+.cafe-neon {
+  position: absolute; left: 50%; top: 9%; transform: translateX(-50%);
+  padding: 10px 26px 12px; border-radius: 10px; white-space: nowrap;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 42px; letter-spacing: .06em;
+  color: #fff0d0; text-align: center;
+  text-shadow: 0 0 6px #ffdca2, 0 0 18px #ffb35c, 0 0 44px rgba(255,150,60,.8);
+  background: rgba(26,18,12,.32); border: 1px solid rgba(255,210,150,.36);
+  box-shadow: 0 0 40px rgba(255,175,90,.28), inset 0 0 24px rgba(255,190,110,.12);
 }
-.cafe-table-top { display: none; }
-.cafe-seat {
-  position: absolute; width: 96px; height: 92px; transform: translate(-50%, -50%);
+.cafe-neon-sub {
+  display: block; font-family: var(--kai); font-size: 12px; letter-spacing: .34em;
+  margin-top: 4px; color: rgba(255,230,195,.78); text-shadow: 0 0 10px rgba(255,180,100,.6);
+}
+
+/* 吧台：左侧实体，带 Share Cafe 铜牌 */
+.cafe-bar {
+  position: absolute; left: -540px; top: 60px; width: 250px; height: 210px;
+  transform: translateZ(-430px) rotateY(14deg); transform-style: preserve-3d;
   pointer-events: auto; cursor: pointer; border: none; background: none; padding: 0;
 }
-.cafe-seat[data-seat="carina"] { left: 0;    top: -78px; }
-.cafe-seat[data-seat="roger"]  { left: -96px; top: 4px; }
-.cafe-seat[data-seat="tl"]     { left: 96px;  top: 4px; }
-.cafe-seat[data-seat="robin"]  { left: 0;     top: 84px; }
-.cafe-chair { display: none; }
-.cafe-nameplate {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  min-width: 70px; padding: 5px 11px; border-radius: 20px; white-space: nowrap;
-  background: rgba(250,244,232,.94); color: #3c332b; font-size: 12px; letter-spacing: .08em;
-  box-shadow: 0 5px 14px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.7);
-  text-align: center; transition: transform .25s, background .25s;
+.cafe-bar-body {
+  position: absolute; left: 0; right: 0; top: 46px; bottom: 0; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #7a5b3e, #513b29 70%, #3b2b1e);
+  box-shadow: 0 20px 36px rgba(0,0,0,.44), inset 0 2px 0 rgba(255,255,255,.12);
 }
-.cafe-seat:hover .cafe-nameplate { transform: translate(-50%, -50%) scale(1.08); }
-.cafe-seat.seated .cafe-nameplate { background: #e7c78f; box-shadow: 0 0 0 2px #fff2d8, 0 6px 18px rgba(0,0,0,.45); }
+.cafe-bar-counter {
+  position: absolute; left: -14px; right: -14px; top: 28px; height: 28px; border-radius: 6px;
+  transform: rotateX(74deg); transform-origin: 50% 50%;
+  background: linear-gradient(180deg, #b18b63, #8a6846);
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+.cafe-bar-plaque {
+  position: absolute; left: 50%; top: 4px; transform: translateX(-50%) translateZ(18px);
+  min-width: 168px; padding: 5px 12px; border-radius: 4px; white-space: nowrap;
+  background: linear-gradient(180deg, #d9b477, #a77d45);
+  color: #3d2a16; font-family: Georgia, serif; font-size: 15px; letter-spacing: .06em;
+  box-shadow: 0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.cafe-bar-plaque small { display: block; font-family: var(--kai); font-size: 9px; letter-spacing: .12em; opacity: .8; }
+.cafe-bar:hover .cafe-bar-plaque { filter: brightness(1.12); }
 
-/* 灵宠：真实透明底立绘 */
+/* 四人桌：立体桌面 + 桌腿 + 四把有靠背的椅子 */
+.cafe-table-group {
+  position: absolute; left: 0; top: 90px; width: 0; height: 0;
+  transform: translateZ(-360px); transform-style: preserve-3d;
+}
+.cafe-table-pedestal {
+  position: absolute; left: -16px; top: 20px; width: 32px; height: 190px;
+  background: linear-gradient(90deg, #58412e, #876647, #4a3525);
+  box-shadow: 0 16px 30px rgba(0,0,0,.4);
+}
+.cafe-table-top {
+  position: absolute; left: -190px; top: -14px; width: 380px; height: 380px;
+  transform: rotateX(72deg); border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #c19a70, #8a6847 72%, #5d442f);
+  box-shadow: 0 22px 40px rgba(0,0,0,.44), inset 0 0 0 10px rgba(255,255,255,.05);
+}
+.cafe-table-inner {
+  position: absolute; left: 18%; top: 18%; width: 64%; height: 64%; border-radius: 50%;
+  border: 1px dashed rgba(255,238,204,.22);
+}
+.cafe-seat {
+  position: absolute; width: 92px; height: 86px; transform-style: preserve-3d;
+  pointer-events: auto; cursor: pointer; border: none; background: none; padding: 0;
+}
+.cafe-seat[data-seat="roger"]  { left: -238px; top: 96px;  transform: rotateY(34deg)  translateZ(24px); }
+.cafe-seat[data-seat="carina"] { left: -100px; top: -96px; transform: rotateY(10deg)  translateZ(-10px); }
+.cafe-seat[data-seat="tl"]     { left: 104px;  top: -96px; transform: rotateY(-10deg) translateZ(-10px); }
+.cafe-seat[data-seat="robin"]  { left: 184px;  top: 96px;  transform: rotateY(-34deg) translateZ(24px); }
+.cafe-chair { position: absolute; display: block; border-radius: 8px; }
+.seat-cushion {
+  left: 0; right: 0; bottom: 0; height: 34px;
+  transform: rotateX(62deg); transform-origin: 50% 100%;
+  background: linear-gradient(180deg, #5f6b62, #333c36);
+  box-shadow: 0 10px 18px rgba(0,0,0,.4);
+}
+.seat-back {
+  left: 0; right: 0; top: 0; height: 60px; transform: translateZ(-26px);
+  background: linear-gradient(180deg, #6a766c, #3a443d);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.1);
+}
+.cafe-seat:hover .cafe-chair, .cafe-seat.seated .cafe-chair { filter: brightness(1.2); }
+.cafe-seat.seated .cafe-chair { box-shadow: 0 0 0 2px #e7c78f, 0 10px 20px rgba(0,0,0,.44); }
+.cafe-nameplate {
+  position: absolute; left: 50%; top: -24px; transform: translateX(-50%) translateZ(34px);
+  min-width: 70px; padding: 4px 10px; border-radius: 12px; white-space: nowrap;
+  background: rgba(250,244,232,.95); color: #3c332b; font-size: 12px; letter-spacing: .08em;
+  box-shadow: 0 5px 14px rgba(0,0,0,.4); text-align: center;
+}
+.cafe-seat.seated .cafe-nameplate { background: #e7c78f; }
+
+/* 灵宠：真实透明底 PNG 立绘，分布在房间纵深不同位置 */
 .cafe-pets { position: absolute; inset: 0; transform-style: preserve-3d; }
 .cafe-pet {
   position: absolute; left: var(--px); top: var(--py); transform: translate(-50%,-50%) translateZ(var(--pz));
@@ -161,10 +245,40 @@
 .cafe-pet.pet-react .cafe-pet-bubble { opacity: 1; transform: translateY(-8px); }
 @keyframes cafe-float { from { margin-top: 0; } to { margin-top: -12px; } }
 
-/* 吊灯 */
-.cafe-lamp { display: none; }
-.cafe-view-reset {
-  position: absolute; right: 16px; bottom: 16px; z-index: 15;
+/* 纵深控制条 */
+.cafe-walk-bar {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 16;
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 22px;
+  background: rgba(20,17,14,.66); border: 1px solid rgba(230,200,150,.3);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.cafe-walk-btn {
+  padding: 6px 14px; border-radius: 16px; border: 1px solid rgba(230,200,150,.34);
+  background: rgba(255,255,255,.05); color: #f3e8d4; font-family: var(--kai); font-size: 12px; cursor: pointer;
+}
+.cafe-walk-btn.primary { background: rgba(231,199,143,.22); border-color: rgba(231,199,143,.6); }
+.cafe-walk-btn:hover { background: rgba(231,199,143,.28); }
+.cafe-walk-track { width: 84px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.18); position: relative; }
+.cafe-walk-track span {
+  position: absolute; left: 0; top: -3px; width: 10px; height: 10px; border-radius: 50%;
+  background: #e7c78f; box-shadow: 0 0 10px rgba(231,199,143,.7); transition: left .8s ease;
+}
+.cafe-scene-hint {
+  position: absolute; left: 0; right: 0; bottom: 66px; z-index: 15; text-align: center;
+  color: rgba(255,240,214,.72); font-size: 11px; letter-spacing: .06em; text-shadow: 0 2px 8px rgba(0,0,0,.8);
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .cafe-topbar { padding: 12px 14px; }
+  .cafe-stage { perspective: 820px; }
+  .cafe-world { transform: translate3d(calc(var(--wx, 0px)), calc(var(--wy, 0px)), var(--wd, 0px)) scale(.72) rotateX(var(--cx, 0deg)) rotateY(var(--cy, 0deg)); }
+  .cafe-neon { font-size: 30px; padding: 7px 16px; }
+  .cafe-neon-sub { font-size: 9px; }
+  .cafe-walk-bar { bottom: 14px; padding: 6px 10px; }
+  .cafe-scene-hint { bottom: 58px; font-size: 10px; }
+  .cafe-sit-panel { max-height: 62%; padding: 14px 16px 18px; }
+  .cafe-bean-list { grid-template-columns: 1fr; }
 }
 
 /* ---------- 手冲面板 ---------- */

@@ -32,8 +32,10 @@ check(not re.search(r"cafe.*pass.*(localStorage|sessionStorage)", js, re.I), "�
 
 # 3D 场景
 check("screen-share-cafe" in html and "cafeStage" in html, "缺少咖啡馆场景")
-check("transform-style: preserve-3d" in css and "--bgx" in css and "--bgy" in css, "缺少 3D 视差样式")
+check("transform-style: preserve-3d" in css and "--wd" in css and "translateZ(-1000px)" in css, "缺少真三维房间样式")
 check("pointerdown" in js and "rotateX(var(--cx" in css and "rotateY(var(--cy" in css, "无法拖拽环视")
+check("setWalk" in js and "cafeWalkTable" in js and "cafeWalkDoor" in js, "缺少走进去/退回门口的纵深控制")
+check("cafe-neon" in html and "Share Cafe" in html, "店里看不到 Share Cafe 店名")
 
 # 四人桌名牌
 for name in ("Roger", "Carina", "TL", "Robin"):
@@ -58,7 +60,7 @@ for kind in ("fox", "rabbit", "panda", "bird", "deer", "cat"):
         im = Image.open(img)
         check(im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0,
               f"灵宠 {kind} 不是透明底")
-check((ROOT / "assets" / "images" / "cafe-interior.jpg").exists(), "缺少咖啡馆内景图")
+check((ROOT / "assets" / "images" / "cafe-back-wall.jpg").exists(), "缺少咖啡馆内景图")
 check(len(re.findall(r"\['(?:fox|rabbit|panda|bird|deer|cat)'", js)) >= 6, "灵宠数量不足")
 
 # 记忆：云端共享，先查后写
@@ -71,7 +73,7 @@ for ev in ("cafe_pass_success", "cafe_brew_done", "cafe_sat", "cafe_memory_saved
     check("'" + ev + "'" in analytics, f"埋点未登记 {ev}")
 
 # 缓存版本
-check("v=20261207F" in html, "缓存版本未升级到 20261207F")
+check("v=20261207G" in html, "缓存版本未升级到 20261207F")
 
 if errors:
     print("CHECK FAILED: Share Cafe")
