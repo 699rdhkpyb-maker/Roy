@@ -8,6 +8,7 @@
   <title>兜兜仙山 · 一处安放心绪的地方</title>
   <link rel="stylesheet" href="styles.css?sharecode=JLKOKBH6WO&v=20261207H" />
   <link rel="stylesheet" href="share-cafe.css?sharecode=JLKOKBH6WO&v=20261207H" />
+  <link rel="stylesheet" href="portal-space.css?sharecode=JLKOKBH6WO&v=20261208A" />
 </head>
 <body>
   <!-- 星球序章：太虚星域 · 青岚星 -->
@@ -321,6 +322,13 @@
             <div class="dest-body">
               <h3>魔界</h3>
               <p>幽都夜宴，与魔尊魔妃把酒言欢。</p>
+            </div>
+          </button>
+          <button class="dest-card dest-card-portal" data-scene="portal">
+            <div class="dest-img"><img src="assets/images/portal-formation.jpg?sharecode=JLKOKBH6WO&v=20261208A" alt="阴阳两仪门·穿越空间" /></div>
+            <div class="dest-body">
+              <h3>穿越空间</h3>
+              <p>两仪分界，一念跨越地球与异星。</p>
             </div>
           </button>
           <button class="dest-card dest-card-pets" data-scene="pets">
@@ -842,6 +850,66 @@
         </div>
       </div>
       <div class="realm-foot">魔界 · <strong id="demonOnline">0</strong> 位道友已入幽都</div>
+    </section>
+
+    <!--  五界之外：穿越空间 · 阴阳两仪门  -->
+    <section class="screen realm-screen portal-realm" id="screen-portal">
+      <div class="portal-bg"></div><div class="portal-shade"></div>
+      <div class="realm-top">
+        <button class="text-btn light" id="portalBackBtn" type="button">← 回到山中</button>
+        <div class="realm-title-wrap">
+          <div class="realm-kicker">五 界 之 外 · 一 念 跨 越</div>
+          <h2 class="realm-title">穿越空间</h2>
+        </div>
+        <div class="realm-top-spacer"></div>
+      </div>
+      <div class="realm-stage portal-stage">
+        <div class="portal-yinyang" id="portalYinyang" aria-hidden="true">
+          <svg viewBox="0 0 200 200" role="img" aria-label="太极八卦">
+            <defs>
+              <g id="pg-solid"><rect x="-20" y="-86" width="40" height="4" rx="2"/><rect x="-20" y="-76" width="40" height="4" rx="2"/><rect x="-20" y="-66" width="40" height="4" rx="2"/></g>
+              <g id="pg-broken"><rect x="-20" y="-86" width="17" height="4" rx="2"/><rect x="3" y="-86" width="17" height="4" rx="2"/><rect x="-20" y="-76" width="40" height="4" rx="2"/><rect x="-20" y="-66" width="17" height="4" rx="2"/><rect x="3" y="-66" width="17" height="4" rx="2"/></g>
+            </defs>
+            <circle cx="100" cy="100" r="92" class="py-outer"/>
+            <circle cx="100" cy="100" r="72" class="py-inner"/>
+            <g class="py-trigrams" transform="translate(100 100)">
+              <use href="#pg-solid" transform="rotate(0)"/>
+              <use href="#pg-broken" transform="rotate(45)"/>
+              <use href="#pg-solid" transform="rotate(90)"/>
+              <use href="#pg-broken" transform="rotate(135)"/>
+              <use href="#pg-broken" transform="rotate(180)"/>
+              <use href="#pg-solid" transform="rotate(225)"/>
+              <use href="#pg-broken" transform="rotate(270)"/>
+              <use href="#pg-solid" transform="rotate(315)"/>
+            </g>
+            <path class="py-taiji" d="M100 38 A62 62 0 0 1 100 162 A31 31 0 0 1 100 100 A31 31 0 0 0 100 38 Z"/>
+            <circle cx="100" cy="69" r="8" class="py-dot-light"/>
+            <circle cx="100" cy="131" r="8" class="py-dot-dark"/>
+          </svg>
+          <span class="portal-yinyang-label">阴 阳 两 仪 门</span>
+        </div>
+        <div class="portal-doors">
+          <button class="portal-door portal-door-formation" type="button" data-portal="guangzhou" aria-label="进入阵法穿越门，飞跃广州珠江新城">
+            <img src="assets/images/portal-formation.jpg?sharecode=JLKOKBH6WO&v=20261208A" alt="" />
+            <span class="portal-door-veil"></span>
+            <span class="portal-door-content">
+              <small>左门 · 古阵启程</small>
+              <strong>阵法穿越门</strong>
+              <span>15 秒 · 飞越广州珠江新城</span>
+            </span>
+          </button>
+          <button class="portal-door portal-door-elevator" type="button" data-portal="cybercity" aria-label="进入升降穿越舱，飞跃赛博朋克机械星宇">
+            <img src="assets/images/portal-elevator.jpg?sharecode=JLKOKBH6WO&v=20261208A" alt="" />
+            <span class="portal-door-veil"></span>
+            <span class="portal-door-content">
+              <small>右门 · 钢梯升空</small>
+              <strong>升降穿越舱</strong>
+              <span>10 秒 · 穿行赛博机械星宇</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="realm-foot">一阴一阳，两仪分界 · 任选一门，皆为异世</div>
     </section>
 
     <section class="screen redust-hub" id="screen-redust">
@@ -2092,10 +2160,23 @@
         <input class="cafe-pass-input" id="cafePassInput" type="text" maxlength="8" placeholder="四个字" aria-label="咖啡馆暗语" />
         <button class="cafe-pass-btn" id="cafePassSubmit" type="submit">推 门</button>
       </form>
-      <p class="cafe-pass-error" id="cafePassError" hidden">暗语不对，门纹丝不动。</p>
+      <p class="cafe-pass-error" id="cafePassError" hidden>暗语不对，门纹丝不动。</p>
       <p class="cafe-gate-hint">Hint：和入山那句心咒一样。</p>
       <button class="cafe-gate-cancel" id="cafeGateCancel" type="button">转身回去</button>
     </div>
+  </div>
+
+  <!--  穿越空间 · 鸟瞰飞跃影像  -->
+  <div class="portal-video-overlay" id="portalVideoOverlay" hidden>
+    <video class="portal-video" id="portalVideo" playsinline preload="none"></video>
+    <div class="portal-video-shade"></div>
+    <div class="portal-video-head">
+      <span id="portalVideoKicker"></span>
+      <strong id="portalVideoTitle"></strong>
+    </div>
+    <button class="portal-video-close" id="portalVideoClose" type="button">返回两仪门 ✕</button>
+    <button class="portal-video-replay" id="portalVideoReplay" type="button" hidden>再看一次</button>
+    <div class="portal-video-hint" id="portalVideoHint">点击画面暂停 / 继续</div>
   </div>
 
   <div class="ward-overlay" id="wxNameGate" hidden>
@@ -2258,11 +2339,11 @@
   <script src="cloud-config.js?sharecode=JLKOKBH6WO&v=20261207B"></script>
   <script src="interaction.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="narrative.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
-  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261207H"></script>
+  <script src="analytics.js?sharecode=JLKOKBH6WO&v=20261208A"></script>
   <script src="entry-flow.js?sharecode=JLKOKBH6WO&v=20261206z"></script>
   <script src="identity.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
   <script src="profile.js?sharecode=JLKOKBH6WO&v=20261206w"></script>
-  <script src="app.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
+  <script src="app.js?sharecode=JLKOKBH6WO&v=20261208A"></script>
   <script src="lantern.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="memory-book.js?sharecode=JLKOKBH6WO&v=20261206x"></script>
   <script src="dashboard.js?sharecode=JLKOKBH6WO&v=20261206y"></script>
@@ -2292,6 +2373,7 @@
   <script src="growth-economy.js?sharecode=JLKOKBH6WO&v=20261207A"></script>
   <script src="realm-system.js?sharecode=JLKOKBH6WO&v=20261207D"></script>
   <script src="share-cafe.js?sharecode=JLKOKBH6WO&v=20261207H"></script>
+  <script src="portal-space.js?sharecode=JLKOKBH6WO&v=20261208A"></script>
   <script>
     /* 序章救场看门狗：仅在序章视频彻底卡死、30 秒还没正常结束时兜底。
        30 秒远大于序章正常时长，不会打断正常播放；只有异常滞留才强制进山。 */

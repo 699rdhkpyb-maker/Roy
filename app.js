@@ -2189,6 +2189,7 @@
       if (key === 'redust') { showScreen('screen-redust'); return; }
       if (key === 'tongxin') { if (window.DouTongXinDu) window.DouTongXinDu.enter(); else showScreen('screen-tongxin'); return; }
       if (key === 'growth') { if (window.DouGrowth) window.DouGrowth.enter(); else showScreen('screen-growth'); return; }
+      if (key === 'portal') { if (window.DouPortalSpace) window.DouPortalSpace.enter(); else showScreen('screen-portal'); return; }
       if (key === 'immortal' || key === 'spirit') { if (window.DouXiuRealms) window.DouXiuRealms.enter(key); return; }
       if (key === 'wild' || key === 'demon') { if (window.DouXiuRealms2) window.DouXiuRealms2.enter(key); return; }
       if (key === 'herbs') { if (window.DouXiuHerbsUI) window.DouXiuHerbsUI.enter(); return; }

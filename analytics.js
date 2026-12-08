@@ -28,7 +28,8 @@
     'realm_table_focus', 'character_changed',
     'cafe_gate_shown', 'cafe_pass_attempt', 'cafe_pass_success', 'cafe_entered', 'cafe_left',
     'cafe_pet_patted', 'cafe_brew_opened', 'cafe_brew_started', 'cafe_brew_done',
-    'cafe_sat', 'cafe_drank', 'cafe_memory_saved'
+    'cafe_sat', 'cafe_drank', 'cafe_memory_saved',
+    'portal_entered', 'portal_left', 'portal_door_opened', 'portal_video_ended', 'portal_video_replay'
   ];
 
   var cloud = null;
